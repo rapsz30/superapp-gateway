@@ -21,6 +21,15 @@ from src.core.config import get_settings
 BATAS_TULIS = 50.0
 
 
+# Langkah email di BPMN. Gagal kirim tampil sebagai insiden di AlurKerja, tetapi bukan galat pengajuan.
+AKTIVITAS_EMAIL = ("Task_KirimRencana", "Task_Pengingat", "Boundary_2Hari")
+
+
+def _insiden_email(insiden: dict[str, Any]) -> bool:
+    ids = [str(insiden.get(k) or "") for k in ("activityId", "failedActivityId")]
+    return any(i.startswith("Notif_") or i in AKTIVITAS_EMAIL for i in ids)
+
+
 class AlurKerjaGalat(Exception):
     """AlurKerja tidak dapat dihubungi atau menolak permintaan."""
 
@@ -106,6 +115,17 @@ class AlurKerjaKlien:
             raise AlurKerjaGalat("AlurKerja tidak mengembalikan id proses.")
         return instance_id
 
+    def cari_instans(self, business_key: str) -> str | None:
+        """Id instans proses ini dengan business key tersebut, termasuk yang sudah selesai."""
+        r = self._kirim(
+            "GET", "/history/process-instance",
+            params={"processInstanceBusinessKey": business_key, "processDefinitionKey": self.process_key},
+        )
+        if r.status_code != 200:
+            raise AlurKerjaGalat(f"Riwayat proses tidak terbaca (HTTP {r.status_code}).")
+        data = r.json()
+        return str(data[0]["id"]) if data else None
+
     # ------------------------------------------------------------------ tugas manusia
     def _tugas(self, instance_id: str, task_key: str) -> list[dict[str, Any]]:
         r = self._kirim("GET", "/task", params={"processInstanceId": instance_id, "taskDefinitionKey": task_key})
@@ -176,8 +196,9 @@ class AlurKerjaKlien:
         galat = None
         if state == "ACTIVE":
             i = self._kirim("GET", "/incident", params={"processInstanceId": instance_id})
-            if i.status_code == 200 and i.json():
-                galat = str(i.json()[0].get("incidentMessage") or "Langkah proses gagal.")
+            penting = [x for x in i.json() if not _insiden_email(x)] if i.status_code == 200 else []
+            if penting:
+                galat = str(penting[0].get("incidentMessage") or "Langkah proses gagal.")
         return Snapshot(state=state, aktif=aktif, variabel=variabel, galat=galat)
 
     # ------------------------------------------------------------------ menghentikan

@@ -128,6 +128,7 @@ def main() -> None:
     micro.set("APP_ENV", "production")
     internal = acak(identity, "INTERNAL_TOKEN")
     matkul.set("INTERNAL_TOKEN", internal)
+    micro.set("INTERNAL_TOKEN", internal)
     ai_catat = acak(identity, "AI_CATAT_TOKEN")
     for env in (matkul, judul, micro):
         env.set("AI_CATAT_TOKEN", ai_catat)

@@ -135,7 +135,7 @@ function CourseCard({ course }: { course: RecommendedCourse }) {
       {course.match_reason && <p style={{ fontSize: '12px', color: '#43567d', lineHeight: 1.55, margin: '0 0 12px' }}>{course.match_reason}</p>}
       {(level || duration || students || rating !== null) && (
         <dl className="assessment-course-meta">
-          {level && <div><dt className="sr-only">Level</dt><dd><BarChart3 aria-hidden="true" /> {level}</dd></div>}
+          {level && <div><dt className="sr-only">Tingkat</dt><dd><BarChart3 aria-hidden="true" /> {level}</dd></div>}
           {duration && <div><dt className="sr-only">Durasi</dt><dd><Clock3 aria-hidden="true" /> {duration}</dd></div>}
           {students && <div><dt className="sr-only">Total siswa</dt><dd><Users aria-hidden="true" /> {students}</dd></div>}
           {rating !== null && <div><dt className="sr-only">Rating</dt><dd className="assessment-course-rating"><Star aria-hidden="true" /> {rating.toFixed(1)}</dd></div>}

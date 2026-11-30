@@ -90,6 +90,12 @@ const safeJson = (raw: string) => {
   }
 };
 
+/** Semester tujuan yang diisi mahasiswa; null bila kosong atau di luar rentang 1 sampai 14. */
+export function semesterDipilih(nilai: unknown): number | null {
+  const n = Number(nilai);
+  return Number.isInteger(n) && n >= 1 && n <= 14 ? n : null;
+}
+
 /** Baris KHS yang sudah dievaluasi (mutu, status lulus) — dipakai juga oleh endpoint extract-khs. */
 export function evaluateRows(khs: KhsPreview) {
   return (khs.nilai ?? []).map((r) => {

@@ -143,7 +143,7 @@ function ThesisView() {
     )
   }
 
-  return <div className="page-content thesis-chat-page"><div className="thesis-chat-header"><img className="thesis-chat-illustration" src="/images/thesis-thinking.png" alt="" width={1536} height={1024} /><h1>Topik apa yang Anda minati?</h1></div><div className="chat-suggestions">{topicSuggestions.map(({ title, description, prompt, icon: Icon }) => <button type="button" className="chat-suggestion" key={title} onClick={() => setInput(prompt)}><span className="chat-suggestion-icon"><Icon /></span><strong>{title}</strong><p>{description}</p></button>)}</div><h2 className="thesis-chat-alt" id="thesis-custom-idea">Punya ide lain?</h2><form className="chat-panel chat-composer" onSubmit={submitTopic} aria-busy={isGenerating}><textarea ref={composerRef} value={input} onChange={(event) => { setInput(event.target.value); setError('') }} placeholder="Tuliskan ide atau topik yang ingin Anda bahas..." rows={3} aria-labelledby="thesis-custom-idea" disabled={isGenerating} />{error && <p className="form-error" role="alert">{error}</p>}<div className="chat-composer-footer"><button type="submit" className="primary chat-send" disabled={isGenerating}>{isGenerating ? 'Menyiapkan rekomendasi...' : 'Cari Rekomendasi'} {isGenerating && <span className="button-loader" aria-hidden="true" />}</button></div></form></div>
+  return <div className="page-content thesis-chat-page"><div className="thesis-chat-header"><img className="thesis-chat-illustration" src="/images/thesis-thinking.png" alt="" width={1447} height={1087} /><h1>Topik apa yang Anda minati?</h1></div><div className="chat-suggestions">{topicSuggestions.map(({ title, description, prompt, icon: Icon }) => <button type="button" className="chat-suggestion" key={title} onClick={() => setInput(prompt)}><span className="chat-suggestion-icon"><Icon /></span><strong>{title}</strong><p>{description}</p></button>)}</div><h2 className="thesis-chat-alt" id="thesis-custom-idea">Punya ide lain?</h2><form className="chat-panel chat-composer" onSubmit={submitTopic} aria-busy={isGenerating}><textarea ref={composerRef} value={input} onChange={(event) => { setInput(event.target.value); setError('') }} placeholder="Tuliskan ide atau topik yang ingin Anda bahas..." rows={3} aria-labelledby="thesis-custom-idea" disabled={isGenerating} />{error && <p className="form-error" role="alert">{error}</p>}<div className="chat-composer-footer"><button type="submit" className="primary chat-send" disabled={isGenerating}>{isGenerating ? 'Menyiapkan rekomendasi...' : 'Cari Rekomendasi'} {isGenerating && <span className="button-loader" aria-hidden="true" />}</button></div></form></div>
 }
 
 function ThesisResults({
@@ -168,7 +168,7 @@ function ThesisResults({
       <div className="results-toolbar">
         <h1>{items.length} rekomendasi judul</h1>
         <div>
-          <button type="button" className="outline-button" onClick={() => window.print()}><Download /> Export ke PDF</button>
+          <button type="button" className="outline-button" onClick={() => window.print()}><Download /> Ekspor ke PDF</button>
           <button type="button" className="outline-button" onClick={() => window.print()}><Printer /> Cetak</button>
         </div>
       </div>

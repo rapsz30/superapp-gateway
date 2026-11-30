@@ -1,6 +1,6 @@
 import { apiFetch } from '@/src/lib/api'
 import { adminService, qs, type Bimbingan, type Orang, type Page } from '@/src/services/admin-service'
-import type { Submission } from '@/src/services/pengajuan-service'
+import type { AcademicSummary, Submission } from '@/src/services/pengajuan-service'
 
 const BASE = '/api/identity'
 const UKURAN = 200
@@ -26,6 +26,9 @@ export const dosenService = {
   pengajuanProdi: (prodiId: string) => daftarPengajuan({ prodi_id: prodiId }),
 
   ambil: (id: string) => apiFetch<Submission>(`${BASE}/pengajuan/${id}`),
+
+  /** Nilai per semester dari KHS yang dipakai pengajuan; hanya untuk pembimbing akademiknya. */
+  nilai: (id: string) => apiFetch<Pick<AcademicSummary, 'ringkasan'>>(`${BASE}/pengajuan/${id}/nilai`),
 
   /** Keputusan pembimbing akademik; server meneruskannya ke AlurKerja. */
   putuskan: (id: string, keputusan: 'setuju' | 'revisi', catatan?: string) =>

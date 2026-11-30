@@ -175,7 +175,8 @@ def test_alur_alurkerja_revisi_lalu_setuju(client, dunia, camunda):
     v = camunda.proses["j-1"]["vars"]
     assert v["tema"] == "Keamanan Siber"
     assert v["pembimbing"] == "dosen@k.ac.id" and v["initiator"] == "svc" and v["nim_mahasiswa"] == "20110001"
-    assert "&lt;DDoS&gt;" in v["ringkasan_judul"] and "Mahasiswa Satu" not in json.dumps(v)
+    assert "&lt;DDoS&gt;" in v["ringkasan_judul"] and "Mahasiswa Satu" not in v["ringkasan_judul"]
+    assert v["nama_mahasiswa"] == "Mahasiswa Satu"  # dipakai email pemberitahuan
     assert ajukan(client, dunia).status_code == 409  # satu pengajuan terbuka
 
     assert putus(client, dunia, pid, "revisi").status_code == 400

@@ -10,14 +10,16 @@ import hmac
 import uuid
 
 from fastapi import APIRouter, Header
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 
 from src.api.deps import DB
 from src.api.errors import tidak_ditemukan
 from src.core.config import get_settings
 from src.domain.panduan_berlaku import panduan_berlaku
 from src.domain.prodi_terbuka import adalah_prodi_terbuka
-from src.models import Akun, Orang, Pengajuan, Prodi
+from src.models import Akun, AsesmenMicrocred, KeanggotaanProdi, Orang, Pengajuan, Prodi
 
 router = APIRouter(prefix="/internal", tags=["internal"], include_in_schema=False)
 
@@ -76,3 +78,32 @@ def konteks_pengajuan(pengajuan_id: uuid.UUID, db: DB, x_internal_token: str = H
             "pribadi": panduan.pemilik_id is not None,
         },
     }
+
+
+class AsesmenSelesaiIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id_asesmen: str = Field(min_length=1, max_length=64)
+    akun_id: uuid.UUID
+    jalur: str = Field(min_length=1, max_length=128)
+    skor_total: float = Field(ge=0, le=100)
+
+
+@router.post("/microcred/asesmen", status_code=202)
+def asesmen_selesai(body: AsesmenSelesaiIn, db: DB, x_internal_token: str = Header("")) -> dict:
+    """Dipanggil Micro-cred setelah asesmen selesai. Aman diulang: satu asesmen dicatat sekali."""
+    _periksa_token(x_internal_token)
+    akun = db.get(Akun, body.akun_id)
+    mahasiswa = akun is not None and db.scalar(
+        select(KeanggotaanProdi.id).where(
+            KeanggotaanProdi.orang_id == akun.orang_id, KeanggotaanProdi.selesai.is_(None)
+        )
+    )
+    if not mahasiswa:  # mis. admin yang mencoba asesmen
+        return {"dicatat": False}
+    db.execute(
+        insert(AsesmenMicrocred)
+        .values(id_asesmen=body.id_asesmen, mahasiswa_id=akun.orang_id, jalur=body.jalur, skor_total=body.skor_total)
+        .on_conflict_do_nothing(index_elements=["id_asesmen"])
+    )
+    db.commit()
+    return {"dicatat": True}

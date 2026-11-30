@@ -12,6 +12,15 @@ from pypdf.errors import PyPdfError
 MAKS_KARAKTER = 300_000
 # Di bawah ini dianggap tidak berisi teks (umumnya PDF hasil scan).
 MIN_KARAKTER = 200
+# Panduan akademik memuat daftar mata kuliah berkode. Di bawah jumlah ini berkas dianggap bukan panduan
+# (misalnya petunjuk key-in) dan rekomendasinya selalu kosong. Samakan dengan layanan matkul (src/lib/panduan.ts).
+MIN_KODE_MK = 10
+POLA_KODE_MK = re.compile(r"(?<![A-Za-z])[A-Z]{2,5}[ -]?[0-9]{3,8}(?![0-9])")
+PESAN_BUKAN_PANDUAN = (
+    "Berkas ini sepertinya bukan panduan akademik yang memuat daftar mata kuliah berkode. "
+    "Unggah Buku Panduan/Pedoman Akademik, Buku Pedoman Pendidikan, Buku Kurikulum, atau Katalog Program Studi "
+    "Anda, bukan petunjuk key-in atau dokumen lain."
+)
 
 
 class PdfTidakBisaDibaca(Exception):
@@ -55,3 +64,9 @@ def ekstrak_teks(isi: bytes) -> str:
             "Unggah PDF yang teksnya bisa dipilih."
         )
     return teks
+
+
+def memuat_daftar_matkul(teks: str) -> bool:
+    """True bila teks memuat cukup banyak kode mata kuliah yang berbeda."""
+    kode = {re.sub(r"[ -]", "", k) for k in POLA_KODE_MK.findall(teks or "")}
+    return len(kode) >= MIN_KODE_MK

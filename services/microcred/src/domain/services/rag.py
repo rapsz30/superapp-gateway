@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING, Any
 
 import structlog
 from sqlalchemy import delete, select
+from src.domain.preferences import normalize_preferences
 from src.infrastructure.db.models import (
     Assessment,
     AssessmentQuestionSnapshot,
@@ -567,12 +568,12 @@ class RAGService:
         return any(keyword in combined for keyword in ADVANCED_TECH_KEYWORDS)
 
     def _keyword_in_text(self, keyword: str, text: str) -> bool:
-        """Keyword matching that supports both phrase and symbol-based terms."""
-        lowered_text = text.lower()
-        lowered_keyword = keyword.lower()
-        if self._word_match(lowered_keyword, lowered_text):
-            return True
-        return lowered_keyword in lowered_text
+        """Match a whole word or phrase, including symbol-based terms such as c++ or .net.
+
+        "java" must not match "javascript"; plural and "js" endings are accepted (apis, nodejs).
+        """
+        pattern = rf"(?<![a-z0-9]){re.escape(keyword.lower())}(?:s|es|\.?js)?(?![a-z0-9+#])"
+        return bool(re.search(pattern, text.lower()))
 
     def _expand_target_keywords_for_matching(self, target_keywords: list[str]) -> list[str]:
         """Expand raw target keywords into catalog-compatible matching terms."""
@@ -2459,7 +2460,7 @@ class RAGService:
                 if not text_value:
                     continue
                 signals[key] = text_value
-        return signals
+        return normalize_preferences(signals)
 
     async def _extract_essay_keywords(self, assessment_id: str) -> list[str]:
         """Extract keywords from essay responses/scores."""

@@ -82,8 +82,12 @@ class LaporanKlien:
     def dashboard(self, dashboard_id: str) -> dict[str, Any]:
         return self._panggil("GET", f"/dashboard/{dashboard_id}/app")
 
-    def hasil(self, question_id: int) -> list[dict[str, Any]]:
-        badan = self._panggil("POST", f"/question/{question_id}/execute-query", json={})
+    def hasil(self, question_id: int, prodi: str | None = None) -> list[dict[str, Any]]:
+        """`prodi` mengisi parameter {{prodi}}. API AlurKerja hanya membaca nilainya dari `default_value`."""
+        isi: dict[str, Any] = {}
+        if prodi is not None:
+            isi["parameters"] = [{"name": "prodi", "type": "string", "required": True, "default_value": prodi}]
+        badan = self._panggil("POST", f"/question/{question_id}/execute-query", json=isi)
         if not badan.get("success"):
             raise LaporanGalat(f"Pertanyaan {question_id} gagal dijalankan.")
         return list((badan.get("data") or {}).get("results") or [])

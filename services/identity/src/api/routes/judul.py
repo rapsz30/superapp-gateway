@@ -171,8 +171,12 @@ def _terapkan_snapshot(p: PengajuanJudul, snap: Snapshot) -> bool:
     catatan = snap.variabel.get("catatan_dosen")
     if keputusan == "revisi" and catatan:
         p.catatan = str(catatan)
-    if snap.selesai:
-        if snap.state == "COMPLETED" and keputusan == "setuju":
+    # Sesudah dosen menyetujui, proses masih bisa berjalan untuk mengirim email; keputusannya sudah final.
+    disetujui = keputusan == "setuju" and (
+        snap.state == "COMPLETED" or (snap.state == "ACTIVE" and TUGAS_TINJAU not in snap.aktif)
+    )
+    if snap.selesai or disetujui:
+        if disetujui:
             p.status, p.tahap = "disetujui", "selesai"
             if catatan:
                 p.catatan = str(catatan)
@@ -558,8 +562,10 @@ def ajukan(body: JudulIn, saya: Saya, db: DB, hari: Hari) -> dict:
                 business_key=str(p.id),
                 variabel={
                     "pembimbing": email,
+                    "email_mahasiswa": _email(db, saya.orang_id) or "",
                     "initiator": s.alurkerja_initiator or klien.username,
-                    # Nama mahasiswa sengaja tidak dikirim ke AlurKerja (hanya NIM).
+                    # Nama dipakai email pemberitahuan di BPMN; laporan Analytics tidak memuat nama.
+                    "nama_mahasiswa": saya.orang.nama_lengkap,
                     "nim_mahasiswa": saya.orang.nim or "",
                     "id_pengajuan": str(p.id),
                     "prodi": prodi.nama if prodi else "",

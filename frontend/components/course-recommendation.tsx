@@ -13,11 +13,13 @@ import { CourseDashboard } from '@/components/course-dashboard'
 import type { CourseRecommendationResult, GuideInfo, KhsCourse, KhsStudent, NonCourseActivity } from '@/src/types/khs'
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6
-const steps = ['Unggah KHS', 'Preview', 'Input nilai', 'Panduan akademik', 'Target akademik', 'Rekomendasi']
+const steps = ['Unggah KHS', 'Pratinjau', 'Input nilai', 'Panduan akademik', 'Semester & target', 'Rekomendasi']
 const gradeOptions = GRADE_OPTIONS
 const activityOptions = ['Pengembangan Diri Qur\'ani', 'Student Soft Skill Development', 'Pelatihan Kepemimpinan dan Dakwah', 'Pendalaman Nilai Dasar Islam', 'Pelatihan Pengembangan Diri']
 const initialStudent: KhsStudent = { name: '-', nim: '-', faculty: '-', program: '-', advisor: '-', credits: '-', gpa: '-' }
 const totalSteps = 5
+// Rentang yang sama dengan batas semester tujuan di layanan identity.
+const SEMESTER_OPTIONS = Array.from({ length: 14 }, (_, i) => i + 1)
 const MAX_KHS_FILE_SIZE = 10_000_000
 
 function fileSizeInMb(bytes: number) {
@@ -41,14 +43,16 @@ export function CourseRecommendation({ studentFallback, studentId, startInWorkfl
   const [guideError, setGuideError] = useState('')
   const [isProcessing, setIsProcessing] = useState(false)
   const [target, setTarget] = useState<AcademicTarget | null>(null)
+  // Diisi mahasiswa: KHS sering tidak memuat semester, sehingga sistem tidak menebaknya.
+  const [semester, setSemester] = useState<number | null>(null)
   const [student, setStudent] = useState<KhsStudent>(initialStudent)
   const [grades, setGrades] = useState<KhsCourse[]>([])
   const [activities, setActivities] = useState<NonCourseActivity[]>([])
   const [error, setError] = useState('')
   const [result, setResult] = useState<CourseRecommendationResult | null>(null)
   const personalGuide = Boolean(guide?.panduanPribadi)
-  const currentTitle = step === 1 ? 'Unggah KHS' : step === 2 ? 'Preview KHS' : step === 3 ? 'Input dan edit nilai' : step === 4 ? (personalGuide ? 'Panduan akademik Anda' : 'Panduan akademik prodi Anda') : step === 5 ? 'Target Akademik' : 'Rekomendasi mata kuliah'
-  const currentDescription = step === 1 ? 'Pastikan file KHS Anda dalam format PDF.' : step === 2 ? 'Pastikan seluruh data sudah benar sebelum melanjutkan.' : step === 3 ? 'Perbaiki hasil ekstraksi KHS sebelum lanjut ke rekomendasi.' : step === 4 ? (personalGuide ? 'Unggah panduan akademik Anda (PDF). Rekomendasi disusun dari berkas yang Anda unggah.' : 'Rekomendasi disusun dari panduan akademik resmi program studi Anda. Anda tidak perlu mengunggahnya.') : step === 5 ? 'Pilih prioritas studi Anda untuk hasil rekomendasi yang lebih terpersonalisasi.' : 'Rekomendasi disusun berdasarkan data akademik dan target Anda.'
+  const currentTitle = step === 1 ? 'Unggah KHS' : step === 2 ? 'Pratinjau KHS' : step === 3 ? 'Input dan edit nilai' : step === 4 ? (personalGuide ? 'Panduan akademik Anda' : 'Panduan akademik prodi Anda') : step === 5 ? 'Semester dan target akademik' : 'Rekomendasi mata kuliah'
+  const currentDescription = step === 1 ? 'Pastikan file KHS Anda dalam format PDF.' : step === 2 ? 'Pastikan seluruh data sudah benar sebelum melanjutkan.' : step === 3 ? 'Perbaiki hasil ekstraksi KHS sebelum lanjut ke rekomendasi.' : step === 4 ? (personalGuide ? 'Unggah panduan akademik Anda (PDF). Rekomendasi disusun dari berkas yang Anda unggah.' : 'Rekomendasi disusun dari panduan akademik resmi program studi Anda. Anda tidak perlu mengunggahnya.') : step === 5 ? 'Isi semester yang akan ditempuh, lalu pilih prioritas studi Anda.' : 'Rekomendasi disusun berdasarkan data akademik dan target Anda.'
 
   function upload(input: HTMLInputElement) {
     const selected = input.files?.[0]
@@ -62,6 +66,7 @@ export function CourseRecommendation({ studentFallback, studentId, startInWorkfl
     setStudent(initialStudent)
     setGrades([])
     setResult(null)
+    setSemester(null)
     input.value = ''
   }
 
@@ -90,7 +95,7 @@ export function CourseRecommendation({ studentFallback, studentId, startInWorkfl
   async function generate() {
     setIsProcessing(true)
     try {
-      setResult(await khsService.recommend(student, grades, fingerprint))
+      setResult(await khsService.recommend(student, grades, semester!, fingerprint))
       setStep(6)
     } catch (caught) {
       setError(errorMessage(caught, 'Rekomendasi tidak dapat dibuat. Coba lagi.'))
@@ -112,6 +117,7 @@ export function CourseRecommendation({ studentFallback, studentId, startInWorkfl
       if (grades.length === 0) { setError('Minimal harus ada 1 mata kuliah.'); return }
       if (grades.some((course) => !course.name.trim())) { setError('Lengkapi nama semua mata kuliah atau hapus baris yang kosong.'); return }
     }
+    if (step === 5 && !semester) { setError('Silakan pilih semester yang akan Anda tempuh.'); return }
     if (step === 5 && !target) { setError('Silakan pilih target akademik terlebih dahulu.'); return }
     setError('')
     if (step === 5) { await generate(); return }
@@ -166,6 +172,7 @@ export function CourseRecommendation({ studentFallback, studentId, startInWorkfl
     setInputResetKey((value) => value + 1)
     setIsProcessing(false)
     setTarget(null)
+    setSemester(null)
     setStudent(initialStudent)
     setGrades([])
     setActivities([])
@@ -181,16 +188,16 @@ export function CourseRecommendation({ studentFallback, studentId, startInWorkfl
   return <div className="page-content course-page">
     {studentId && <button type="button" className="back-link" onClick={() => onBackToDashboard ? onBackToDashboard() : setInWorkflow(false)}><ArrowLeft /> Kembali ke ringkasan</button>}
     {step < 6 && <div className="course-heading"><div><h1>{currentTitle}</h1><p>{currentDescription}</p></div><span className="step-label">Langkah {step} dari 5</span></div>}
-    {step < 6 && <div className="workflow-stepper desktop-workflow-stepper" aria-label="Progress rekomendasi mata kuliah">{steps.slice(0, 5).map((label, index) => <div className={`workflow-step ${index + 1 < step ? 'done' : ''} ${index + 1 === step ? 'current' : ''}`} key={label}><span>{index + 1 < step ? <Check /> : index + 1}</span><b>{label}</b></div>)}</div>}
-    {step < 6 && <div ref={mobileStepperRef} className="workflow-stepper mobile-workflow-stepper" aria-label="Progress rekomendasi mata kuliah">{steps.slice(0, totalSteps).map((label, index) => <div className={`workflow-step ${index + 1 < step ? 'done' : ''} ${index + 1 === step ? 'current' : ''}`} data-current={index + 1 === step || undefined} key={label}><span>{index + 1 < step ? <Check /> : index + 1}</span><b>{label}</b></div>)}</div>}
+    {step < 6 && <div className="workflow-stepper desktop-workflow-stepper" aria-label="Kemajuan rekomendasi mata kuliah">{steps.slice(0, 5).map((label, index) => <div className={`workflow-step ${index + 1 < step ? 'done' : ''} ${index + 1 === step ? 'current' : ''}`} key={label}><span>{index + 1 < step ? <Check /> : index + 1}</span><b>{label}</b></div>)}</div>}
+    {step < 6 && <div ref={mobileStepperRef} className="workflow-stepper mobile-workflow-stepper" aria-label="Kemajuan rekomendasi mata kuliah">{steps.slice(0, totalSteps).map((label, index) => <div className={`workflow-step ${index + 1 < step ? 'done' : ''} ${index + 1 === step ? 'current' : ''}`} data-current={index + 1 === step || undefined} key={label}><span>{index + 1 < step ? <Check /> : index + 1}</span><b>{label}</b></div>)}</div>}
     {step === 1 && <UploadStep inputKey={inputResetKey} progress={progress} file={file} error={error} onUpload={upload} onRemove={() => { setFile(null); setAnalyzedFile(null); setGrades([]); setStudent(initialStudent); setResult(null); setError('') }} />}
     {step === 2 && <PreviewStep progress={progress} file={file} isProcessing={isProcessing} student={student} grades={grades} />}
     {step === 3 && <EditStep progress={progress} grades={grades} setGrades={setGrades} activities={activities} setActivities={setActivities} totalCredits={totalCredits} />}
     {step === 4 && <GuideStep progress={progress} guide={guide} loading={guideLoading} error={guideError} onRetry={() => void loadGuide()} onUploaded={(g) => setGuide(g)} />}
-    {step === 5 && <TargetStep progress={progress} target={target} setTarget={setTarget} />}
+    {step === 5 && <TargetStep progress={progress} target={target} setTarget={setTarget} semester={semester} setSemester={(value) => { setSemester(value); setError('') }} />}
     {step === 6 && target && result && <ResultsStep student={student} target={target} grades={grades} activities={activities} result={result} file={file} submission={submission} onSubmissionChange={setSubmission} />}
     {error && <p className="form-error" role="alert">{error}</p>}
-    <div className="workflow-actions" role="group" aria-label="Navigasi langkah rekomendasi">{step > 1 && step < 6 && <button className="outline-button" onClick={back}>Kembali</button>}{step < 6 ? <button className="primary" onClick={next} disabled={isProcessing || step === 1 && !file || step === 2 && (!analyzedFile || !grades.length) || step === 4 && !guide?.panduanId}>{isProcessing ? <><Loader2 className="spin" /> Sedang memproses...</> : <>{step === 1 ? 'Lanjut ke preview' : step === 5 ? 'Lihat hasil rekomendasi' : step === 3 ? 'Simpan dan lanjut' : 'Lanjut'}</>}</button> : <button className="primary" onClick={() => setRestartOpen(true)}>Mulai ulang</button>}</div>{restartOpen && <RestartDialog onCancel={() => setRestartOpen(false)} onConfirm={resetWorkflow} />}
+    <div className="workflow-actions" role="group" aria-label="Navigasi langkah rekomendasi">{step > 1 && step < 6 && <button className="outline-button" onClick={back}>Kembali</button>}{step < 6 ? <button className="primary" onClick={next} disabled={isProcessing || step === 1 && !file || step === 2 && (!analyzedFile || !grades.length) || step === 4 && !guide?.panduanId}>{isProcessing ? <><Loader2 className="spin" /> Sedang memproses...</> : <>{step === 1 ? 'Lanjut ke pratinjau' : step === 5 ? 'Lihat hasil rekomendasi' : step === 3 ? 'Simpan dan lanjut' : 'Lanjut'}</>}</button> : <button className="primary" onClick={() => setRestartOpen(true)}>Mulai ulang</button>}</div>{restartOpen && <RestartDialog onCancel={() => setRestartOpen(false)} onConfirm={resetWorkflow} />}
     {isProcessing && step === 5 && <RecommendationLoadingModal />}
   </div>
 }
@@ -198,10 +205,12 @@ export function CourseRecommendation({ studentFallback, studentId, startInWorkfl
 function UploadStep({ inputKey, progress, file, error, onUpload, onRemove }: { inputKey: number; progress: number; file: File | null; error: string; onUpload: (input: HTMLInputElement) => void; onRemove: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null)
   const openPicker = () => inputRef.current?.click()
-  return <section className="workflow-card"><div className="card-topline"><b>Langkah 1 dari 5</b><span>Unggah KHS</span></div><div className="progress-line"><i style={{ width: `${progress}%` }} /></div><h2>Unggah KHS</h2><p>Pilih file KHS terlebih dahulu. Sistem akan memeriksa dan menganalisisnya pada langkah Preview.</p><div className={`upload-zone ${file ? 'uploaded' : ''}`} role="button" tabIndex={0} onClick={openPicker} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openPicker() } }}><input key={inputKey} ref={inputRef} type="file" accept="application/pdf" onChange={(event) => onUpload(event.currentTarget)} /><div className="upload-icon">{file ? <Check /> : <Upload />}</div><strong>{file ? file.name : 'Klik untuk memilih file KHS'}</strong><small>{file ? `${fileSizeInMb(file.size)} · PDF · siap ditinjau` : 'Format PDF · Maksimal 10 MB'}</small><div className="upload-actions"><button type="button" className="primary small" onClick={(event) => { event.stopPropagation(); openPicker() }}>{file ? 'Ganti file' : 'Pilih file'}</button>{file && <button type="button" className="outline-button small" onClick={(event) => { event.stopPropagation(); onRemove() }}><X /> Hapus</button>}</div></div>{error && <p className="form-error">{error}</p>}</section>
+  return <section className="workflow-card"><div className="card-topline"><b>Langkah 1 dari 5</b><span>Unggah KHS</span></div><div className="progress-line"><i style={{ width: `${progress}%` }} /></div><h2>Unggah KHS</h2><p>Pilih file KHS terlebih dahulu. Sistem akan memeriksa dan menganalisisnya pada langkah Pratinjau.</p><div className={`upload-zone ${file ? 'uploaded' : ''}`} role="button" tabIndex={0} onClick={openPicker} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openPicker() } }}><input key={inputKey} ref={inputRef} type="file" accept="application/pdf" onChange={(event) => onUpload(event.currentTarget)} /><div className="upload-icon">{file ? <Check /> : <Upload />}</div><strong>{file ? file.name : 'Klik untuk memilih file KHS'}</strong><small>{file ? `${fileSizeInMb(file.size)} · PDF · siap ditinjau` : 'Format PDF · Maksimal 10 MB'}</small><div className="upload-actions"><button type="button" className="primary small" onClick={(event) => { event.stopPropagation(); openPicker() }}>{file ? 'Ganti file' : 'Pilih file'}</button>{file && <button type="button" className="outline-button small" onClick={(event) => { event.stopPropagation(); onRemove() }}><X /> Hapus</button>}</div></div>{error && <p className="form-error">{error}</p>}</section>
 }
 
-function PreviewStep({ progress, file, isProcessing, student, grades }: { progress: number; file: File | null; isProcessing: boolean; student: KhsStudent; grades: KhsCourse[] }) { return <section className="workflow-card"><div className="card-topline"><b>Langkah 2 dari 5</b><span>Preview & analisis</span></div><div className="progress-line"><i style={{ width: `${progress}%` }} /></div>{isProcessing ? <div className="processing-state"><BrandedLoading message="Sedang menganalisis KHS..." /><small>{file ? `${file.name} · ${fileSizeInMb(file.size)}` : 'Membaca dokumen KHS'}</small><small>Membaca identitas mahasiswa dan mengekstrak daftar nilai. Proses ini bisa memakan waktu hingga satu menit.</small></div> : <><h2>Hasil preview KHS</h2><p>Periksa identitas dan daftar nilai berikut. Jika ada peringatan, kembali dan unggah KHS yang benar.</p><div className="student-summary">{Object.entries(student).map(([key, value]) => <div key={key}><span>{key}</span><b>{value}</b></div>)}</div><h2>Daftar mata kuliah</h2><div className="academic-table-scroll"><div className="academic-table"><div className="table-row table-head"><span>No</span><span>Kode</span><span>Mata kuliah</span><span>SKS</span><span>Nilai</span></div>{grades.map((course, index) => <div className="table-row" key={`${course.code}-${index}`}><span>{index + 1}</span><span>{course.code}</span><b>{course.name}</b><span>{course.credits}</span><strong>{course.grade}</strong></div>)}</div></div></>}</section> }
+const STUDENT_LABELS: Record<keyof KhsStudent, string> = { name: 'Nama', nim: 'NIM', faculty: 'Fakultas', program: 'Program Studi', advisor: 'Dosen PA', credits: 'SKS', gpa: 'IPK' }
+
+function PreviewStep({ progress, file, isProcessing, student, grades }: { progress: number; file: File | null; isProcessing: boolean; student: KhsStudent; grades: KhsCourse[] }) { return <section className="workflow-card"><div className="card-topline"><b>Langkah 2 dari 5</b><span>Pratinjau & analisis</span></div><div className="progress-line"><i style={{ width: `${progress}%` }} /></div>{isProcessing ? <div className="processing-state"><BrandedLoading message="Sedang menganalisis KHS..." /><small>{file ? `${file.name} · ${fileSizeInMb(file.size)}` : 'Membaca dokumen KHS'}</small><small>Membaca identitas mahasiswa dan mengekstrak daftar nilai. Proses ini bisa memakan waktu hingga satu menit.</small></div> : <><h2>Hasil pratinjau KHS</h2><p>Periksa identitas dan daftar nilai berikut. Jika ada peringatan, kembali dan unggah KHS yang benar.</p><div className="student-summary">{Object.entries(student).map(([key, value]) => <div key={key}><span>{STUDENT_LABELS[key as keyof KhsStudent]}</span><b>{value}</b></div>)}</div><h2>Daftar mata kuliah</h2><div className="academic-table-scroll"><div className="academic-table"><div className="table-row table-head"><span>No</span><span>Kode</span><span>Mata kuliah</span><span>SKS</span><span>Nilai</span></div>{grades.map((course, index) => <div className="table-row" key={`${course.code}-${index}`}><span>{index + 1}</span><span>{course.code}</span><b>{course.name}</b><span>{course.credits}</span><strong>{course.grade}</strong></div>)}</div></div></>}</section> }
 
 function EditStep({ progress, grades, setGrades, activities, setActivities, totalCredits }: { progress: number; grades: KhsCourse[]; setGrades: (value: KhsCourse[]) => void; activities: NonCourseActivity[]; setActivities: (value: NonCourseActivity[]) => void; totalCredits: number }) {
   const [activity, setActivity] = useState<NonCourseActivity>({ name: '', group: '', year: '2026', grade: '' })
@@ -264,6 +273,7 @@ function GuideStep({ progress, guide, loading, error, onRetry, onUploaded }: { p
       <div className="card-topline"><b>Langkah 4 dari 5</b><span>Panduan akademik</span></div>
       <div className="progress-line"><i style={{ width: `${progress}%` }} /></div>
       <h2>{pribadi ? 'Panduan akademik Anda' : 'Panduan akademik prodi Anda'}</h2>
+      {pribadi && <p>Di kampus Anda namanya bisa <b>Buku Panduan/Pedoman Akademik</b>, <b>Buku Pedoman Pendidikan</b>, <b>Buku Kurikulum</b>, atau <b>Katalog Program Studi</b>. Pilih yang memuat daftar mata kuliah per semester beserta kode dan SKS, bukan petunjuk key-in, kalender akademik, atau KHS.</p>}
       {loading ? (
         <div className="processing-state"><Loader2 className="spin" /><strong>Memuat panduan akademik...</strong></div>
       ) : guide?.panduanId ? (
@@ -292,7 +302,7 @@ function GuideStep({ progress, guide, loading, error, onRetry, onUploaded }: { p
         </>
       ) : pribadi ? (
         <>
-          <p>Anda belum mengunggah panduan akademik. Unggah PDF panduan Anda untuk melanjutkan.</p>
+          <p>Anda belum mengunggah dokumen tersebut. Unggah berkas PDF-nya untuk melanjutkan.</p>
           <input ref={inputRef} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => void onPick(e.currentTarget)} />
           <div className="upload-actions">
             <button type="button" className="primary small" onClick={() => inputRef.current?.click()} disabled={uploading}>{uploading ? 'Mengunggah...' : 'Unggah panduan (PDF)'}</button>
@@ -310,7 +320,7 @@ function GuideStep({ progress, guide, loading, error, onRetry, onUploaded }: { p
   )
 }
 
-function TargetStep({ progress, target, setTarget }: { progress: number; target: AcademicTarget | null; setTarget: (value: AcademicTarget) => void }) { return <section className="workflow-card"><div className="card-topline"><b>Langkah 5 dari 5</b><span>Target akademik</span></div><div className="progress-line"><i style={{ width: `${progress}%` }} /></div><h2>Apa prioritas studi Anda?</h2><div className="target-options">{academicTargets.map((option) => <label className={`target-option ${target === option.id ? 'selected' : ''}`} key={option.id}><input type="radio" name="target" checked={target === option.id} onChange={() => setTarget(option.id)} /><span className="radio-dot" /><div><b>{option.title}</b><p>{option.description}</p></div><strong>Nilai minimal<br />{option.minimum}</strong></label>)}</div></section> }
+function TargetStep({ progress, target, setTarget, semester, setSemester }: { progress: number; target: AcademicTarget | null; setTarget: (value: AcademicTarget) => void; semester: number | null; setSemester: (value: number | null) => void }) { return <section className="workflow-card"><div className="card-topline"><b>Langkah 5 dari 5</b><span>Semester & target</span></div><div className="progress-line"><i style={{ width: `${progress}%` }} /></div><label className="semester-field"><b>Semester berapa yang akan Anda tempuh?</b><small>Rekomendasi mata kuliah disusun untuk semester ini.</small><select value={semester ?? ''} onChange={(event) => setSemester(event.target.value ? Number(event.target.value) : null)} required><option value="" disabled>Pilih semester</option>{SEMESTER_OPTIONS.map((value) => <option key={value} value={value}>Semester {value}</option>)}</select></label><h2>Apa prioritas studi Anda?</h2><div className="target-options">{academicTargets.map((option) => <label className={`target-option ${target === option.id ? 'selected' : ''}`} key={option.id}><input type="radio" name="target" checked={target === option.id} onChange={() => setTarget(option.id)} /><span className="radio-dot" /><div><b>{option.title}</b><p>{option.description}</p></div><strong>Nilai minimal<br />{option.minimum}</strong></label>)}</div></section> }
 
 function RecommendationLoadingModal() {
   return <div className="recommendation-loading-backdrop" role="presentation">
@@ -331,7 +341,7 @@ function ResultsStep({ student, target, grades, activities, result, file, submis
   const attentionCourses = result.evaluasi_nilai.map((item) => { const sks = creditsByCode.get(item.kode.toUpperCase()); return { name: item.nama, code: item.kode, credits: sks ? `${sks} SKS` : undefined, note: item.saran, grade: item.nilai } })
   const belowTargetCandidates = grades.map((course) => ({ name: course.name, code: course.code, credits: `${course.credits} SKS`, grade: course.grade }))
   return <div className="results-stack">
-    <div className="result-hero result-hero-with-action"><div><h2>Halo, {student.name}</h2><p>Mahasiswa {student.program}. Sudah menempuh {student.credits} dengan IPK kumulatif {student.gpa}. Rekomendasi ini disusun untuk semester {result.semester_target}.</p>{result.ringkasan && <p>{result.ringkasan}</p>}{result.panduan && <p><small>Dasar rekomendasi: {result.panduan.pribadi ? `Panduan yang Anda unggah, versi ${result.panduan.versi}` : `Panduan akademik Prodi ${result.panduan.prodi.nama}, versi ${result.panduan.versi}`}.</small></p>}{result.peringatan?.map((warning) => <p className="form-error" role="status" key={warning}>{warning}</p>)}</div><div className="result-actions"><button type="button" className="outline-button export-pdf-button" onClick={() => window.print()}><Download /> Export ke PDF</button></div></div>
+    <div className="result-hero result-hero-with-action"><div><h2>Halo, {student.name}</h2><p>Mahasiswa {student.program}. Sudah menempuh {student.credits} dengan IPK kumulatif {student.gpa}. Rekomendasi ini disusun untuk semester {result.semester_target}.</p>{result.ringkasan && <p>{result.ringkasan}</p>}{result.panduan && <p><small>Dasar rekomendasi: {result.panduan.pribadi ? `Panduan yang Anda unggah, versi ${result.panduan.versi}` : `Panduan akademik Prodi ${result.panduan.prodi.nama}, versi ${result.panduan.versi}`}.</small></p>}{result.peringatan?.map((warning) => <p className="form-error" role="status" key={warning}>{warning}</p>)}</div><div className="result-actions"><button type="button" className="outline-button export-pdf-button" onClick={() => window.print()}><Download /> Ekspor ke PDF</button></div></div>
     <SubmitCard result={result} file={file} submission={submission} onChange={onSubmissionChange} />
     <ResultSection title="Rekomendasi berdasarkan panduan akademik" description={`Mata kuliah semester ${result.semester_target} sesuai panduan prodi.`} tone="blue" items={nextCourses} />
     <ResultSection title="Mata kuliah yang perlu diulang" description="Nilai pada mata kuliah berikut belum memenuhi ketentuan akademik. Prioritaskan untuk ditinjau kembali." tone="purple" items={attentionCourses} />

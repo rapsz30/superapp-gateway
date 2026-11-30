@@ -7,6 +7,7 @@ import { BarChartOutlined, CheckSquareOutlined, HistoryOutlined, HomeOutlined, L
 import { useCurrentUser } from '@/src/hooks/use-current-user'
 import { BrandLogo, BrandedLoading } from '@/components/brand'
 import { authService, type AuthUser } from '@/src/services/auth-service'
+import { MemuatHalaman, usePindahMenu } from '@/components/admin/pindah-menu'
 
 const { Header, Sider, Content } = Layout
 
@@ -41,6 +42,12 @@ export function DosenShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
   const [collapsed, setCollapsed] = useState(false)
+  // Hanya menu sesuai peran yang diunduh lebih dulu.
+  const { tujuan, pindah } = usePindahMenu([
+    ...(user?.roles.some((r) => r === 'dosen_pa' || r === 'kaprodi') ? TUGAS_AKHIR : []),
+    ...(user?.roles.includes('dosen_pa') ? PEMBIMBING : []),
+    ...(user?.roles.some((r) => ['kaprodi', 'superadmin', 'kajur', 'dekan'].includes(r)) ? KAPRODI : []),
+  ].map((item) => item.key))
 
   if (loading) return <div className="admin-loading"><BrandedLoading message="Memuat sesi pengguna..." /></div>
 
@@ -57,7 +64,9 @@ export function DosenShell({ children }: { children: React.ReactNode }) {
     ...((kaprodi || pengelola) ? [{ type: 'group' as const, key: 'kp', label: 'Pengelola program studi', children: KAPRODI.filter((item) => item.key !== '/dosen/pembimbing-ta' || kaprodi) }] : []),
   ]
   const halaman = [...TUGAS_AKHIR, ...PEMBIMBING, ...KAPRODI].find((item) => pathname === item.key || pathname.startsWith(`${item.key}/`))
-  const judul = halaman?.label ?? (pathname.startsWith('/dosen/pengajuan/') ? 'Detail pengajuan' : 'Ruang dosen')
+  const menuTujuan = [...TUGAS_AKHIR, ...PEMBIMBING, ...KAPRODI].find((item) => item.key === tujuan)
+  const menuAktif = menuTujuan ?? halaman
+  const judul = menuAktif?.label ?? (pathname.startsWith('/dosen/pengajuan/') ? 'Detail pengajuan' : 'Ruang dosen')
   const terlarang = (!pa && !kaprodi && pathname.startsWith('/dosen/judul')) || (!pa && PEMBIMBING.some((i) => pathname.startsWith(i.key))) || (!kaprodi && pathname.startsWith('/dosen/pembimbing-ta')) || (!kaprodi && !pengelola && KAPRODI.some((i) => pathname.startsWith(i.key)))
 
   function keluar() {
@@ -70,7 +79,7 @@ export function DosenShell({ children }: { children: React.ReactNode }) {
       <Layout className="admin-layout">
         <Sider trigger={null} collapsible collapsed={collapsed} onCollapse={setCollapsed} breakpoint="lg" collapsedWidth={0} width={230} theme="light">
           <div className="admin-brand"><BrandLogo variant="mark" className="admin-brand-logo admin-brand-logo-mark" />{!collapsed && <span className="admin-brand-name">Ruang dosen</span>}</div>
-          <Menu mode="inline" selectedKeys={halaman ? [halaman.key] : []} items={menu} onClick={({ key }) => router.push(key)} />
+          <Menu mode="inline" selectedKeys={menuAktif ? [menuAktif.key] : []} items={menu} onClick={({ key }) => pindah(key)} />
           <div className="admin-sider-bottom">
             {kaprodi && <Link href="/admin/beranda"><SettingOutlined /> Kelola prodi</Link>}
             <Link href="/beranda"><HomeOutlined /> Kembali ke beranda</Link>
@@ -89,7 +98,7 @@ export function DosenShell({ children }: { children: React.ReactNode }) {
           </Header>
           <Content className="admin-content">
             <div className="admin-content-heading"><Typography.Title level={3} className="admin-page-title">{judul}</Typography.Title></div>
-            {terlarang ? <Result status="403" title="Bukan peran Anda" subTitle="Halaman ini tidak tersedia untuk peran Anda." /> : children}
+            {tujuan && tujuan !== pathname ? <MemuatHalaman /> : terlarang ? <Result status="403" title="Bukan peran Anda" subTitle="Halaman ini tidak tersedia untuk peran Anda." /> : children}
           </Content>
         </Layout>
       </Layout>

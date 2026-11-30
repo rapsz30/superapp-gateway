@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
+from src.domain.preferences import duration_matches
 from src.infrastructure.db.models import RecommendationItem
 
 
@@ -324,8 +325,8 @@ def format_assessment_summary(
     # Map duration preference to readable text
     duration_text_map = {
         "short": "short courses (< 2 hours)",
-        "medium": "medium-length courses (2-10 hours)",
-        "long": "comprehensive/long courses (> 10 hours)",
+        "medium": "medium-length courses (2-6 hours)",
+        "long": "comprehensive/long courses (> 6 hours)",
         "any": "any duration",
     }
     duration_text = duration_text_map.get(duration_pref, "any duration")
@@ -652,12 +653,9 @@ def format_assessment_summary(
                     personalization_matches.append("Matches interest: " + ", ".join(matched_techs))
 
             level = str(metadata.get("level", "")).lower()
-            if duration_pref == "short" and "beginner" in level:
-                personalization_matches.append("Suitable for beginners (short duration)")
-            elif duration_pref == "medium" and "intermediate" in level:
-                personalization_matches.append("Intermediate level matches preference")
-            elif duration_pref == "long" and ("advanced" in level or "all levels" in level):
-                personalization_matches.append("Comprehensive/advanced content matches preference")
+            hours = float(metadata.get("duration_hours") or 0)
+            if duration_pref != "any" and hours and duration_matches(duration_pref, hours):
+                personalization_matches.append("Duration matches preference")
 
             is_paid = str(metadata.get("is_paid", "True")).lower() == "true"
             if payment_pref == "free" and not is_paid:

@@ -6,15 +6,17 @@ from fastapi import FastAPI
 
 from src.api.errors import pasang_penangan
 from src.api.routes import ai_pemakaian, akademik, analitik, audit, auth, internal, judul, obrolan_judul, orang, panduan, pengajuan, penugasan, ringkasan, struktur
-from src.domain import akun_alurkerja
+from src.domain import akun_alurkerja, asesmen_microcred
 
 
 @asynccontextmanager
 async def _hidup(_: FastAPI):
-    berhenti = akun_alurkerja.mulai_latar()  # None bila sinkron akun tidak dikonfigurasi
+    # Masing-masing None bila fiturnya tidak dikonfigurasi.
+    latar = [akun_alurkerja.mulai_latar(), asesmen_microcred.mulai_latar()]
     yield
-    if berhenti:
-        berhenti.set()
+    for berhenti in latar:
+        if berhenti:
+            berhenti.set()
 
 
 app = FastAPI(title="identity", version="0.1.0", lifespan=_hidup)

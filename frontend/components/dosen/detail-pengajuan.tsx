@@ -1,13 +1,15 @@
 'use client'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Alert, App, Button, Card, Descriptions, Flex, Input, Table, Typography } from 'antd'
+import { Alert, App, Button, Card, Descriptions, Flex, Input, Table, Tag, Tooltip, Typography } from 'antd'
 import { ArrowLeftOutlined, CheckOutlined, RollbackOutlined } from '@ant-design/icons'
 import { BrandedLoading } from '@/components/brand'
 import { errorMessage } from '@/src/lib/api'
 import { dosenService } from '@/src/services/dosen-service'
-import { TagKeadaan, useMuat, waktu } from './bersama'
+import { TagKeadaan, kaliRevisi, useMuat, waktu } from './bersama'
+import { Butir } from './butir'
 import { useDosen } from './dosen-shell'
+import { NilaiMahasiswa } from './nilai-mahasiswa'
 
 export function DetailPengajuan({ id }: { id: string }) {
   const dosen = useDosen()
@@ -65,30 +67,32 @@ export function DetailPengajuan({ id }: { id: string }) {
       {galat && <Alert type="error" showIcon title={galat} />}
       {p.pesan_galat && <Alert type="error" showIcon title="Proses bermasalah" description={p.pesan_galat} />}
 
-      <Card className="dosen-detail-identity" title={<div className="dosen-detail-title"><Typography.Text className="dosen-detail-eyebrow">RENCANA STUDI</Typography.Text><Typography.Title level={4}>{p.mahasiswa?.nama_lengkap ?? 'Mahasiswa'}</Typography.Title><Typography.Text type="secondary">Semester {p.semester_target} · {p.prodi?.nama ?? 'Program studi'}</Typography.Text></div>} extra={<TagKeadaan p={p} />}>
+      <Card className="dosen-detail-identity" title={<div className="dosen-detail-title"><Typography.Text className="dosen-detail-eyebrow">RENCANA STUDI</Typography.Text><Typography.Title level={4}>{p.mahasiswa?.nama_lengkap ?? 'Mahasiswa'}</Typography.Title><Flex align="center" gap={8} wrap><Tag color="blue" className="dosen-semester">Rencana untuk semester {p.semester_target}</Tag><Typography.Text type="secondary">{p.prodi?.nama ?? 'Program studi'}</Typography.Text></Flex></div>} extra={<TagKeadaan p={p} />}>
         <Descriptions column={{ xs: 1, md: 2 }} items={[
           { key: 'nim', label: 'NIM', children: p.mahasiswa?.nim ?? '—' },
           { key: 'prodi', label: 'Program studi', children: p.prodi?.nama ?? '—' },
-          { key: 'semester', label: 'Semester tujuan', children: p.semester_target },
+          { key: 'semester', label: 'Semester tujuan', children: `Semester ${p.semester_target}` },
           { key: 'dpa', label: 'Pembimbing akademik', children: p.dpa?.nama_lengkap ?? '—' },
-          { key: 'panduan', label: 'Panduan dipakai', children: `Versi ${p.panduan.versi}${p.panduan.versi_aktif_sekarang && p.panduan.versi_aktif_sekarang !== p.panduan.versi ? ` (yang aktif sekarang versi ${p.panduan.versi_aktif_sekarang})` : ''}` },
+          { key: 'panduan', label: 'Pedoman akademik acuan', children: `Versi ${p.panduan.versi}${p.panduan.versi_aktif_sekarang && p.panduan.versi_aktif_sekarang !== p.panduan.versi ? ` (terbaru: versi ${p.panduan.versi_aktif_sekarang})` : ''}` },
           { key: 'diajukan', label: 'Diajukan', children: waktu(p.diajukan_pada) },
-          { key: 'revisi', label: 'Jumlah revisi', children: p.jumlah_revisi },
+          { key: 'revisi', label: 'Direvisi', children: kaliRevisi(p.jumlah_revisi) },
           { key: 'putus', label: 'Diputuskan', children: waktu(p.diputuskan_pada) },
         ]} />
         {p.catatan_dpa && <Alert type="info" showIcon title="Catatan pembimbing akademik" description={p.catatan_dpa} />}
       </Card>
 
-      <Card className="dosen-detail-card" title="Ringkasan hasil bacaan KHS">
+      <Card className="dosen-detail-card" title="Ringkasan akademik dari KHS">
         <Descriptions column={{ xs: 1, md: 3 }} items={[
-          { key: 'ipk', label: 'IPK', children: bacaan.ipk ?? '—' },
-          { key: 'sks', label: 'SKS lulus', children: bacaan.sks_lulus ?? '—' },
-          { key: 'yakin', label: 'Keyakinan bacaan', children: typeof bacaan.keyakinan === 'number' ? `${Math.round(bacaan.keyakinan * 100)}%` : '—' },
-          { key: 'ulang', label: 'Mata kuliah wajib diulang', children: bacaan.mk_ulang?.length ? bacaan.mk_ulang.join(', ') : 'Tidak ada' },
+          { key: 'ipk', label: 'IPK', children: typeof bacaan.ipk === 'number' ? bacaan.ipk.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—' },
+          { key: 'sks', label: 'SKS yang sudah lulus', children: bacaan.sks_lulus ?? '—' },
+          { key: 'yakin', label: 'Ketepatan pembacaan KHS', children: typeof bacaan.keyakinan === 'number' ? <Tooltip title="Perkiraan sistem. Bila di bawah 90%, cocokkan nilainya dengan berkas KHS mahasiswa."><span tabIndex={0}>{Math.round(bacaan.keyakinan * 100)}%</span></Tooltip> : '—' },
+          { key: 'ulang', label: 'Mata kuliah yang perlu diulang', children: bacaan.mk_ulang?.length ? bacaan.mk_ulang.join(', ') : 'Tidak ada' },
         ]} />
       </Card>
 
-      <Card className="dosen-detail-card" title="Rencana studi yang direkomendasikan">
+      {(sayaDpa || dosen.roles.includes('superadmin')) && <NilaiMahasiswa id={id} kodeRencana={rencana?.rencana_mk?.map((mk) => mk.kode) ?? []} />}
+
+      <Card className="dosen-detail-card" title={`Rekomendasi rencana studi semester ${p.semester_target}`}>
         {!rencana?.rencana_mk?.length ? <Typography.Text type="secondary">Rencana belum tersedia.</Typography.Text> : (
           <Flex vertical gap={12}>
             {rencana.peringatan?.map((teks) => <Alert key={teks} type="warning" showIcon title={teks} />)}
@@ -96,16 +100,17 @@ export function DetailPengajuan({ id }: { id: string }) {
               rowKey="kode"
               dataSource={rencana.rencana_mk}
               pagination={false}
-              scroll={{ x: 'max-content' }}
+              scroll={{ x: 720 }}
+              tableLayout="fixed"
               columns={[
-                { title: 'Kode', dataIndex: 'kode' },
-                { title: 'Mata kuliah', dataIndex: 'nama' },
-                { title: 'SKS', dataIndex: 'sks', render: (v: number | null) => v ?? '—' },
-                { title: 'Alasan', dataIndex: 'alasan', width: 360 },
+                { title: 'Kode', dataIndex: 'kode', width: 100 },
+                { title: 'Mata kuliah', dataIndex: 'nama', width: '26%' },
+                { title: 'SKS', dataIndex: 'sks', width: 70, render: (v: number | null) => v ?? '—' },
+                { title: 'Alasan', dataIndex: 'alasan', render: (v: string) => <Butir teks={v} /> },
               ]}
             />
             <Typography.Text strong>Total: {rencana.total_sks ?? '—'} SKS</Typography.Text>
-            {rencana.alasan && <Typography.Paragraph>{rencana.alasan}</Typography.Paragraph>}
+            {rencana.alasan && <div><Typography.Text strong>Catatan sistem</Typography.Text><Butir teks={rencana.alasan} /></div>}
           </Flex>
         )}
       </Card>

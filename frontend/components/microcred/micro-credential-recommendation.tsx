@@ -24,12 +24,13 @@ import {
 type AssessmentStage = 'tracks' | 'introduction' | 'theory' | 'processing' | 'results'
 
 const trackColors = ['blue', 'lavender', 'mint', 'peach']
-const trackImages = [
-  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/backend_engineer-oXkb2OiGynHKE2yS547OIKldLrhbZO.png',
-  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cyber_security-FOXhXBLinDTZ4s6OoWVqogh84nmoOH.png',
-  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/data_analytics.jpg-QxcbQjAK3WzgfjuLbS1FQwsDONNqnW.webp',
-  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/frontend_engineer-Prf6N95a4lQjklHBto7UaWmxXqNTZu.png',
-]
+// Dipilih menurut slug track, bukan urutan, supaya gambar tidak tertukar saat daftar track berubah.
+const trackImages: Record<string, string> = {
+  'backend-engineer': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/backend_engineer-oXkb2OiGynHKE2yS547OIKldLrhbZO.png',
+  'cyber-security': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/cyber_security-FOXhXBLinDTZ4s6OoWVqogh84nmoOH.png',
+  'data-analyst': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/data_analytics.jpg-QxcbQjAK3WzgfjuLbS1FQwsDONNqnW.webp',
+  'frontend-engineer': 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/frontend_engineer-Prf6N95a4lQjklHBto7UaWmxXqNTZu.png',
+}
 
 export function MicroCredentialRecommendation({
   studentName,
@@ -176,7 +177,7 @@ export function MicroCredentialRecommendation({
           {tracks.map((track, idx) => (
             <article className="track-card" key={track.slug}>
               <div className={`track-art ${trackColors[idx % trackColors.length]}`}>
-                <img src={trackImages[idx % trackImages.length]} alt="" />
+                {trackImages[track.slug] && <img src={trackImages[track.slug]} alt="" />}
               </div>
               <div className="track-content">
                 <h3>{track.name}</h3>

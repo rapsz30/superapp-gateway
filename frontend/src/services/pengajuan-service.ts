@@ -24,6 +24,9 @@ export interface Submission {
   panduan: { versi: number; versi_aktif_sekarang: number | null }
   catatan_dpa: string | null
   jumlah_revisi: number
+  /** Ringkasan rencana studi; null selama rencana belum disusun. */
+  jumlah_mk?: number | null
+  total_sks?: number | null
   diajukan_pada: string
   diputuskan_pada: string | null
   /** Hasil langkah "baca KHS" (tanpa nama). */

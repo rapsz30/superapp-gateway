@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any
 import structlog
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
+from src.domain.preferences import normalize_preferences
 from src.domain.services.summary_formatter import format_assessment_summary
 from src.infrastructure.db.models import (
     Assessment,
@@ -328,7 +329,7 @@ class FusionService:
                 if not text_value:
                     continue
                 signals[key] = text_value
-        return signals
+        return normalize_preferences(signals)
 
     async def _extract_missed_topics(self, assessment_id: str) -> list[str]:
         """Extract topics from THEORETICAL/ESSAY questions that scored poorly (< 60%).

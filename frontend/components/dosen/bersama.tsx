@@ -64,6 +64,8 @@ export function TagKeadaan({ p }: { p: Submission }) {
 
 export const waktu = (iso: string | null) => (iso ? new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '—')
 
+export const kaliRevisi = (n: number) => (n > 0 ? `${n} kali` : 'Belum pernah')
+
 export function lama(iso: string): string {
   const jam = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 3_600_000))
   if (jam < 1) return 'kurang dari 1 jam'

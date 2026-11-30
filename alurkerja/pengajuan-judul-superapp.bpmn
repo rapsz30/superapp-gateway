@@ -3,8 +3,9 @@
   Pengajuan judul tugas akhir: mahasiswa mengajukan dari web, pembimbing TA memutuskan (Tasklist atau web),
   revisi dikembalikan ke mahasiswa. Dijalankan layanan identity; tidak ada External Task.
   Variabel awal: pembimbing, initiator, nim_mahasiswa, id_pengajuan, prodi, topik, judul, tema, ringkasan_judul,
-  jumlah_revisi. Keluaran tinjauan: keputusan (setuju | revisi), catatan_dosen.
-  Lihat docs/identity/14-pengajuan-judul-ta.md.
+  jumlah_revisi, email_mahasiswa. Keluaran tinjauan: keputusan (setuju | revisi), catatan_dosen.
+  Email (aktivitas Notif_*): ke pembimbing saat judul menunggu tinjauan, ke mahasiswa saat diminta revisi atau disetujui.
+  Lihat docs/identity/14-pengajuan-judul-ta.md dan 16-notifikasi-email.md.
 -->
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
                   xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
@@ -28,9 +29,16 @@
         <bpmn:flowNodeRef>Task_TinjauJudul</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_Judul</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_JudulDisetujui</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notif_Tinjau_Mulai</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notif_Tinjau</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notif_Tinjau_Akhir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notif_JudulDisetujui</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Mahasiswa" name="Mahasiswa (lewat web)">
         <bpmn:flowNodeRef>Task_PerbaikiJudul</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notif_Revisi_Mulai</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notif_Revisi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notif_Revisi_Akhir</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
 
@@ -58,14 +66,64 @@
     </bpmn:userTask>
 
     <bpmn:endEvent id="End_JudulDisetujui" name="Judul disetujui">
-      <bpmn:incoming>Flow_Setuju</bpmn:incoming>
+      <bpmn:incoming>Flow_Disetujui_Selesai</bpmn:incoming>
     </bpmn:endEvent>
+
+    <bpmn:sendTask id="Notif_JudulDisetujui" name="Email persetujuan ke mahasiswa" camunda:asyncBefore="true" camunda:expression="${emailContext.getInstance(execution.getTenantId(), 'default').setExecution(execution).setFrom('StudentGateway &lt;no-reply@studentgateway.id&gt;').setTo(email_mahasiswa).setSubject('Disetujui: '.concat(judul)).setText('&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;padding:0;background:#f2f5fa&quot;&gt;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background:#f2f5fa&quot;&gt;&lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;padding:24px 12px&quot;&gt;&lt;table role=&quot;presentation&quot; width=&quot;560&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;max-width:560px;background:#ffffff;border:1px solid #dde5f2;border-radius:12px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;background:#0f3a9e;border-radius:11px 11px 0 0;padding:18px 28px;color:#ffffff;font-size:19px;font-weight:bold&quot;&gt;StudentGateway&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;padding:26px 28px 6px&quot;&gt;&lt;span style=&quot;display:inline-block;background:#e3f6e8;color:#1d6b36;font-size:12px;font-weight:bold;padding:5px 12px;border-radius:20px&quot;&gt;Disetujui&lt;/span&gt;&lt;h1 style=&quot;margin:14px 0 8px;font-size:20px;line-height:1.35;color:#17233b&quot;&gt;Judul tugas akhir Anda disetujui&lt;/h1&gt;&lt;p style=&quot;margin:0;font-size:14px;line-height:1.6;color:#46546e&quot;&gt;Halo '.concat((execution.hasVariable('nama_mahasiswa') ? nama_mahasiswa.replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;') : 'Mahasiswa')).concat(', selamat! Dosen pembimbing sudah menyetujui judul tugas akhir Anda. Buka StudentGateway untuk melihat judul dan catatannya.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:16px 28px 4px&quot;&gt;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background:#f6f8fc;border-radius:8px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;Judul&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;').concat(judul.replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;')).concat('&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;').concat((execution.hasVariable('nama_mahasiswa') ? nama_mahasiswa.replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;') : 'Mahasiswa')).concat('&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;NIM&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;').concat(nim_mahasiswa).concat('&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;Status&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;Disetujui dosen pembimbing&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px 28px 26px&quot;&gt;&lt;a href=&quot;https://studentgateway.id&quot; style=&quot;font-family:Arial,Helvetica,sans-serif;display:inline-block;background:#0f3a9e;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;padding:12px 22px;border-radius:8px&quot;&gt;Lihat judul&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:14px 28px 18px;font-size:12px;line-height:1.5;color:#8a95aa&quot;&gt;Email ini dikirim otomatis oleh StudentGateway, tidak perlu dibalas.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;')).send()}">
+      <bpmn:documentation>Berjalan setelah keputusan dosen tersimpan, sehingga kegagalan kirim tidak membatalkan persetujuan.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <camunda:failedJobRetryTimeCycle>R5/PT5M</camunda:failedJobRetryTimeCycle>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Setuju</bpmn:incoming>
+      <bpmn:outgoing>Flow_Disetujui_Selesai</bpmn:outgoing>
+    </bpmn:sendTask>
+
+    <bpmn:boundaryEvent id="Notif_Tinjau_Mulai" name="tugas dibuka" cancelActivity="false" attachedToRef="Task_TinjauJudul">
+      <bpmn:outgoing>Flow_Tinjau_Notif</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerDef_Tinjau">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">PT0S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+
+    <bpmn:sendTask id="Notif_Tinjau" name="Email permintaan tinjauan ke pembimbing" camunda:expression="${emailContext.getInstance(execution.getTenantId(), 'default').setExecution(execution).setFrom('StudentGateway &lt;no-reply@studentgateway.id&gt;').setTo(pembimbing).setSubject('Judul TA: '.concat(judul).concat(' (NIM ').concat(nim_mahasiswa).concat(')')).setText('&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;padding:0;background:#f2f5fa&quot;&gt;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background:#f2f5fa&quot;&gt;&lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;padding:24px 12px&quot;&gt;&lt;table role=&quot;presentation&quot; width=&quot;560&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;max-width:560px;background:#ffffff;border:1px solid #dde5f2;border-radius:12px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;background:#0f3a9e;border-radius:11px 11px 0 0;padding:18px 28px;color:#ffffff;font-size:19px;font-weight:bold&quot;&gt;StudentGateway&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;padding:26px 28px 6px&quot;&gt;&lt;span style=&quot;display:inline-block;background:#fff4d6;color:#8a5a00;font-size:12px;font-weight:bold;padding:5px 12px;border-radius:20px&quot;&gt;Menunggu tinjauan&lt;/span&gt;&lt;h1 style=&quot;margin:14px 0 8px;font-size:20px;line-height:1.35;color:#17233b&quot;&gt;Judul tugas akhir menunggu tinjauan Anda&lt;/h1&gt;&lt;p style=&quot;margin:0;font-size:14px;line-height:1.6;color:#46546e&quot;&gt;'.concat((execution.hasVariable('nama_mahasiswa') ? nama_mahasiswa.replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;') : 'Mahasiswa')).concat(' (NIM ').concat(nim_mahasiswa).concat(') mengirim judul tugas akhir untuk Anda tinjau. Setujui atau berikan catatan perbaikan.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:16px 28px 4px&quot;&gt;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background:#f6f8fc;border-radius:8px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;Judul&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;').concat(judul.replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;')).concat('&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;').concat((execution.hasVariable('nama_mahasiswa') ? nama_mahasiswa.replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;') : 'Mahasiswa')).concat('&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;NIM&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;').concat(nim_mahasiswa).concat('&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;Status&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;Menunggu keputusan Anda&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px 28px 26px&quot;&gt;&lt;a href=&quot;https://studentgateway.id/dosen/judul&quot; style=&quot;font-family:Arial,Helvetica,sans-serif;display:inline-block;background:#0f3a9e;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;padding:12px 22px;border-radius:8px&quot;&gt;Tinjau judul&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:14px 28px 18px;font-size:12px;line-height:1.5;color:#8a95aa&quot;&gt;Email ini dikirim otomatis oleh StudentGateway, tidak perlu dibalas.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;')).send()}">
+      <bpmn:documentation>Dikirim setiap kali tugas tinjauan dibuka, termasuk sesudah judul diperbaiki.</bpmn:documentation>
+      <bpmn:incoming>Flow_Tinjau_Notif</bpmn:incoming>
+      <bpmn:outgoing>Flow_Tinjau_Selesai</bpmn:outgoing>
+    </bpmn:sendTask>
+
+    <bpmn:endEvent id="Notif_Tinjau_Akhir" name="Email terkirim">
+      <bpmn:incoming>Flow_Tinjau_Selesai</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_Tinjau_Notif" sourceRef="Notif_Tinjau_Mulai" targetRef="Notif_Tinjau" />
+    <bpmn:sequenceFlow id="Flow_Tinjau_Selesai" sourceRef="Notif_Tinjau" targetRef="Notif_Tinjau_Akhir" />
+
+    <bpmn:boundaryEvent id="Notif_Revisi_Mulai" name="tugas dibuka" cancelActivity="false" attachedToRef="Task_PerbaikiJudul">
+      <bpmn:outgoing>Flow_Revisi_Notif</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerDef_Revisi">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">PT0S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+
+    <bpmn:sendTask id="Notif_Revisi" name="Email permintaan revisi ke mahasiswa" camunda:expression="${emailContext.getInstance(execution.getTenantId(), 'default').setExecution(execution).setFrom('StudentGateway &lt;no-reply@studentgateway.id&gt;').setTo(email_mahasiswa).setSubject('Perlu revisi: '.concat(judul)).setText('&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;margin:0;padding:0;background:#f2f5fa&quot;&gt;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background:#f2f5fa&quot;&gt;&lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;padding:24px 12px&quot;&gt;&lt;table role=&quot;presentation&quot; width=&quot;560&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;max-width:560px;background:#ffffff;border:1px solid #dde5f2;border-radius:12px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;background:#0f3a9e;border-radius:11px 11px 0 0;padding:18px 28px;color:#ffffff;font-size:19px;font-weight:bold&quot;&gt;StudentGateway&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;padding:26px 28px 6px&quot;&gt;&lt;span style=&quot;display:inline-block;background:#ffece0;color:#a34410;font-size:12px;font-weight:bold;padding:5px 12px;border-radius:20px&quot;&gt;Perlu revisi&lt;/span&gt;&lt;h1 style=&quot;margin:14px 0 8px;font-size:20px;line-height:1.35;color:#17233b&quot;&gt;Judul tugas akhir Anda perlu diperbaiki&lt;/h1&gt;&lt;p style=&quot;margin:0;font-size:14px;line-height:1.6;color:#46546e&quot;&gt;Halo '.concat((execution.hasVariable('nama_mahasiswa') ? nama_mahasiswa.replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;') : 'Mahasiswa')).concat(', dosen pembimbing meminta perbaikan. Baca catatannya, perbaiki judul, lalu kirim kembali.&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:16px 28px 4px&quot;&gt;&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;background:#f6f8fc;border-radius:8px&quot;&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;Judul&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;').concat(judul.replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;')).concat('&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;Nama&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;').concat((execution.hasVariable('nama_mahasiswa') ? nama_mahasiswa.replaceAll('&amp;', '&amp;amp;').replaceAll('&lt;', '&amp;lt;').replaceAll('&gt;', '&amp;gt;') : 'Mahasiswa')).concat('&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;NIM&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;').concat(nim_mahasiswa).concat('&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;color:#6a7790;width:38%&quot;&gt;Status&lt;/td&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:10px 14px;font-size:13px;font-weight:bold;color:#17233b&quot;&gt;Menunggu perbaikan dari Anda&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding:20px 28px 26px&quot;&gt;&lt;a href=&quot;https://studentgateway.id&quot; style=&quot;font-family:Arial,Helvetica,sans-serif;display:inline-block;background:#0f3a9e;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;padding:12px 22px;border-radius:8px&quot;&gt;Baca catatan dan perbaiki&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;font-family:Arial,Helvetica,sans-serif;border-top:1px solid #e3e9f4;padding:14px 28px 18px;font-size:12px;line-height:1.5;color:#8a95aa&quot;&gt;Email ini dikirim otomatis oleh StudentGateway, tidak perlu dibalas.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;')).send()}">
+      <bpmn:documentation>Dikirim saat dosen meminta revisi.</bpmn:documentation>
+      <bpmn:incoming>Flow_Revisi_Notif</bpmn:incoming>
+      <bpmn:outgoing>Flow_Revisi_Selesai</bpmn:outgoing>
+    </bpmn:sendTask>
+
+    <bpmn:endEvent id="Notif_Revisi_Akhir" name="Email terkirim">
+      <bpmn:incoming>Flow_Revisi_Selesai</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_Revisi_Notif" sourceRef="Notif_Revisi_Mulai" targetRef="Notif_Revisi" />
+    <bpmn:sequenceFlow id="Flow_Revisi_Selesai" sourceRef="Notif_Revisi" targetRef="Notif_Revisi_Akhir" />
 
     <bpmn:sequenceFlow id="Flow_Ajukan" sourceRef="Start_Ajukan" targetRef="Task_TinjauJudul" />
     <bpmn:sequenceFlow id="Flow_Putus" sourceRef="Task_TinjauJudul" targetRef="GW_Judul" />
-    <bpmn:sequenceFlow id="Flow_Setuju" name="setuju" sourceRef="GW_Judul" targetRef="End_JudulDisetujui">
+    <bpmn:sequenceFlow id="Flow_Setuju" name="setuju" sourceRef="GW_Judul" targetRef="Notif_JudulDisetujui">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${keputusan == 'setuju'}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Disetujui_Selesai" sourceRef="Notif_JudulDisetujui" targetRef="End_JudulDisetujui" />
     <bpmn:sequenceFlow id="Flow_Revisi" name="revisi" sourceRef="GW_Judul" targetRef="Task_PerbaikiJudul" />
     <bpmn:sequenceFlow id="Flow_Ulang" sourceRef="Task_PerbaikiJudul" targetRef="Task_TinjauJudul" />
   </bpmn:process>
@@ -73,13 +131,13 @@
   <bpmndi:BPMNDiagram id="Diagram_Judul">
     <bpmndi:BPMNPlane id="Plane_Judul" bpmnElement="Collaboration_PengajuanJudul">
       <bpmndi:BPMNShape id="Participant_Judul_di" bpmnElement="Participant_Judul" isHorizontal="true">
-        <dc:Bounds x="160" y="80" width="760" height="340" />
+        <dc:Bounds x="160" y="80" width="900" height="500" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Mahasiswa_di" bpmnElement="Lane_Mahasiswa" isHorizontal="true">
-        <dc:Bounds x="190" y="260" width="730" height="160" />
+        <dc:Bounds x="190" y="340" width="870" height="240" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Pembimbing_di" bpmnElement="Lane_Pembimbing" isHorizontal="true">
-        <dc:Bounds x="190" y="80" width="730" height="180" />
+        <dc:Bounds x="190" y="80" width="870" height="260" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_Ajukan_di" bpmnElement="Start_Ajukan">
         <dc:Bounds x="262" y="152" width="36" height="36" />
@@ -91,10 +149,10 @@
         <dc:Bounds x="605" y="145" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_PerbaikiJudul_di" bpmnElement="Task_PerbaikiJudul">
-        <dc:Bounds x="560" y="300" width="140" height="80" />
+        <dc:Bounds x="560" y="370" width="140" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="End_JudulDisetujui_di" bpmnElement="End_JudulDisetujui">
-        <dc:Bounds x="812" y="152" width="36" height="36" />
+        <dc:Bounds x="980" y="152" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_Ajukan_di" bpmnElement="Flow_Ajukan">
         <di:waypoint x="298" y="170" />
@@ -106,16 +164,53 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Setuju_di" bpmnElement="Flow_Setuju">
         <di:waypoint x="655" y="170" />
-        <di:waypoint x="812" y="170" />
+        <di:waypoint x="760" y="170" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Revisi_di" bpmnElement="Flow_Revisi">
         <di:waypoint x="630" y="195" />
-        <di:waypoint x="630" y="300" />
+        <di:waypoint x="630" y="370" />
+        <bpmndi:BPMNLabel><dc:Bounds x="646" y="262" width="34" height="14" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Ulang_di" bpmnElement="Flow_Ulang">
-        <di:waypoint x="560" y="340" />
-        <di:waypoint x="440" y="340" />
+        <di:waypoint x="560" y="410" />
+        <di:waypoint x="440" y="410" />
         <di:waypoint x="440" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Notif_JudulDisetujui_di" bpmnElement="Notif_JudulDisetujui">
+        <dc:Bounds x="760" y="130" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Disetujui_Selesai_di" bpmnElement="Flow_Disetujui_Selesai">
+        <di:waypoint x="900" y="170" /><di:waypoint x="980" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Notif_Tinjau_Mulai_di" bpmnElement="Notif_Tinjau_Mulai">
+        <dc:Bounds x="372" y="192" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Notif_Tinjau_di" bpmnElement="Notif_Tinjau">
+        <dc:Bounds x="296" y="244" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Notif_Tinjau_Akhir_di" bpmnElement="Notif_Tinjau_Akhir">
+        <dc:Bounds x="240" y="266" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Tinjau_Notif_di" bpmnElement="Flow_Tinjau_Notif">
+        <di:waypoint x="390" y="228" /><di:waypoint x="390" y="244" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Tinjau_Selesai_di" bpmnElement="Flow_Tinjau_Selesai">
+        <di:waypoint x="296" y="284" /><di:waypoint x="276" y="284" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Notif_Revisi_Mulai_di" bpmnElement="Notif_Revisi_Mulai">
+        <dc:Bounds x="664" y="432" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Notif_Revisi_di" bpmnElement="Notif_Revisi">
+        <dc:Bounds x="660" y="480" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Notif_Revisi_Akhir_di" bpmnElement="Notif_Revisi_Akhir">
+        <dc:Bounds x="850" y="502" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Revisi_Notif_di" bpmnElement="Flow_Revisi_Notif">
+        <di:waypoint x="682" y="468" /><di:waypoint x="682" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Revisi_Selesai_di" bpmnElement="Flow_Revisi_Selesai">
+        <di:waypoint x="790" y="520" /><di:waypoint x="850" y="520" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

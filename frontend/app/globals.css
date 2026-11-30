@@ -1170,3 +1170,11 @@ body, button, input, textarea, select { font-family:'Roboto',sans-serif; }body {
 .assessment-summary-rich strong { color:#162749; font-weight:700; }
 .assessment-summary-rich code { padding:2px 6px; border-radius:5px; background:#f0f4fc; color:#1745d2; font-size:12px; }
 .assessment-summary-rich hr { border:0; border-top:1px solid #e6ecf7; margin:6px 0; }
+
+/* Isian semester tujuan pada langkah terakhir rekomendasi mata kuliah */
+.semester-field { display:flex; flex-direction:column; gap:6px; margin-bottom:28px; }
+.semester-field b { font-size:20px; letter-spacing:-.04em; }
+.semester-field small { color:var(--navy-soft); font-size:13px; }
+.semester-field select { width:min(100%,320px); margin-top:6px; border:1px solid #cbd7eb; border-radius:10px; background:white; padding:13px 16px; color:var(--navy); font:inherit; font-size:14px; }
+.semester-field select:focus { border-color:var(--blue); box-shadow:0 0 0 3px #e8efff; outline:none; }
+

@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from typing import Literal
+from src.domain.preferences import duration_matches
 
 # Technology/Framework keyword mapping
 # Maps course title keywords to standardized tech tags
@@ -351,7 +352,7 @@ class CourseEnricher:
             user_tech_prefs: List of technologies user wants to learn
                 (e.g., ['golang', 'microservices'])
             payment_pref: 'free', 'paid', or 'any'
-            duration_pref: 'short', 'medium', 'long', or 'any'
+            duration_pref: 'short' (<2h), 'medium' (2-6h), 'long' (>6h), or 'any'
             difficulty_pref: 'beginner', 'intermediate', 'advanced', or None
 
         Returns:
@@ -365,17 +366,8 @@ class CourseEnricher:
                 return False, 0.0
 
         # Duration filter
-        if duration_pref != "any":
-            if duration_pref != enriched_course.duration_category:
-                # Allow adjacent categories (e.g., medium can match long)
-                adjacent_map = {
-                    "short": ["medium"],
-                    "medium": ["short", "long"],
-                    "long": ["medium", "very_long"],
-                    "very_long": ["long"],
-                }
-                if enriched_course.duration_category not in adjacent_map.get(duration_pref, []):
-                    return False, 0.0
+        if not duration_matches(duration_pref, enriched_course.duration_hours):
+            return False, 0.0
 
         # Difficulty filter (if specified)
         if difficulty_pref and difficulty_pref != enriched_course.difficulty:

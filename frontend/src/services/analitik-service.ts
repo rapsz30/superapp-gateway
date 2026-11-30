@@ -21,11 +21,17 @@ export interface Dashboard {
   deskripsi: string
   diambil_pada: string
   kartu: DashboardCard[]
+  /** Prodi yang sedang ditampilkan; null berarti seluruh program studi. */
+  prodi: { id: string; nama: string } | null
+  /** Kosong bila saringan per prodi belum dinyalakan di server. */
+  pilihan_prodi: { id: string; nama: string }[]
+  boleh_semua: boolean
 }
 
 /** Tab halaman Analitik; tiap tab mencerminkan satu dashboard di Studio. */
 export type TabAnalitik = 'ringkasan' | 'matkul' | 'judul'
 
 export const analitikService = {
-  dashboard: (tab: TabAnalitik): Promise<Dashboard> => apiFetch<Dashboard>(`/api/identity/analitik/dashboard?tab=${tab}`),
+  dashboard: (tab: TabAnalitik, prodiId?: string): Promise<Dashboard> =>
+    apiFetch<Dashboard>(`/api/identity/analitik/dashboard?tab=${tab}${prodiId ? `&prodi_id=${encodeURIComponent(prodiId)}` : ''}`),
 }

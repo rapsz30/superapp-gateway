@@ -106,7 +106,7 @@ export default function DaftarPage() {
             <span>Kata sandi</span>
             <span className="password-field-wrap">
               <input name="password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => { setPassword(e.target.value); setFormNotice(null) }} autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} placeholder={`Minimal ${MIN_PASSWORD_LENGTH} karakter`} required disabled={!aktif} />
-              <button className="password-reveal" type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'} aria-pressed={showPassword}>
+              <button className="password-reveal" type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'} aria-pressed={showPassword}>
                 {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
               </button>
             </span>

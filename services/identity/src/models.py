@@ -15,6 +15,7 @@ from sqlalchemy import (
     CheckConstraint,
     Date,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -467,3 +468,23 @@ class AiPemakaian(Base):
     token_keluar: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     durasi_ms: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     berhasil: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+
+
+class AsesmenMicrocred(Base):
+    """Antrean pemberitahuan asesmen Micro-Credential yang selesai, dikirim ke AlurKerja."""
+
+    __tablename__ = "asesmen_microcred"
+    __table_args__ = (
+        CheckConstraint("status IN ('antre','terkirim','dilewati')", name="ck_asesmen_status"),
+        Index("ix_asesmen_antre", "dibuat", postgresql_where=text("status = 'antre'")),
+    )
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    id_asesmen: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    mahasiswa_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("orang.id", ondelete="CASCADE"), nullable=False)
+    jalur: Mapped[str] = mapped_column(String(128), nullable=False)
+    skor_total: Mapped[float] = mapped_column(Float, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="antre")
+    keterangan: Mapped[str | None] = mapped_column(String(300))
+    percobaan: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    alurkerja_instance_id: Mapped[str | None] = mapped_column(String(64))
+    dibuat: Mapped[datetime] = _dibuat()

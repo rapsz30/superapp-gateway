@@ -273,7 +273,7 @@ def test_ajukan_memulai_proses_dan_menyelesaikan_tugas_unggah(client, siap, camu
     assert v["initiator"] == "svc"                      # pemilik tugas mahasiswa di BPMN
     assert v["nim_mahasiswa"] == "20110001" and v["khs_file_id"] == "file_1" and v["id_pengajuan"] == p["id"]
     assert v["semester_target"] == 3 and v["versi_panduan"] == 1
-    assert "Mahasiswa Satu" not in json.dumps(mulai[2])  # nama mahasiswa tidak dikirim ke AlurKerja
+    assert v["nama_mahasiswa"] == "Mahasiswa Satu"     # dipakai email pemberitahuan
     # Tugas "Unggah KHS" diselesaikan atas nama mahasiswa, sehingga proses lanjut ke langkah AI.
     assert camunda.proses["inst-1"]["aktif"] == ["Task_BacaKhs"]
     assert siap["matkul"].panggilan == [("upload", ("khs.pdf",))]
@@ -738,3 +738,33 @@ def test_ringkasan_galat_matkul(client, siap):
     ajukan(client, siap)
     siap["matkul"].gagal = {"ringkasan"}
     assert _ringkasan(client, siap).status_code == 502
+
+
+# ====================================================================== nilai untuk pembimbing
+def test_nilai_pengajuan_untuk_pembimbing_dan_pemilik(client, siap, admin):
+    pid = ajukan(client, siap).json()["id"]
+    for who in ("h_dosen", "h_mhs"):
+        r = client.get(f"/pengajuan/{pid}/nilai", headers=siap[who])
+        assert r.status_code == 200, r.text
+        assert r.json()["ringkasan"]["ipk"] == 3.1
+    assert client.get(f"/pengajuan/{pid}/nilai", headers=admin).status_code == 200
+    # Kaprodi boleh memantau pengajuan, tetapi tidak membaca daftar nilainya.
+    assert client.get(f"/pengajuan/{pid}", headers=siap["h_kaprodi"]).status_code == 200
+    assert client.get(f"/pengajuan/{pid}/nilai", headers=siap["h_kaprodi"]).status_code == 403
+    assert client.get(f"/pengajuan/{pid}/nilai", headers=siap["h_mhs2"]).status_code == 404
+    assert client.get(f"/pengajuan/{pid}/nilai").status_code == 401
+
+
+def test_nilai_pengajuan_galat_matkul(client, siap):
+    pid = ajukan(client, siap).json()["id"]
+    siap["matkul"].gagal = {"ringkasan"}
+    assert client.get(f"/pengajuan/{pid}/nilai", headers=siap["h_dosen"]).status_code == 502
+
+
+def test_daftar_memuat_jumlah_mata_kuliah_dan_sks(client, siap):
+    pid = ajukan(client, siap).json()["id"]
+    ambil(client, siap, pid)
+    baris = client.get("/pengajuan", headers=siap["h_dosen"]).json()["data"][0]
+    assert baris["id"] == pid and baris["jumlah_mk"] == 1 and baris["total_sks"] == 3
+    assert "rencana" not in baris
+

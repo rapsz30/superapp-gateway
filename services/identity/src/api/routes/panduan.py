@@ -15,7 +15,12 @@ from src.api.errors import dilarang, galat, tidak_ditemukan
 from src.api.schemas import PanduanOut
 from src.core.config import get_settings
 from src.domain import audit
-from src.domain.pdf_teks import PdfTidakBisaDibaca, ekstrak_teks
+from src.domain.pdf_teks import (
+    PESAN_BUKAN_PANDUAN,
+    PdfTidakBisaDibaca,
+    ekstrak_teks,
+    memuat_daftar_matkul,
+)
 from src.domain.prodi_terbuka import adalah_prodi_terbuka, prodi_terbuka
 from src.models import Bimbingan, Orang, PanduanAkademik, Prodi
 
@@ -107,6 +112,8 @@ def unggah_panduan(
         teks = ekstrak_teks(isi)
     except PdfTidakBisaDibaca as exc:
         raise galat(422, str(exc)) from None
+    if not memuat_daftar_matkul(teks):
+        raise galat(422, PESAN_BUKAN_PANDUAN)
 
     versi = (
         db.scalar(
@@ -210,6 +217,8 @@ def unggah_panduan_saya(
         teks = ekstrak_teks(isi)
     except PdfTidakBisaDibaca as exc:
         raise galat(422, str(exc)) from None
+    if not memuat_daftar_matkul(teks):
+        raise galat(422, PESAN_BUKAN_PANDUAN)
 
     # Kunci baris orang agar unggah bersamaan tidak bentrok nomor versi.
     db.execute(select(Orang.id).where(Orang.id == saya.orang_id).with_for_update()).all()

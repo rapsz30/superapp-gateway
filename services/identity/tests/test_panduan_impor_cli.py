@@ -99,6 +99,12 @@ def test_path_traversal_pada_unduhan_ditolak(client, dunia, kampus, db, admin):
     assert client.get(f"/panduan/{g['id']}/berkas", headers=admin).status_code == 404
 
 
+def test_dokumen_tanpa_daftar_matkul_ditolak(client, dunia, kampus):
+    petunjuk = buat_pdf(["Panduan Key-In Semester Ganjil TA 2026", "Masa key-in dibuka hari Rabu. " * 10])
+    r = _unggah(client, dunia["h_kaprodi"], kampus["prodi1"]["id"], isi=petunjuk)
+    assert r.status_code == 422 and "bukan panduan akademik" in r.json()["detail"]
+
+
 # ---------------- Impor CSV ----------------
 def _impor(client, h, teks: str):
     return client.post("/orang/impor", files={"berkas": ("data.csv", io.BytesIO(teks.encode()), "text/csv")}, headers=h)

@@ -10,8 +10,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.domain.services.fusion import FusionService
 from src.domain.services.gpt_scoring import GPTEssayScoringService
 from src.domain.services.rag import RAGResult, RAGService
-from src.infrastructure.db.models import AsyncJob, JobStatus, JobType
+from src.infrastructure.db.models import Assessment, AsyncJob, JobStatus, JobType, RoleCatalog
 from src.infrastructure.db.session import get_session_factory
+from src.libs.identity_notify import notify_assessment_completed
 
 logger = structlog.get_logger(__name__)
 
@@ -95,4 +96,26 @@ async def _run_single_job(session: AsyncSession, assessment_id: str, job: AsyncJ
 
     service = FusionService(session=session)
     fusion_result = await service.process_fusion_job(assessment_id)
+    await _notify_completed(session, assessment_id, fusion_result)
     return f"Overall score {fusion_result.overall_score:.1f}"
+
+
+async def _notify_completed(session: AsyncSession, assessment_id: str, fusion_result) -> None:
+    try:
+        row = (
+            await session.execute(
+                select(Assessment.owner_id, RoleCatalog.name)
+                .join(RoleCatalog, RoleCatalog.slug == Assessment.role_slug)
+                .where(Assessment.id == assessment_id)
+            )
+        ).first()
+        if row is None:
+            return
+        await notify_assessment_completed(
+            assessment_id=assessment_id,
+            owner_id=row[0],
+            track=row[1],
+            percentage=fusion_result.score_breakdown["overall"]["percentage"],
+        )
+    except Exception as exc:  # hasil asesmen sudah tersimpan
+        logger.warning("identity_notify_skipped", assessment_id=assessment_id, error=str(exc))

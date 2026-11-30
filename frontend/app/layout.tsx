@@ -4,7 +4,7 @@ import { LanguageProvider, type Language } from '@/components/language-provider'
 import './globals.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://superapp.ahlanapp.cloud'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://studentgateway.id'),
   title: {
     default: 'Student Gateway | Layanan Akademik Terpadu',
     template: '%s | Student Gateway',

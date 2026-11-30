@@ -36,7 +36,7 @@ export function SubmitCard({ result, file = null, submission: latest, onChange, 
   const summaryStep = submission?.pesan_galat ? 'Proses memerlukan perhatian' : activeStep?.label ?? 'Semua tahapan selesai'
   return <section className={`workflow-card submit-card ${collapsible ? 'is-collapsible' : ''}`} aria-live="polite">
     <div className="submit-heading"><h2>{result ? 'Ajukan ke pembimbing akademik' : `Pengajuan rencana studi semester ${submission?.semester_target}`}</h2>{submission && <SubmissionBadge submission={submission} />}</div>
-    {!submission && <p>Berkas KHS asli dan rencana studi dari preview ini akan dikirim bersama kepada {advisor ? <b>{advisor}</b> : 'pembimbing akademik Anda'}. Nilai yang Anda ubah akan ditandai agar diperiksa pembimbing.</p>}
+    {!submission && <p>Berkas KHS asli dan rencana studi dari pratinjau ini akan dikirim bersama kepada {advisor ? <b>{advisor}</b> : 'pembimbing akademik Anda'}. Nilai yang Anda ubah akan ditandai agar diperiksa pembimbing.</p>}
     {collapsible && <div className="submit-collapse-row">
       <span className="submit-collapse-summary">{summaryStep}</span>
       <button type="button" className="submit-collapse-toggle" aria-expanded={expanded} aria-controls="submit-details" onClick={() => setExpanded((value) => !value)}>

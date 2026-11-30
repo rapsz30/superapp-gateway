@@ -1,5 +1,8 @@
 """Dashboard kaprodi dari API laporan AlurKerja (ditiru)."""
 
+import json
+import uuid
+
 import httpx
 import pytest
 
@@ -14,6 +17,7 @@ class Laporan:
         self.gagal_kartu = False
         self.gagal_dashboard = False
         self.token_ditolak_sekali = False
+        self.parameter: dict[str, str | None] = {}
 
     def handler(self, r: httpx.Request) -> httpx.Response:
         jalur = r.url.path
@@ -37,7 +41,7 @@ class Laporan:
                     {"i": "h", "type": "header", "x": 0, "y": 8, "w": 12, "h": 1},
                 ],
                 "questions": [
-                    {"id": 9, "title": "Total", "visualization_type": "number", "query": "SELECT rahasia",
+                    {"id": 9, "title": "Total", "visualization_type": "number", "query": "SELECT rahasia WHERE {{prodi}}",
                      "chart_config": {"value_column": "n", "header": "Total", "lain": 1}},
                     {"id": 10, "title": "Per prodi", "visualization_type": "table", "query": "SELECT 2",
                      "chart_config": {}},
@@ -45,6 +49,8 @@ class Laporan:
             })
         if jalur.endswith("/question/10/execute-query") and self.gagal_kartu:
             return httpx.Response(500)
+        isi = json.loads(r.content or b"{}").get("parameters")
+        self.parameter[jalur.split("/")[-2]] = isi[0]["default_value"] if isi else None
         return httpx.Response(200, json={"success": True, "data": {"results": [{"n": 2}]}})
 
 
@@ -114,3 +120,36 @@ def test_tiap_tab_membaca_dashboardnya_sendiri(client, dunia, tiruan):
     assert client.get("/analitik/dashboard?tab=matkul", headers=h).status_code == 503
     assert client.get("/analitik/dashboard?tab=lain", headers=h).status_code == 422
     assert client.get("/analitik/dashboard?tab=judul", headers=dunia["h_dosen"]).status_code == 403
+
+
+@pytest.fixture
+def per_prodi(monkeypatch):
+    monkeypatch.setattr(get_settings(), "alurkerja_analitik_per_prodi", True)
+
+
+def test_tanpa_sakelar_semua_prodi(client, dunia, tiruan):
+    d = ambil(client, dunia["h_kaprodi"]).json()
+    assert d["prodi"] is None and d["pilihan_prodi"] == []
+    assert tiruan.parameter == {"9": "*", "10": None}
+
+
+def test_per_prodi_kaprodi_hanya_prodinya(client, dunia, kampus, tiruan, per_prodi):
+    d = ambil(client, dunia["h_kaprodi"]).json()
+    assert d["prodi"]["id"] == kampus["prodi1"]["id"] and d["boleh_semua"] is False
+    assert [p["id"] for p in d["pilihan_prodi"]] == [kampus["prodi1"]["id"]]
+    assert tiruan.parameter == {"9": kampus["prodi1"]["nama"]}
+    # Pertanyaan tanpa {{prodi}} tidak dijalankan.
+    assert d["kartu"][1]["galat"] and d["kartu"][1]["baris"] == []
+    for lain in (kampus["prodi2"]["id"], str(uuid.uuid4())):
+        r = client.get(f"/analitik/dashboard?prodi_id={lain}", headers=dunia["h_kaprodi"])
+        assert r.status_code == 403
+
+
+def test_per_prodi_superadmin_semua_atau_pilih(client, dunia, admin, kampus, tiruan, per_prodi):
+    d = ambil(client, admin).json()
+    assert d["prodi"] is None and d["boleh_semua"] is True and len(d["pilihan_prodi"]) >= 2
+    assert tiruan.parameter == {"9": "*", "10": None}
+    tiruan.parameter.clear()
+    r = client.get(f"/analitik/dashboard?prodi_id={kampus['prodi2']['id']}", headers=admin)
+    assert r.json()["prodi"]["nama"] == kampus["prodi2"]["nama"]
+    assert tiruan.parameter == {"9": kampus["prodi2"]["nama"]}

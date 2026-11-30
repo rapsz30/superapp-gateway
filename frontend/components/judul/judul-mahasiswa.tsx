@@ -186,7 +186,7 @@ function Dashboard({ mine, obrolan, obrolanTotal, obrolanPage, riwayat, riwayatT
         <h1>Rancang tugas akhirmu.</h1>
         <p>Mulai dari minat, temukan ide yang kuat, lalu ajukan saat siap.</p>
       </div>
-      <button type="button" className="primary judul-start-button" onClick={onStart}><MessageSquareText aria-hidden="true" /> Mulai brainstorm <ArrowRight aria-hidden="true" /></button>
+      <button type="button" className="primary judul-start-button" onClick={onStart}><MessageSquareText aria-hidden="true" /> Mulai curah gagasan <ArrowRight aria-hidden="true" /></button>
     </header>
 
     {error && <div className="judul-alert"><p>{error}</p><button type="button" className="outline-button" onClick={onRetry}>Coba lagi</button></div>}
@@ -212,7 +212,7 @@ function Dashboard({ mine, obrolan, obrolanTotal, obrolanPage, riwayat, riwayatT
       <div className="judul-library-grid">
         <section className="workflow-card judul-library-card">
           <div className="judul-section-heading"><div className="judul-library-title"><span className="judul-library-icon"><MessageCircle /></span><div><h2>Obrolan ide</h2><p>Lanjutkan eksplorasi dan kandidat yang tersimpan.</p></div></div><span className="judul-count">{obrolanTotal}</span></div>
-          {obrolan.length ? <div className="judul-history-list">{obrolan.map((item) => <div className="judul-history-item" key={item.id}><div className="judul-history-copy"><b>{item.topik}</b><small>{tanggal(item.diubah)} <span>·</span> {item.jumlah_kandidat} kandidat <span>·</span> {item.jumlah_disimpan} disimpan</small></div><button type="button" className="judul-open-button" aria-label={`Lanjutkan obrolan ${item.topik}`} onClick={() => onOpen(`obrolan=${item.id}`)}><ArrowRight /></button></div>)}</div> : <div className="judul-list-empty">Belum ada obrolan. Mulai brainstorm untuk menyimpan ide pertamamu.</div>}
+          {obrolan.length ? <div className="judul-history-list">{obrolan.map((item) => <div className="judul-history-item" key={item.id}><div className="judul-history-copy"><b>{item.topik}</b><small>{tanggal(item.diubah)} <span>·</span> {item.jumlah_kandidat} kandidat <span>·</span> {item.jumlah_disimpan} disimpan</small></div><button type="button" className="judul-open-button" aria-label={`Lanjutkan obrolan ${item.topik}`} onClick={() => onOpen(`obrolan=${item.id}`)}><ArrowRight /></button></div>)}</div> : <div className="judul-list-empty">Belum ada obrolan. Mulai curah gagasan untuk menyimpan ide pertamamu.</div>}
           <Paginasi halaman={obrolanPage} total={obrolanTotal} ukuran={PAGE_SIZE} disabled={historyLoading} label="obrolan ide" onChange={onObrolanPage} />
         </section>
 

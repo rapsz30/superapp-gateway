@@ -9,9 +9,9 @@ export type PipelineStageId = 'gpt' | 'rag' | 'fusion'
 export type PipelineStageStatus = 'queued' | 'in-progress' | 'complete' | 'failed'
 
 const pipelineStages: { id: PipelineStageId; title: string }[] = [
-  { id: 'gpt', title: 'GPT Scoring' },
-  { id: 'rag', title: 'RAG Retrieval' },
-  { id: 'fusion', title: 'Fusion Summary' },
+  { id: 'gpt', title: 'Penilaian AI' },
+  { id: 'rag', title: 'Pencarian kursus' },
+  { id: 'fusion', title: 'Penyusunan ringkasan' },
 ]
 
 type StageState = { status: PipelineStageStatus; progress: number; error?: string }
@@ -23,9 +23,9 @@ const stageIcons: Record<PipelineStageId, typeof Brain> = {
 }
 
 const statusLabels: Record<PipelineStageStatus, string> = {
-  queued: 'Queued',
-  'in-progress': 'In Progress',
-  complete: 'Complete',
+  queued: 'Menunggu',
+  'in-progress': 'Sedang diproses',
+  complete: 'Selesai',
   failed: 'Gagal',
 }
 
@@ -186,7 +186,7 @@ export function AssessmentProcessing({
 
       <section className="processing-overall" aria-labelledby="overall-progress-label">
         <div className="processing-overall-head">
-          <h2 id="overall-progress-label">Overall Progress</h2>
+          <h2 id="overall-progress-label">Kemajuan keseluruhan</h2>
           <b>{overallProgress}%</b>
         </div>
         <div className="processing-bar large" role="progressbar" aria-labelledby="overall-progress-label" aria-valuemin={0} aria-valuemax={100} aria-valuenow={overallProgress}>

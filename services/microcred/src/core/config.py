@@ -23,6 +23,8 @@ class Settings(BaseSettings):
         validation_alias="IDENTITY_URL",
         description="Bila diisi, token diperiksa ke layanan identity",
     )
+    # Untuk memberi tahu identity bahwa asesmen selesai (sama dengan INTERNAL_TOKEN identity).
+    internal_token: str = Field(default="", validation_alias="INTERNAL_TOKEN")
     ai_catat_token: str = Field(default="", validation_alias="AI_CATAT_TOKEN")
     database_url: str = Field(
         default="postgresql+asyncpg://microcred:postgres-password@localhost:5432/microcred",

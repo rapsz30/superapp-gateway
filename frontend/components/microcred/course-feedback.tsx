@@ -86,14 +86,14 @@ export function CourseFeedback({ assessmentId, courses }: { assessmentId: string
       })
       setStatus('success')
     } catch (caught) {
-      setErrorMsg(errorMessage(caught, 'Gagal mengirim feedback. Silakan coba lagi.'))
+      setErrorMsg(errorMessage(caught, 'Gagal mengirim masukan. Silakan coba lagi.'))
       setStatus('error')
     }
   }
 
   return (
     <section className="assessment-result-section course-feedback" aria-labelledby="course-feedback-title">
-      <h2 id="course-feedback-title">Berikan Feedback</h2>
+      <h2 id="course-feedback-title">Berikan Masukan</h2>
       <p className="course-feedback-intro">Bantu kami meningkatkan kualitas rekomendasi kursus dengan memberikan penilaian singkat.</p>
 
       <form className="course-feedback-card" onSubmit={handleSubmit} noValidate>
@@ -164,16 +164,16 @@ export function CourseFeedback({ assessmentId, courses }: { assessmentId: string
 
         <div className="course-feedback-footer">
           <div aria-live="polite">
-            {status === 'success' && <p className="course-feedback-message success"><CheckCircle2 aria-hidden="true" /> Terima kasih, feedback Anda berhasil dikirim.</p>}
+            {status === 'success' && <p className="course-feedback-message success"><CheckCircle2 aria-hidden="true" /> Terima kasih, masukan Anda berhasil dikirim.</p>}
             {status === 'error' && <p className="course-feedback-message error" role="alert"><AlertCircle aria-hidden="true" /> {errorMsg}</p>}
           </div>
           <button type="submit" className="primary" disabled={isLocked} aria-busy={status === 'submitting'}>
             {status === 'submitting' ? (
               <><Loader2 className="course-feedback-spinner" aria-hidden="true" /> Mengirim...</>
             ) : status === 'success' ? (
-              'Feedback terkirim'
+              'Masukan terkirim'
             ) : (
-              'Kirim Feedback'
+              'Kirim Masukan'
             )}
           </button>
         </div>

@@ -5,10 +5,11 @@ import type { NilaiUII } from "@/src/lib/uii-grade";
 import { getMutu, getStatusLulus } from "@/src/lib/uii-grade";
 import { IdentityError, ambilKonteks } from "@/src/lib/identity";
 import { peringatanKonteks, type KonteksAkademik } from "@/src/lib/konteks";
-import { terapkanBatasSks } from "@/src/lib/proses/recommend";
+import { semesterDipilih, terapkanBatasSks } from "@/src/lib/proses/recommend";
 import { ambilBacaan } from "@/src/lib/proses/bacaan-db";
 import { bandingkanNilai, simpanPratinjau } from "@/src/lib/proses/pratinjau";
 import { catatPemakaianAi, denganPemilik } from "@/src/lib/ai-catat";
+import { PESAN_BUKAN_PANDUAN, PESAN_REKOMENDASI_KOSONG, memuatDaftarMatkul } from "@/src/lib/panduan";
 
 
 export const runtime = "nodejs";
@@ -81,7 +82,12 @@ const safeJson = (raw: string) => {
 
 export async function POST(req: Request) {
   try {
-    const { khs, panduan_text, sidik } = (await req.json()) as { khs?: KhsPreview; panduan_text?: string; sidik?: string };
+    const { khs, panduan_text, sidik, semester_target } = (await req.json()) as {
+      khs?: KhsPreview;
+      panduan_text?: string;
+      sidik?: string;
+      semester_target?: unknown;
+    };
     if (!khs) {
       return NextResponse.json({ error: "khs wajib dikirim" }, { status: 400 });
     }
@@ -116,6 +122,10 @@ export async function POST(req: Request) {
       );
     }
 
+    if (!memuatDaftarMatkul(panduanText)) {
+      return NextResponse.json({ error: PESAN_BUKAN_PANDUAN, kode: "panduan_tanpa_matkul" }, { status: 422 });
+    }
+
     // Bila berkasnya sudah dibaca server, identitas dan IPK diambil dari bacaan itu, bukan dari browser.
     // Hanya daftar nilai yang boleh diubah di wizard (perubahannya dicatat untuk pembimbing).
     const bacaan = sidik ? await ambilBacaan(sidik).catch(() => null) : null;
@@ -142,7 +152,8 @@ export async function POST(req: Request) {
       };
     });
 
-    const semesterTarget = calcSemesterTarget(khs, evaluatedRows);
+    // Isian mahasiswa didahulukan; hitungan dari KHS hanya cadangan untuk pemanggil yang tidak mengirimnya.
+    const semesterTarget = semesterDipilih(semester_target) ?? calcSemesterTarget(khs, evaluatedRows);
 
     const repeatRows = evaluatedRows.filter((r) => r.status_lulus !== "Lulus");
 
@@ -299,6 +310,10 @@ ATURAN:
     // Batas beban studi yang sama dengan proses pengajuan resmi: mata kuliah ulang tetap, yang baru dipangkas.
     const batas = terapkanBatasSks(repeatRekom, newRekom, undefined, konteks?.prodi.maks_sks_semester || undefined);
     const rekomendasiSemesterDepan = [...repeatRekom, ...batas.baru];
+    // Rencana kosong bukan hasil: tidak disimpan, sehingga tidak dapat diajukan ke pembimbing.
+    if (rekomendasiSemesterDepan.length === 0) {
+      return NextResponse.json({ error: PESAN_REKOMENDASI_KOSONG, kode: "rekomendasi_kosong" }, { status: 422 });
+    }
     const sksRencana = rekomendasiSemesterDepan.reduce((a, r) => a + (r.sks ?? 0), 0);
     // Ringkasan dihitung sistem: ringkasan LLM menyebut SKS riwayat KHS, mudah dikira beban semester depan.
     const ringkasan =

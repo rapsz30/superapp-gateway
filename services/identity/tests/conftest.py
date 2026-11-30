@@ -177,5 +177,6 @@ TEKS_PANDUAN = [
     "Beban studi maksimal semester 3 adalah 24 SKS bagi mahasiswa dengan IPK 3,00 ke atas.",
     "Mata kuliah wajib semester 3: Struktur Data (3 SKS), Basis Data (3 SKS), Aljabar Linear (3 SKS).",
     "Mata kuliah dengan nilai D atau E wajib diulang pada semester berikutnya yang ditawarkan.",
+    "IF101 IF102 IF103 IF104 IF201 IF202 IF203 IF204 IF301 IF302 IF303",
 ]
 PDF_PANDUAN = buat_pdf(TEKS_PANDUAN)

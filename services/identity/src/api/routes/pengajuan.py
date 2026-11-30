@@ -29,6 +29,7 @@ from src.core.config import get_settings
 from src.db import get_sessionmaker
 from src.domain import audit
 from src.domain.panduan_berlaku import pesan_tanpa_panduan, panduan_berlaku
+from src.domain.pdf_teks import PESAN_BUKAN_PANDUAN, memuat_daftar_matkul
 from src.integrations import alurkerja, matkul
 from src.integrations.alurkerja import AlurKerjaGalat, Snapshot, json_atau_nilai
 from src.integrations.matkul import MatkulGalat
@@ -68,6 +69,11 @@ def _digits(s: object) -> str:
 def _email_dpa(db: Session, dpa: Orang) -> str | None:
     akun = db.scalar(select(Akun).where(Akun.orang_id == dpa.id))
     return akun.email if akun else dpa.email_kontak
+
+
+def _email_akun(db: Session, orang_id: uuid.UUID) -> str:
+    email = db.scalar(select(Akun.email).where(Akun.orang_id == orang_id))
+    return (email or "").strip().lower()
 
 
 # ------------------------------------------------------------------ keluaran
@@ -118,6 +124,9 @@ def _keluaran(db: Session, p: Pengajuan, *, rinci: bool) -> dict:
         "panduan": {"id": str(p.panduan_id), "versi": p.panduan_versi, "versi_aktif_sekarang": aktif},
         "catatan_dpa": p.catatan_dpa,
         "jumlah_revisi": d.get("jumlah_revisi", 0),
+        # Ringkasan rencana untuk daftar; kosong selama rencana belum disusun.
+        "jumlah_mk": len(d["rencana_mk"]) if isinstance(d.get("rencana_mk"), list) else None,
+        "total_sks": d.get("total_sks"),
         "diajukan_pada": p.diajukan_pada.isoformat(),
         "diputuskan_pada": p.diputuskan_pada.isoformat() if p.diputuskan_pada else None,
     }
@@ -146,8 +155,12 @@ def _terapkan_snapshot(p: Pengajuan, snap: Snapshot) -> bool:
     if keputusan == "revisi" and catatan:
         p.catatan_dpa = str(catatan)
 
-    if snap.selesai:
-        if snap.state == "COMPLETED" and keputusan == "setuju":
+    # Sesudah dosen menyetujui, proses masih bisa berjalan untuk mengirim email; keputusannya sudah final.
+    disetujui = keputusan == "setuju" and (
+        snap.state == "COMPLETED" or (snap.state == "ACTIVE" and "Task_Tinjau" not in snap.aktif)
+    )
+    if snap.selesai or disetujui:
+        if disetujui:
             p.status, p.tahap = "disetujui", "selesai"
             p.diputuskan_pada = p.diputuskan_pada or datetime.now(UTC)
             if catatan:
@@ -286,6 +299,9 @@ def ajukan(
         prodi = db.get(Prodi, cak.prodi_mahasiswa)
         nama = prodi.nama if prodi else "Anda"
         raise galat(409, pesan_tanpa_panduan(db, cak.prodi_mahasiswa, nama))
+    # Panduan yang terunggah sebelum pemeriksaan ada tidak boleh memulai proses yang rencananya pasti kosong.
+    if not memuat_daftar_matkul(panduan.teks):
+        raise galat(409, PESAN_BUKAN_PANDUAN)
     dpa = db.scalar(
         select(Orang)
         .join(Bimbingan, Bimbingan.dosen_id == Orang.id)
@@ -328,7 +344,9 @@ def ajukan(
                     # Camunda memakai email sebagai id pengguna dan membedakan huruf besar-kecil.
                     "dosen_pa": email_dpa.strip().lower(),
                     "initiator": s.alurkerja_initiator or klien.username,
-                    # Nama mahasiswa sengaja tidak dikirim ke AlurKerja (hanya NIM).
+                    # Nama dan email dipakai email pemberitahuan di BPMN; laporan Analytics tidak memuat nama.
+                    "nama_mahasiswa": saya.orang.nama_lengkap,
+                    "email_mahasiswa": _email_akun(db, saya.orang_id),
                     "nim_mahasiswa": saya.orang.nim or "",
                     "id_pengajuan": str(p.id),
                     "khs_file_id": p.khs_file_id,
@@ -447,6 +465,28 @@ def ambil(pid: uuid.UUID, saya: Saya, db: DB) -> dict:
     if _sinkron(db, p):
         db.commit()
     return _keluaran(db, p, rinci=True)
+
+
+@router.get("/pengajuan/{pid}/nilai")
+def nilai_pengajuan(pid: uuid.UUID, saya: Saya, db: DB) -> dict:
+    """Nilai per semester dari KHS yang dipakai pengajuan ini, sebagai bahan pertimbangan pembimbing.
+
+    Daftar nilai hanya untuk pembimbing akademik pengajuan, pemiliknya, dan superadmin. Pengelola prodi yang
+    bisa melihat pengajuan tidak memperoleh nilai.
+    """
+    p = _muat(db, saya, pid)
+    if saya.orang_id not in (p.dpa_id, p.mahasiswa_id) and not saya.superadmin:
+        raise dilarang("Nilai hanya dapat dilihat pembimbing akademik yang ditugaskan.")
+    if _sinkron(db, p):
+        db.commit()
+    khs_ref = (p.data_proses or {}).get("khs_ref")
+    if not khs_ref:
+        return {"ringkasan": None}
+    try:
+        return {"ringkasan": matkul.dapatkan_matkul().ringkasan_khs(str(khs_ref))}
+    except MatkulGalat as exc:
+        log.error("Nilai pengajuan %s gagal dimuat: %s", p.id, exc)
+        raise galat(502, "Nilai mahasiswa belum dapat dimuat. Coba lagi beberapa saat lagi.") from None
 
 
 @router.post("/pengajuan/{pid}/periksa")

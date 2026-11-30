@@ -374,3 +374,54 @@
 .analitik-kisi { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px; }
 .analitik-kisi > .ant-card { min-width:0; }
 @media (max-width:900px) { .analitik-kisi > .ant-card { grid-column:1 / -1 !important; } }
+
+/* Analitik kaprodi */
+.an-status-kisi { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:16px; }
+.an-sebaris { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:16px; }
+@media (max-width:900px) { .an-sebaris { grid-template-columns:1fr; } }
+.an-petak-kisi { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:16px; }
+.an-status-total { display:flex; align-items:baseline; gap:8px; margin:4px 0 12px; }
+.an-status-total strong { font-size:36px; line-height:1.1; color:#172744; }
+.an-status-total span { color:#667594; }
+.an-petak .ant-card-body { display:flex; flex-direction:column; justify-content:space-between; gap:6px; height:100%; }
+.an-petak strong { font-size:28px; line-height:1.1; color:#172744; }
+.an-batang { height:14px; background:#f1f4f9; border-radius:4px; overflow:hidden; min-width:0; }
+.an-batang-isi { display:flex; gap:2px; height:100%; }
+.an-batang-isi span { flex-basis:0; min-width:3px; }
+.an-batang-isi span:last-child { border-radius:0 4px 4px 0; }
+.an-legenda { display:flex; flex-wrap:wrap; gap:6px 18px; margin:12px 0 0; padding:0; list-style:none; color:#52617a; font-size:13px; }
+.an-legenda li { display:flex; align-items:center; gap:6px; }
+.an-legenda i { width:10px; height:10px; border-radius:3px; }
+.an-legenda b { color:#172744; }
+.an-kelompok { display:flex; flex-direction:column; gap:14px; }
+.an-kelompok-baris { display:grid; grid-template-columns:96px 1fr 32px; align-items:center; gap:12px; }
+.an-kelompok-baris b { text-align:right; }
+.an-peringkat { display:flex; flex-direction:column; gap:12px; margin:0; padding:0; list-style:none; }
+.an-peringkat-nama { display:flex; justify-content:space-between; gap:12px; margin-bottom:4px; font-size:13px; }
+.an-peringkat-nama small { margin-left:8px; color:#667594; }
+.an-peringkat-jalur { height:8px; background:#f1f4f9; border-radius:4px; }
+.an-peringkat-jalur i { display:block; height:100%; background:#2858e8; border-radius:0 4px 4px 0; }
+.an-awan-kisi { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:24px; align-items:center; }
+.an-awan { display:flex; flex-wrap:wrap; justify-content:center; align-content:center; align-items:baseline; gap:4px 18px; min-height:220px; max-width:720px; margin:0 auto; padding:12px 0; list-style:none; }
+.an-awan li { line-height:1.25; overflow-wrap:anywhere; }
+.an-awan span { cursor:default; border-radius:4px; }
+.an-awan span:focus-visible { outline:2px solid #2858e8; outline-offset:2px; }
+.an-kata-1 { color:#5a6b8c; font-weight:500; }
+.an-kata-2 { color:#2f5bd0; font-weight:600; }
+.an-kata-3 { color:#12358f; font-weight:700; }
+.an-awan-daftar { border-left:1px solid #edf1f6; padding-left:24px; }
+.an-awan-daftar ol { margin:10px 0 0; padding-left:18px; }
+.an-awan-daftar li { padding:4px 0; }
+.an-awan-daftar li span { margin-right:8px; }
+.an-awan-daftar li b { color:#667594; font-weight:500; font-size:13px; }
+@media (max-width:900px) { .an-awan-kisi { grid-template-columns:1fr; } .an-awan-daftar { border-left:0; border-top:1px solid #edf1f6; padding:12px 0 0; } .an-kelompok-baris { grid-template-columns:84px 1fr 28px; } }
+
+/* Indeks prestasi per semester pada detail pengajuan */
+.dosen-ip { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin:0; padding:0; list-style:none; }
+.dosen-ip li { display:flex; flex-direction:column; gap:2px; border:1px solid #edf1f6; border-radius:10px; padding:10px 12px; }
+.dosen-ip span, .dosen-ip small { color:#667594; font-size:12px; }
+.dosen-ip strong { color:#172744; font-size:20px; }
+.dosen-butir { margin:0; padding-left:18px; list-style:disc; }
+.dosen-butir li { padding:1px 0; }
+.dosen-semester { font-size:13px; font-weight:600; }
+

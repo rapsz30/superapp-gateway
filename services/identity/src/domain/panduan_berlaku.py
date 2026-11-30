@@ -39,5 +39,8 @@ def panduan_berlaku(
 
 def pesan_tanpa_panduan(db: Session, prodi_id: uuid.UUID, nama_prodi: str) -> str:
     if adalah_prodi_terbuka(db, prodi_id):
-        return "Anda belum mengunggah panduan akademik. Unggah panduan Anda terlebih dahulu."
+        return (
+            "Anda belum mengunggah panduan akademik (bisa bernama pedoman akademik, pedoman pendidikan, "
+            "atau buku kurikulum). Unggah terlebih dahulu."
+        )
     return f"Prodi {nama_prodi} belum memiliki panduan akademik aktif. Hubungi kaprodi."

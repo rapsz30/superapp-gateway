@@ -99,11 +99,12 @@ export const khsService = {
   },
 
   /** Rekomendasi mata kuliah semester berikutnya (memakai LLM). Panduan prodi dipilih server dari akun. */
-  async recommend(student: KhsStudent, courses: KhsCourse[], fingerprint?: string): Promise<CourseRecommendationResult> {
+  async recommend(student: KhsStudent, courses: KhsCourse[], semesterTarget: number, fingerprint?: string): Promise<CourseRecommendationResult> {
     return apiFetch<CourseRecommendationResult>('/api/matkul-recommender/rekomendasi', {
       method: 'POST',
       json: {
         sidik: fingerprint,
+        semester_target: semesterTarget,
         khs: {
           mahasiswa: { nama: student.name, nim: student.nim, fakultas: student.faculty, prodi: student.program },
           nilai: courses.map((course) => ({

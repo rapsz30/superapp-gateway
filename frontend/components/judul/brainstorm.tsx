@@ -182,7 +182,7 @@ export function BrainstormJudul() {
   const banner = (revisi || menunggu) && pengajuan && <div className="brainstorm-banner">
     {revisi
       ? <><p><b>Pembimbing meminta revisi.</b> {pengajuan.catatan}</p><button type="button" className="outline-button" onClick={() => bukaForm({ topik: pengajuan.topik, judul: pengajuan.judul, tema: pengajuan.tema, deskripsi: pengajuan.deskripsi, metodologi: pengajuan.metodologi, keywords: pengajuan.keywords, referensi: pengajuan.referensi }, true, pengajuan.id)}>Perbaiki judul yang diajukan</button></>
-      : <p>Judul Anda sedang menunggu pembimbing. Brainstorm tetap bisa; pengajuan baru dapat dikirim setelah ada keputusan atau pengajuan dibatalkan.</p>}
+      : <p>Judul Anda sedang menunggu pembimbing. Curah gagasan tetap bisa; pengajuan baru dapat dikirim setelah ada keputusan atau pengajuan dibatalkan.</p>}
   </div>
 
   if (!chat && (obrolanId || riwayatId)) {
@@ -197,13 +197,13 @@ export function BrainstormJudul() {
     return <div className="page-content thesis-chat-page">
       <Link className="brainstorm-back-link" href="/judul/beranda"><ArrowLeft aria-hidden="true" /> Kembali ke beranda judul</Link>
       {banner}
-      <div className="thesis-chat-header"><img className="thesis-chat-illustration" src="/images/thesis-thinking.png" alt="" width={1536} height={1024} /><h1>Topik apa yang Anda minati?</h1></div>
+      <div className="thesis-chat-header"><img className="thesis-chat-illustration" src="/images/thesis-thinking.png" alt="" width={1447} height={1087} /><h1>Topik apa yang Anda minati?</h1></div>
       <div className="chat-suggestions">{topicSuggestions.map(({ title, description, prompt, icon: Icon }) => <button type="button" className="chat-suggestion" key={title} onClick={() => setInput(prompt)}><span className="chat-suggestion-icon"><Icon /></span><strong>{title}</strong><p>{description}</p></button>)}</div>
       <h2 className="thesis-chat-alt" id="thesis-custom-idea">Punya ide lain?</h2>
       <form className="chat-panel chat-composer" onSubmit={(event) => { event.preventDefault(); kirim(input) }} aria-busy={!!busy}>
         <textarea ref={composerRef} value={input} onChange={(event) => { setInput(event.target.value); setError('') }} maxLength={1000} placeholder="Ceritakan ide, masalah, atau bidang yang ingin Anda jajaki. Belum yakin juga tidak apa-apa." rows={3} aria-labelledby="thesis-custom-idea" disabled={!!busy} />
         {error && <p className="form-error" role="alert">{error}</p>}
-        <div className="chat-composer-footer"><button type="submit" className="primary chat-send" disabled={!!busy}>Mulai brainstorm</button></div>
+        <div className="chat-composer-footer"><button type="submit" className="primary chat-send" disabled={!!busy}>Mulai curah gagasan</button></div>
       </form>
       <button type="button" className="outline-button judul-own-button" onClick={() => bukaForm(emptyForm)}>Sudah punya judul? Ajukan sendiri</button>
     </div>
@@ -228,8 +228,8 @@ export function BrainstormJudul() {
       <section className="brainstorm-chat" aria-label="Percakapan">
         <header className="brainstorm-head">
           {dibahas
-            ? <><div><Link className="brainstorm-back-link" href="/judul/beranda"><ArrowLeft aria-hidden="true" /> Kembali ke beranda judul</Link><p>Membahas kandidat · belum diajukan</p><h1>{dibahas.judul}</h1></div><button type="button" className="outline-button" onClick={() => { setFokus(null); setError(''); setInput('') }}><ArrowLeft /> Brainstorm</button></>
-            : <><div><Link className="brainstorm-back-link" href="/judul/beranda"><ArrowLeft aria-hidden="true" /> Kembali ke beranda judul</Link><h1>Brainstorm ide judul</h1><p>Ceritakan dulu arahnya. Judul dibuat saat Anda memintanya.</p></div><div className="brainstorm-head-actions">{tampil.kandidat.length > 0 && <button type="button" className={`candidate-panel-toggle ${candidatePanelOpen ? 'active' : ''}`} aria-expanded={candidatePanelOpen} aria-controls="candidate-list-panel" onClick={() => setCandidatePanelOpen((open) => !open)}><ListChecks /> Kandidat judul ({tampil.kandidat.length})</button>}<button type="button" className="outline-button" disabled={!!busy} onClick={() => { setInput(''); setError(''); setCandidatePanelOpen(false); router.push('/judul/rekomendasi') }}><MessageSquarePlus /> Obrolan baru</button></div></>}
+            ? <><div><Link className="brainstorm-back-link" href="/judul/beranda"><ArrowLeft aria-hidden="true" /> Kembali ke beranda judul</Link><p>Membahas kandidat · belum diajukan</p><h1>{dibahas.judul}</h1></div><button type="button" className="outline-button" onClick={() => { setFokus(null); setError(''); setInput('') }}><ArrowLeft /> Curah gagasan</button></>
+            : <><div><Link className="brainstorm-back-link" href="/judul/beranda"><ArrowLeft aria-hidden="true" /> Kembali ke beranda judul</Link><h1>Curah gagasan judul</h1><p>Ceritakan dulu arahnya. Judul dibuat saat Anda memintanya.</p></div><div className="brainstorm-head-actions">{tampil.kandidat.length > 0 && <button type="button" className={`candidate-panel-toggle ${candidatePanelOpen ? 'active' : ''}`} aria-expanded={candidatePanelOpen} aria-controls="candidate-list-panel" onClick={() => setCandidatePanelOpen((open) => !open)}><ListChecks /> Kandidat judul ({tampil.kandidat.length})</button>}<button type="button" className="outline-button" disabled={!!busy} onClick={() => { setInput(''); setError(''); setCandidatePanelOpen(false); router.push('/judul/rekomendasi') }}><MessageSquarePlus /> Obrolan baru</button></div></>}
         </header>
         <div className="brainstorm-messages" ref={listRef} aria-live="polite">
           {!utas.length && !menunggu_di_sini && busy !== 'kandidat' && <p className="brainstorm-intro">{dibahas ? 'Tanyakan apa saja tentang kandidat ini: kelayakan, data, tingkat kesulitan, atau minta dipersempit. Membahas tidak berarti memilih.' : 'Mulai dengan menceritakan minat Anda.'}</p>}

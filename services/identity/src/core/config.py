@@ -56,12 +56,17 @@ class Settings(BaseSettings):
     alurkerja_dashboard_ringkasan: str = ""
     alurkerja_dashboard_matkul: str = ""
     alurkerja_dashboard_judul: str = ""
+    # Nyalakan hanya setelah semua pertanyaan dashboard memakai parameter {{prodi}} (docs/analitik-per-prodi.md).
+    alurkerja_analitik_per_prodi: bool = False
     alurkerja_report_tenant: str = "1"
     alurkerja_workspace: str = "studentgateway"
     alurkerja_env: str = "LIVE"
     # Pengajuan judul tugas akhir: layanan rekomendasi judul dan proses AlurKerja-nya.
     judul_url: str = "http://judul-api:8001"
     alurkerja_process_key_judul: str = "pengajuan-judul-superapp"
+    # Pemberitahuan asesmen Micro-Credential ke dosen PA. Kosong = dicatat saja, belum dikirim ke AlurKerja.
+    alurkerja_process_key_microcred: str = ""
+    microcred_kirim_detik: int = 30
     # Sinkron akun dosen ke AlurKerja. Aktif bila klien layanan Keycloak (peran realm platform_owner) dan
     # id workspace terisi.
     alurkerja_admin_client_id: str = ""

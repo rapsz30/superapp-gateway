@@ -23,8 +23,10 @@ const URUTAN_NILAI = ["A", "A-", "A/B", "B+", "B", "B-", "B/C", "C+", "C", "C-",
 
 function bacaSemester(nilai: unknown): number {
   if (typeof nilai === "number" && Number.isFinite(nilai)) return nilai;
-  const m = String(nilai ?? "").match(/(\d{1,2})/);
-  return m?.[1] ? Number(m[1]) : 0;
+  // Tahun akademik ("2024/2025 Ganjil") bukan nomor semester.
+  const m = String(nilai ?? "").replace(/\d{4}/g, " ").match(/(\d{1,2})/);
+  const n = m?.[1] ? Number(m[1]) : 0;
+  return n >= 1 && n <= 14 ? n : 0;
 }
 
 export function bangunRingkasanAkademik(khs: KhsPreview): RingkasanAkademik {

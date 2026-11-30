@@ -4,6 +4,7 @@ import { ambilPratinjau } from "./pratinjau.ts";
 import { ringkasanDosen } from "./ringkasan-dosen.ts";
 import { evaluateRows, recommendCourses, type KhsPreview, type RecommendResult } from "./recommend.ts";
 import { denganPemilik } from "../ai-catat.ts";
+import { PESAN_REKOMENDASI_KOSONG } from "../panduan.ts";
 
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -72,7 +73,10 @@ export async function buatRencana(opts: {
   // Pengajuan pertama memakai rencana yang sudah dilihat mahasiswa; revisi selalu disusun baru.
   const pratinjau = opts.parent ? null : await pratinjauUntuk(row, opts.semester_target);
 
-  const result = pratinjau?.data ?? await denganPemilik({ pengajuanId: row.pengajuan_id ?? undefined }, () => recommendCourses({
+  // Pratinjau kosong yang tersimpan dari versi lama diabaikan dan rencananya disusun ulang.
+  const tersimpan = pratinjau?.data.rekomendasi_semester_depan.length ? pratinjau : null;
+
+  const result = tersimpan?.data ?? await denganPemilik({ pengajuanId: row.pengajuan_id ?? undefined }, () => recommendCourses({
     khs: row.data,
     panduanText,
     maksSksPanduan: row.maks_sks,
@@ -80,6 +84,8 @@ export async function buatRencana(opts: {
     catatanDosen: opts.catatan_dosen,
     rencanaSebelumnya: opts.parent?.data,
   }));
+  // Gagalkan langkahnya (dicoba ulang oleh pemanggil) daripada mengirim rencana kosong ke pembimbing.
+  if (!result.rekomendasi_semester_depan.length) throw new Error(PESAN_REKOMENDASI_KOSONG);
 
   const rencana_ref = newId("rnc");
   await query(
@@ -94,7 +100,7 @@ export async function buatRencana(opts: {
     ]
   );
   const hasil = toContract(rencana_ref, result, row.data);
-  const koreksi = (pratinjau?.perubahan ?? []).map((p) => `Perlu dicek: ${redactIdentity(p, row.data)}`);
+  const koreksi = (tersimpan?.perubahan ?? []).map((p) => `Perlu dicek: ${redactIdentity(p, row.data)}`);
   const lengkap = { ...hasil, peringatan: [...koreksi, ...hasil.peringatan] };
   const revisi = opts.parent
     ? { ke: opts.parent.revisi_ke + 1, catatan: redactIdentity(opts.catatan_dosen ?? "", row.data) }
