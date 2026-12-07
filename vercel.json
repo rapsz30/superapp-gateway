@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend",
+      "framework": "nextjs"
+    },
+    "auth": {
+      "root": "gateway/auth",
+      "framework": "fastapi"
+    },
+    "judul": {
+      "root": "services/judul",
+      "framework": "fastapi"
+    },
+    "matkul": {
+      "root": "services/matkul",
+      "framework": "nextjs"
+    },
+    "microcred": {
+      "root": "services/microcred",
+      "framework": "fastapi"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
+}
