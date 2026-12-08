@@ -590,3 +590,18 @@ body, button, input, textarea, select { font-family:'Roboto',sans-serif; }body {
 .assessment-summary-rich strong { color:#162749; font-weight:700; }
 .assessment-summary-rich code { padding:2px 6px; border-radius:5px; background:#f0f4fc; color:#1745d2; font-size:12px; }
 .assessment-summary-rich hr { border:0; border-top:1px solid #e6ecf7; margin:6px 0; }
+
+/* Analisis AI: kartu per aspek */
+.analysis-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.analysis-card { display:flex; flex-direction:column; gap:12px; padding:20px; border:1px solid #e3e9f5; border-radius:12px; background:#fff; }
+.analysis-card header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.analysis-card h3 { margin:0; font-size:14px; font-weight:700; color:#172744; }
+.analysis-badge { flex:none; padding:3px 10px; border-radius:999px; background:#eaf0ff; color:#2858e8; font-size:11px; font-weight:700; }
+.analysis-badge-warn { background:#fff1c7; color:#9a5b00; }
+.analysis-badge-good { background:#dcf7e6; color:#14703a; }
+.analysis-card-warn { background:#fffbee; border-color:#f3e2a6; }
+.analysis-card-body p { margin:0 0 8px; font-size:12.5px; line-height:1.6; color:#2f4373; }
+.analysis-card-body p:last-child { margin-bottom:0; }
+.analysis-card-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
+.analysis-card-tags span { padding:3px 9px; border:1px solid #d9e2f5; border-radius:999px; background:#f6f8fd; color:#43567d; font-size:11px; }
+@media (max-width:760px) { .analysis-cards { grid-template-columns:1fr; } }

@@ -53,8 +53,8 @@ class TestFusionServiceSummary:
         )
 
         # Should be encouraging for high scores
-        assert "excellent" in summary.lower()
-        assert "85.0 pts" in summary
+        assert "kerja bagus" in summary.lower()
+        assert "85.0 poin" in summary
 
     def test_generate_summary_low_score(self, fusion_service):
         """Test summary for low scoring assessment."""
@@ -82,7 +82,7 @@ class TestFusionServiceSummary:
 
         # Should mention areas for development (in English)
         # "Thank you" = for low score message, "strengthen" = needs to strengthen foundation
-        assert "thank you" in summary.lower() or "strengthen" in summary.lower()
+        assert "terima kasih" in summary.lower() or "diperkuat" in summary.lower()
 
     def test_generate_summary_medium_score(self, fusion_service):
         """Test summary for medium scoring assessment."""
@@ -109,7 +109,7 @@ class TestFusionServiceSummary:
         )
 
         # Should be balanced - "good" message (now in Indonesian: "Good job!")
-        assert "good" in summary.lower()
+        assert "bagus" in summary.lower()
 
     def test_generate_summary_includes_breakdown(self, fusion_service):
         """Test summary includes score breakdown section."""
@@ -135,8 +135,8 @@ class TestFusionServiceSummary:
             degraded=False,
         )
 
-        assert "Score Breakdown" in summary
-        assert "Theory" in summary
+        assert "Rincian Skor" in summary
+        assert "Teori" in summary
 
     def test_generate_summary_with_degraded_notice(self, fusion_service):
         """Test summary includes degraded mode notice."""
@@ -231,7 +231,7 @@ class TestFusionServiceSummary:
 
         assert "Mandatory Foundation (Top 5)" in summary
         assert "Target Path (Top 5)" in summary
-        assert "Minimum readiness threshold: **140.0 / 200.0 pts**" in summary
+        assert "Ambang kesiapan minimum: **140.0 / 200.0 poin**" in summary
         assert "Prioritize **Mandatory Foundation** first" in summary
 
     def test_generate_summary_includes_q7_project_experience_and_score_usage_note(
@@ -292,9 +292,9 @@ class TestFusionServiceSummary:
             },
         )
 
-        assert "From your **Q7 project experience**, you reported **4 projects**" in summary
-        assert "personal projects" in summary
-        assert "production projects" in summary
+        assert "Dari **pengalaman proyek Q7** Anda, Anda melaporkan **4 proyek**" in summary
+        assert "proyek pribadi" in summary
+        assert "proyek produksi" in summary
         assert (
             "Recommendations are ranked using your **theoretical**, **essay**, and **profile**"
             in summary

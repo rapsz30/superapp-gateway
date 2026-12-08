@@ -7,13 +7,13 @@ from src.infrastructure.db.models import RecommendationItem
 
 def _format_pts(value: float) -> str:
     """Format score in points."""
-    return f"{float(value):.1f} pts"
+    return f"{float(value):.1f} poin"
 
 
 def _format_pts_with_total(value: float, total: float | None) -> str:
     """Format score with denominator when available."""
     if isinstance(total, int | float) and float(total) > 0:
-        return f"{float(value):.1f} / {float(total):.1f} pts"
+        return f"{float(value):.1f} / {float(total):.1f} poin"
     return _format_pts(value)
 
 
@@ -50,10 +50,10 @@ def _clean_text_list(value: object) -> list[str]:
 
 def _format_project_context(context: str) -> str:
     mapping = {
-        "personal": "personal projects",
-        "kampus": "campus/bootcamp projects",
-        "production": "production projects",
-        "lintas-domain": "cross-domain projects",
+        "personal": "proyek pribadi",
+        "kampus": "proyek kampus/bootcamp",
+        "production": "proyek produksi",
+        "lintas-domain": "proyek lintas domain",
     }
     normalized = context.strip().lower()
     return mapping.get(normalized, context.strip())
@@ -108,19 +108,19 @@ def _build_threshold_breakdown_text(
         and target_base_adjustment_pts is not None
     ):
         base_segment = (
-            f"admin base **{_format_pts(admin_base_pts)}** + target-level adjustment "
-            f"**{_format_pts(target_base_adjustment_pts)}** = target-adjusted base "
+            f"basis admin **{_format_pts(admin_base_pts)}** + penyesuaian level target "
+            f"**{_format_pts(target_base_adjustment_pts)}** = basis hasil penyesuaian target "
             f"**{_format_pts(base_pts)}**"
         )
     else:
-        base_segment = f"base **{_format_pts(base_pts)}**"
+        base_segment = f"basis **{_format_pts(base_pts)}**"
 
     return (
-        "Threshold breakdown: "
-        f"{base_segment} + complexity **+{_format_pts(complexity_pts or 0.0)}** "
-        f"+ prerequisite gap **+{_format_pts(prerequisite_pts or 0.0)}** "
-        f"- experience bonus **{_format_pts(experience_bonus_pts or 0.0)}** "
-        f"= final threshold **{_format_pts(final_pts)}**."
+        "Rincian ambang batas: "
+        f"{base_segment} + kompleksitas **+{_format_pts(complexity_pts or 0.0)}** "
+        f"+ kesenjangan prasyarat **+{_format_pts(prerequisite_pts or 0.0)}** "
+        f"- bonus pengalaman **{_format_pts(experience_bonus_pts or 0.0)}** "
+        f"= ambang batas akhir **{_format_pts(final_pts)}**."
     )
 
 
@@ -195,60 +195,59 @@ def format_assessment_summary(
         tech_prefs = str(tech_prefs_raw) if tech_prefs_raw is not None else ""
 
     # Build personalized greeting with name
-    name_greeting = f"**Hello, {user_name}!** " if user_name else ""
+    name_greeting = f"**Halo, {user_name}!** " if user_name else ""
 
     # Opening headline based on score with personalization
     if overall_pct >= 80:
         headline = (
-            f"{name_greeting}**Excellent work!** You demonstrated strong capabilities "
-            "for the "
-            f"{role_title} role with an overall score of **{_format_pts(display_overall)}**."
+            f"{name_greeting}**Kerja bagus!** Anda menunjukkan kemampuan yang kuat "
+            f"untuk peran {role_title} dengan skor keseluruhan **{_format_pts(display_overall)}**."
         )
         if tech_prefs:
-            headline += f" Your interest in learning **{tech_prefs}** is perfect for this stage."
+            headline += f" Minat Anda mempelajari **{tech_prefs}** sangat tepat untuk tahap ini."
     elif overall_pct >= 60:
         headline = (
-            f"{name_greeting}**Good job!** Your assessment for the {role_title} role shows "
-            f"a solid foundation. Overall score: **{_format_pts(display_overall)}**."
+            f"{name_greeting}**Bagus!** Asesmen Anda untuk peran {role_title} menunjukkan "
+            f"fondasi yang solid. Skor keseluruhan: **{_format_pts(display_overall)}**."
         )
         if tech_prefs:
-            headline += f" Your focus on **{tech_prefs}** will help improve your skills."
+            headline += f" Fokus Anda pada **{tech_prefs}** akan membantu meningkatkan kemampuan Anda."
     else:
         headline = (
-            f"{name_greeting}**Thank you for completing the {role_title} assessment.** "
-            f"Overall score: **{_format_pts(display_overall)}**."
+            f"{name_greeting}**Terima kasih telah menyelesaikan asesmen {role_title}.** "
+            f"Skor keseluruhan: **{_format_pts(display_overall)}**."
         )
         if tech_prefs:
-            headline += f" Your desire to learn **{tech_prefs}** is a great step forward!"
+            headline += f" Keinginan Anda mempelajari **{tech_prefs}** adalah langkah awal yang baik!"
 
     lines.append(headline)
     lines.append("")
 
     # Detailed score breakdown with insights
-    lines.append("**Score Breakdown & Insights**")
+    lines.append("**Rincian Skor & Wawasan**")
     lines.append("")
 
     # Theory analysis with actionable recommendations
     if theoretical_pct >= 80:
         theory_insight = (
-            "Your theoretical understanding is excellent! "
-            "You've mastered the fundamental concepts and are ready for real-world challenges. "
-            "Consider advanced courses to deepen your expertise in specialization areas."
+            "Pemahaman teori Anda sangat baik! "
+            "Anda telah menguasai konsep-konsep dasar dan siap menghadapi tantangan dunia nyata. "
+            "Pertimbangkan kursus lanjutan untuk memperdalam keahlian di bidang spesialisasi."
         )
     elif theoretical_pct >= 60:
         theory_insight = (
-            "Your theoretical foundation is solid. To improve further, "
-            "focus on areas where you scored lower and practice through hands-on "
-            "projects. The courses below target your knowledge gaps."
+            "Fondasi teori Anda sudah solid. Untuk meningkatkannya lebih jauh, "
+            "fokuslah pada bagian yang skornya lebih rendah dan berlatih lewat proyek "
+            "langsung. Kursus di bawah menargetkan celah pengetahuan Anda."
         )
     else:
         theory_insight = (
-            "Your theoretical foundation needs strengthening. "
-            "Start with beginner-friendly courses that cover the fundamentals, "
-            "then build up with practical exercises. "
-            "Don't rush - mastering the fundamentals is key to long-term success."
+            "Dasar teori Anda masih perlu diperkuat. "
+            "Mulailah dengan kursus yang ramah bagi pemula dan mencakup konsep-konsep dasar, "
+            "kemudian tingkatkan kemampuan melalui latihan praktik. "
+            "Jangan terburu-buru, karena menguasai dasar adalah kunci keberhasilan jangka panjang."
         )
-    lines.append(f"• **Theory:** {_format_pts(display_theoretical)}")
+    lines.append(f"• **Teori:** {_format_pts(display_theoretical)}")
     lines.append(f"  {theory_insight}")
     lines.append("")
 
@@ -260,53 +259,53 @@ def format_assessment_summary(
             if len(missed_topics) == 1:
                 missed_topics_text = f"**{missed_topics[0]}**"
             elif len(missed_topics) == 2:
-                missed_topics_text = f"**{missed_topics[0]}** and **{missed_topics[1]}**"
+                missed_topics_text = f"**{missed_topics[0]}** dan **{missed_topics[1]}**"
             else:
                 joined = ", ".join(missed_topics[:-1])
-                missed_topics_text = f"**{joined}**, and **{missed_topics[-1]}**"
+                missed_topics_text = f"**{joined}**, dan **{missed_topics[-1]}**"
 
         if essay_pct >= 80:
             essay_insight = (
-                "Excellent communication and problem-solving skills! "
-                "Your answers demonstrate clear articulation of technical concepts, "
-                "logical reasoning, and the ability to explain complex ideas effectively. "
-                "These are valuable skills for collaboration and technical leadership roles."
+                "Kemampuan komunikasi dan pemecahan masalah Anda sangat baik! "
+                "Jawaban Anda menunjukkan penyampaian konsep teknis yang jelas, "
+                "penalaran yang logis, dan kemampuan menjelaskan ide kompleks secara efektif. "
+                "Ini adalah keterampilan berharga untuk kolaborasi dan peran kepemimpinan teknis."
             )
         elif essay_pct >= 60:
             if missed_topics:
                 essay_insight = (
-                    "Your explanations are quite good with clear understanding. "
-                    "However, your essay answers show you could strengthen "
-                    f"your understanding of {missed_topics_text}. "
-                    "To improve, consider adding more specific examples "
-                    "and deeper technical details in those areas. "
-                    "Practicing technical documentation writing can help."
+                    "Penjelasan Anda sudah cukup baik dan menunjukkan pemahaman yang jelas. "
+                    "Namun, jawaban esai Anda menunjukkan bahwa pemahaman Anda tentang "
+                    f"{missed_topics_text} masih bisa diperkuat. "
+                    "Untuk meningkatkannya, pertimbangkan menambahkan contoh yang lebih spesifik "
+                    "dan detail teknis yang lebih mendalam pada bidang-bidang tersebut. "
+                    "Berlatih menulis dokumentasi teknis juga dapat membantu."
                 )
             else:
                 essay_insight = (
-                    "Your explanations are quite good with clear understanding. "
-                    "To improve, consider adding more specific examples, "
-                    "deeper technical details, and more structured explanations. "
-                    "Practicing technical documentation writing can help enhance this skill."
+                    "Penjelasan Anda sudah cukup baik dan menunjukkan pemahaman yang jelas. "
+                    "Untuk meningkatkannya, pertimbangkan menambahkan contoh yang lebih spesifik, "
+                    "detail teknis yang lebih mendalam, dan penjelasan yang lebih terstruktur. "
+                    "Berlatih menulis dokumentasi teknis dapat membantu mengasah keterampilan ini."
                 )
         else:
             if missed_topics:
                 essay_insight = (
-                    "There's room to improve your ability to articulate "
-                    "technical concepts. Your essay answers indicate gaps in "
-                    f"understanding {missed_topics_text}. Focus on studying "
-                    "these topics, organizing your thoughts logically, and "
-                    "explaining the 'why' behind technical decisions. "
-                    "Reading technical blogs and documentation can help."
+                    "Masih ada ruang untuk meningkatkan kemampuan Anda menjelaskan "
+                    "konsep teknis. Jawaban esai Anda menunjukkan celah pemahaman pada "
+                    f"{missed_topics_text}. Fokuslah mempelajari topik-topik tersebut, "
+                    "menyusun pemikiran secara logis, dan "
+                    "menjelaskan alasan di balik keputusan teknis. "
+                    "Membaca blog teknis dan dokumentasi dapat membantu."
                 )
             else:
                 essay_insight = (
-                    "There's room to improve your ability to articulate technical concepts. "
-                    "Focus on organizing your thoughts logically, providing specific "
-                    "examples, and explaining the 'why' behind technical decisions. "
-                    "Reading technical blogs and documentation can help improve this skill."
+                    "Masih ada ruang untuk meningkatkan kemampuan Anda menjelaskan konsep teknis. "
+                    "Fokuslah menyusun pemikiran secara logis, memberikan contoh yang spesifik, "
+                    "dan menjelaskan alasan di balik keputusan teknis. "
+                    "Membaca blog teknis dan dokumentasi dapat membantu mengasah keterampilan ini."
                 )
-        lines.append(f"• **Essay Quality:** {_format_pts(display_essay)}")
+        lines.append(f"• **Kualitas Esai:** {_format_pts(display_essay)}")
         lines.append(f"  {essay_insight}")
         lines.append("")
 
@@ -323,20 +322,20 @@ def format_assessment_summary(
 
     # Map duration preference to readable text
     duration_text_map = {
-        "short": "short courses (< 2 hours)",
-        "medium": "medium-length courses (2-10 hours)",
-        "long": "comprehensive/long courses (> 10 hours)",
-        "any": "any duration",
+        "short": "kursus singkat (< 2 jam)",
+        "medium": "kursus berdurasi menengah (2-10 jam)",
+        "long": "kursus komprehensif/panjang (> 10 jam)",
+        "any": "durasi apa pun",
     }
-    duration_text = duration_text_map.get(duration_pref, "any duration")
+    duration_text = duration_text_map.get(duration_pref, "durasi apa pun")
 
     # Map payment preference to readable text
     payment_text_map = {
-        "free": "free courses",
-        "paid": "paid (premium) courses",
-        "any": "both free and paid courses",
+        "free": "kursus gratis",
+        "paid": "kursus berbayar (premium)",
+        "any": "kursus gratis maupun berbayar",
     }
-    payment_text = payment_text_map.get(payment_pref, "both free and paid courses")
+    payment_text = payment_text_map.get(payment_pref, "kursus gratis maupun berbayar")
 
     # Profile Alignment - FINAL SECTION as conclusion
     # This discusses: experience/projects, tech preferences, duration, payment
@@ -348,24 +347,21 @@ def format_assessment_summary(
     # Part 1: Experience level interpretation
     if profile_pct >= 80:
         exp_text = (
-            f"With a profile score of **{_format_pts(display_profile)}**, you have significant "
-            "experience "
-            f"in the {role_title} field. Your coding journey and project portfolio "
-            "demonstrate solid practical foundations."
+            f"Dengan skor profil **{_format_pts(display_profile)}**, Anda memiliki "
+            f"pengalaman yang signifikan di bidang {role_title}. Perjalanan coding dan "
+            "portofolio proyek Anda menunjukkan fondasi praktis yang solid."
         )
     elif profile_pct >= 60:
         exp_text = (
-            f"With a profile score of **{_format_pts(display_profile)}**, you have moderate "
-            "experience "
-            f"as a {role_title}. You've started building your portfolio but there's "
-            "room for more hands-on project experience."
+            f"Dengan skor profil **{_format_pts(display_profile)}**, Anda memiliki "
+            f"pengalaman tingkat menengah sebagai {role_title}. Anda sudah mulai membangun "
+            "portofolio, tetapi masih ada ruang untuk pengalaman proyek langsung yang lebih banyak."
         )
     else:
         exp_text = (
-            f"With a profile score of **{_format_pts(display_profile)}**, "
-            "you're at the beginning of your "
-            f"{role_title} journey. Building more projects and gaining coding experience "
-            "will strengthen your foundation."
+            f"Dengan skor profil **{_format_pts(display_profile)}**, "
+            f"Anda masih berada di tahap awal perjalanan menjadi {role_title}. "
+            "Membangun lebih banyak proyek dan pengalaman coding akan memperkuat fondasi Anda."
         )
     profile_parts.append(exp_text)
 
@@ -377,19 +373,19 @@ def format_assessment_summary(
             if len(tech_list) == 1:
                 tech_display = f"**{tech_list[0]}**"
             elif len(tech_list) == 2:
-                tech_display = f"**{tech_list[0]}** and **{tech_list[1]}**"
+                tech_display = f"**{tech_list[0]}** dan **{tech_list[1]}**"
             else:
                 tech_display = ", ".join(f"**{t}**" for t in tech_list[:-1])
-                tech_display += f", and **{tech_list[-1]}**"
+                tech_display += f", dan **{tech_list[-1]}**"
 
-            tech_text = f"You've expressed interest in learning {tech_display}."
+            tech_text = f"Anda tertarik mempelajari {tech_display}."
             profile_parts.append(tech_text)
     else:
         # User hasn't specified tech preferences - guide them
         tech_text = (
-            "**Note:** You haven't specified which technologies you want to learn. "
-            "Identifying your learning goals (e.g., Python, Docker, AWS) will help us "
-            "provide more targeted course recommendations."
+            "**Catatan:** Anda belum menentukan teknologi yang ingin dipelajari. "
+            "Menentukan tujuan belajar (mis. Python, Docker, AWS) akan membantu kami "
+            "memberikan rekomendasi kursus yang lebih tepat sasaran."
         )
         profile_parts.append(tech_text)
 
@@ -411,26 +407,26 @@ def format_assessment_summary(
     if project_count is not None or project_contexts:
         contexts_display = [_format_project_context(item) for item in project_contexts]
         if project_count is not None:
-            count_text = f"**{project_count} projects**"
+            count_text = f"**{project_count} proyek**"
         else:
-            count_text = "**multiple projects**"
+            count_text = "**beberapa proyek**"
 
         if contexts_display:
             if len(contexts_display) == 1:
-                context_text = f" within **{contexts_display[0]}**"
+                context_text = f" pada **{contexts_display[0]}**"
             elif len(contexts_display) == 2:
-                context_text = f" across **{contexts_display[0]}** and **{contexts_display[1]}**"
+                context_text = f" pada **{contexts_display[0]}** dan **{contexts_display[1]}**"
             else:
                 context_text = (
-                    " across **"
+                    " pada **"
                     + ", ".join(contexts_display[:-1])
-                    + f"**, and **{contexts_display[-1]}**"
+                    + f"**, dan **{contexts_display[-1]}**"
                 )
         else:
             context_text = ""
 
         profile_parts.append(
-            f"From your **Q7 project experience**, you reported {count_text}{context_text}."
+            f"Dari **pengalaman proyek Q7** Anda, Anda melaporkan {count_text}{context_text}."
         )
 
     # Part 3: Learning preferences (duration + payment)
@@ -440,7 +436,7 @@ def format_assessment_summary(
             pref_items.append(duration_text)
         if payment_pref != "any":
             pref_items.append(payment_text)
-        pref_text = "Your learning preferences: " + ", ".join(pref_items) + "."
+        pref_text = "Preferensi belajar Anda: " + ", ".join(pref_items) + "."
         profile_parts.append(pref_text)
 
     # Part 4: READINESS ASSESSMENT & CONCLUSION
@@ -448,7 +444,7 @@ def format_assessment_summary(
     has_valid_tech_prefs = tech_prefs and tech_prefs.strip()
 
     force_foundation = bool((readiness or {}).get("force_foundation"))
-    readiness_reason = str((readiness or {}).get("reason") or "").strip()
+    # Alasan dari mesin rekomendasi berbahasa Inggris, jadi teks kesiapan disusun ulang di sini.
     advanced_threshold = (readiness or {}).get(
         "advanced_threshold_pct", (readiness or {}).get("advanced_kkm")
     )
@@ -482,35 +478,35 @@ def format_assessment_summary(
 
     if force_foundation and has_valid_tech_prefs:
         recommendation_text = (
-            readiness_reason or "Complete Mandatory Foundation first, then continue to Target Path."
+            "Selesaikan **Fondasi Wajib** terlebih dahulu, lalu lanjutkan ke **Jalur Target**."
         )
         if threshold_pct is not None:
             threshold_text = _format_pts_with_total(
                 threshold_display if threshold_display is not None else threshold_pct,
                 overall_max_value,
             )
-            kkm_text = f"Minimum readiness threshold: **{threshold_text}**."
+            kkm_text = f"Ambang kesiapan minimum: **{threshold_text}**."
             current_overall_text = _format_pts_with_total(
                 current_overall_display,
                 overall_max_value,
             )
             score_text = (
-                f"Your current score is **{current_overall_text}**, " "so you are not ready yet."
+                f"Skor Anda saat ini **{current_overall_text}**, " "sehingga Anda belum siap."
             )
         else:
-            kkm_text = "Your current score has not reached the readiness threshold."
-            score_text = "Your current score indicates you should strengthen fundamentals first."
+            kkm_text = "Skor Anda saat ini belum mencapai ambang kesiapan."
+            score_text = "Skor Anda saat ini menunjukkan perlu memperkuat dasar terlebih dahulu."
         readiness_assessment = (
-            f"**Readiness Assessment:** For your target **{tech_prefs}**, {score_text} {kkm_text}"
+            f"**Penilaian Kesiapan:** Untuk target Anda **{tech_prefs}**, {score_text} {kkm_text}"
         )
         if threshold_breakdown_text:
             readiness_assessment += f"\n{threshold_breakdown_text}"
         conclusion = (
             f"{readiness_assessment}\n\n"
-            "**Action Priority:** Work on **Mandatory Foundation** first so your transition to "
-            "advanced topics is safer and more effective.\n\n"
-            "This decision combines your **theoretical**, **essay**, and **profile** performance. "
-            f"**Recommendation:** {recommendation_text}"
+            "**Prioritas Tindakan:** Kerjakan **Fondasi Wajib** lebih dulu agar transisi ke "
+            "topik lanjutan lebih aman dan efektif.\n\n"
+            "Keputusan ini menggabungkan performa **teori**, **esai**, dan **profil** Anda. "
+            f"**Rekomendasi:** {recommendation_text}"
         )
     elif has_valid_tech_prefs:
         tech_lower = tech_prefs.lower()
@@ -559,76 +555,79 @@ def format_assessment_summary(
         # ADVANCED topics + LOW experience = Need prerequisites
         if is_advanced and profile_pct < 50 and theoretical_pct < 60:
             conclusion = (
-                f"**Readiness Assessment:** Your interest in {tech_prefs} is excellent "
-                "for long-term career growth! However, these are advanced topics that "
-                "require solid programming fundamentals. "
-                "**Recommendation:** The courses below focus on building strong foundations "
-                f"(APIs, databases, backend basics). Master these first, then you'll be "
-                f"ready to dive into {tech_prefs}. Estimated timeline: 3-6 months of foundation "
-                "building before tackling advanced topics."
+                f"**Penilaian Kesiapan:** Minat Anda pada {tech_prefs} sangat baik "
+                "untuk perkembangan karier jangka panjang! Namun, topik ini tergolong lanjutan "
+                "dan membutuhkan dasar pemrograman yang kuat, sehingga Anda belum siap "
+                "mempelajarinya sekarang. "
+                "**Rekomendasi:** Kursus di bawah berfokus membangun fondasi yang kuat "
+                "(API, basis data, dasar backend). Kuasai dasar ini terlebih dahulu, "
+                f"lalu Anda akan siap mendalami {tech_prefs}. Perkiraan waktu: 3-6 bulan "
+                "membangun fondasi sebelum masuk ke topik lanjutan."
             )
 
         # ADVANCED topics + MODERATE experience = Can start with guided approach
         elif is_advanced and profile_pct >= 50 and theoretical_pct >= 60:
             conclusion = (
-                f"**Readiness Assessment:** You have a decent foundation to start exploring "
-                f"{tech_prefs}! Your theoretical knowledge "
-                f"({_format_pts(display_theoretical)}) shows you "
-                "understand core concepts. "
-                "**Recommendation:** The courses below include both foundational reinforcement "
-                f"and introductory {tech_prefs} content. Take them in sequence to build "
-                "confidence before diving into advanced implementations."
+                f"**Penilaian Kesiapan:** Anda memiliki dasar yang cukup untuk mulai "
+                f"menjelajahi {tech_prefs}! Pengetahuan teori Anda "
+                f"({_format_pts(display_theoretical)}) menunjukkan bahwa Anda "
+                "memahami konsep inti. "
+                "**Rekomendasi:** Kursus di bawah mencakup penguatan dasar sekaligus "
+                f"pengantar {tech_prefs}. Ikuti secara berurutan untuk membangun "
+                "kepercayaan diri sebelum masuk ke implementasi lanjutan."
             )
 
         # FUNDAMENTAL topics + ANY level = Good match
         elif is_fundamental:
             if profile_pct >= 60:
                 conclusion = (
-                    f"**Readiness Assessment:** Perfect match! Your experience level "
-                    f"and interest in {tech_prefs} align well. "
-                    "**Recommendation:** The courses below will deepen your expertise "
-                    "in these core technologies and introduce advanced patterns."
+                    f"**Penilaian Kesiapan:** Sangat cocok! Tingkat pengalaman Anda "
+                    f"dan minat pada {tech_prefs} selaras dengan baik. "
+                    "**Rekomendasi:** Kursus di bawah akan memperdalam keahlian Anda "
+                    "pada teknologi inti ini dan memperkenalkan pola-pola lanjutan."
                 )
             else:
                 conclusion = (
-                    f"**Readiness Assessment:** Great choice! {tech_prefs} are fundamental "
-                    "technologies that every developer should master. "
-                    "**Recommendation:** The courses below are designed for beginners "
-                    "and will build your skills step by step. Focus on hands-on practice "
-                    "alongside these courses."
+                    f"**Penilaian Kesiapan:** Pilihan yang bagus! {tech_prefs} adalah "
+                    "teknologi fundamental yang perlu dikuasai setiap developer. "
+                    "**Rekomendasi:** Kursus di bawah dirancang untuk pemula "
+                    "dan membangun kemampuan Anda selangkah demi selangkah. Fokuslah pada "
+                    "praktik langsung di samping mengikuti kursus ini."
                 )
 
         # HIGH experience + ANY tech = Ready
         elif profile_pct >= 80:
             conclusion = (
-                f"**Readiness Assessment:** You're ready to pursue {tech_prefs}! "
-                "Your strong experience provides a solid base for learning new technologies. "
-                "**Recommendation:** The courses below match your goals and will help you "
-                "specialize quickly. Consider building projects as you learn."
+                f"**Penilaian Kesiapan:** Anda siap mempelajari {tech_prefs}! "
+                "Pengalaman Anda yang kuat menjadi dasar yang kokoh untuk mempelajari "
+                "teknologi baru. "
+                "**Rekomendasi:** Kursus di bawah sesuai dengan tujuan Anda dan akan membantu "
+                "Anda berspesialisasi dengan cepat. Pertimbangkan membangun proyek sambil belajar."
             )
 
         # Default case
         else:
             conclusion = (
-                f"**Readiness Assessment:** You're on the right path to learning {tech_prefs}. "
-                "**Recommendation:** The courses below are curated based on your experience level "
-                "and learning goals. Start with foundational courses, then progressively tackle "
-                "more advanced topics."
+                f"**Penilaian Kesiapan:** Anda berada di jalur yang tepat untuk mempelajari "
+                f"{tech_prefs}. "
+                "**Rekomendasi:** Kursus di bawah dikurasi berdasarkan tingkat pengalaman "
+                "dan tujuan belajar Anda. Mulailah dari kursus fondasi, lalu secara bertahap "
+                "lanjutkan ke topik yang lebih tinggi."
             )
 
     else:
         # No tech preferences specified
         conclusion = (
-            "**Recommendation:** Since you haven't specified your technology interests yet, "
-            "the courses below cover general fundamentals for the " + role_title + " role. "
-            "Once you identify specific technologies you want to learn, we can provide "
-            "more targeted recommendations that match your career goals."
+            "**Rekomendasi:** Karena Anda belum menentukan minat teknologi, "
+            "kursus di bawah mencakup dasar-dasar umum untuk peran " + role_title + ". "
+            "Setelah Anda menentukan teknologi yang ingin dipelajari, kami dapat memberikan "
+            "rekomendasi yang lebih tepat sasaran sesuai tujuan karier Anda."
         )
     profile_parts.append(conclusion)
 
     profile_insight = " ".join(profile_parts)
 
-    lines.append(f"• **Profile Alignment:** {_format_pts(display_profile)}")
+    lines.append(f"• **Kesesuaian Profil:** {_format_pts(display_profile)}")
     lines.append(f"  {profile_insight}")
     lines.append("")
 

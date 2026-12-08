@@ -4,6 +4,7 @@ import { Fragment, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { BarChart3, CheckCircle2, Clock3, Home, Info, Mail, Star, Users } from 'lucide-react'
 import { AssessmentScoreSummary } from '@/components/microcred/assessment-score-summary'
 import { CourseFeedback } from '@/components/microcred/course-feedback'
+import { AnalysisCards, parseAnalysis } from '@/components/microcred/analysis-cards'
 import { errorMessage } from '@/src/lib/api'
 import { microcredService, type AssessmentResult, type RecommendedCourse } from '@/src/services/microcred-service'
 
@@ -169,6 +170,7 @@ export function AssessmentResults({
   const overallScore = num(result.overall_score ?? breakdown.overall?.score ?? breakdown.overall?.total) ?? (theoScore + essayScore + profileScore)
   const maxScore = num(breakdown.overall?.max) ?? 1000
 
+  const analysis = result.summary ? parseAnalysis(result.summary) : null
   const recommendations = result.recommendations ?? []
   const foundation = recommendations.slice(0, 5)
   const target = recommendations.slice(5)
@@ -265,15 +267,19 @@ export function AssessmentResults({
       {result.summary && (
         <section className="assessment-result-section" aria-labelledby="analysis-title">
           <h2 id="analysis-title">Analisis AI</h2>
-          <div className="assessment-analysis-grid">
-            <article className="assessment-analysis-card" style={{ gridColumn: '1 / -1' }}>
-              <div className="assessment-analysis-title">
-                <h3>Ringkasan Kompetensi</h3>
-                <strong>{overallScore.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} poin</strong>
-              </div>
-              <FormattedSummary content={result.summary} />
-            </article>
-          </div>
+          {analysis ? (
+            <AnalysisCards parsed={analysis} theoryScore={theoScore} essayScore={essayScore} profileScore={profileScore} />
+          ) : (
+            <div className="assessment-analysis-grid">
+              <article className="assessment-analysis-card" style={{ gridColumn: '1 / -1' }}>
+                <div className="assessment-analysis-title">
+                  <h3>Ringkasan Kompetensi</h3>
+                  <strong>{overallScore.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} poin</strong>
+                </div>
+                <FormattedSummary content={result.summary} />
+              </article>
+            </div>
+          )}
         </section>
       )}
 
