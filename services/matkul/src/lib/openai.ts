@@ -1,6 +1,9 @@
 import OpenAI from "openai";
 
-const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+  ...(process.env.OPENAI_BASE_URL ? { baseURL: process.env.OPENAI_BASE_URL } : {}),
+});
 
 export type KhsRow = {
   kode: string;
@@ -74,10 +77,14 @@ ${text}
 """
 `.trim();
 
+  const model = process.env.OPENAI_MODEL || "gpt-6-luna";
+  const useDefaultTemp = /(gpt-6|gpt-5|\bo[134])/i.test(model);
+
   const res = await client.chat.completions.create({
-    model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-    temperature: 0,
-    max_tokens: 4000,
+    model,
+    ...(useDefaultTemp ? {} : { temperature: 0 }),
+    max_completion_tokens: 16000,
+    response_format: { type: "json_object" },
     messages: [
       { role: "system", content: "Keluarkan HANYA JSON valid sesuai format. Tanpa markdown." },
       { role: "user", content: prompt },

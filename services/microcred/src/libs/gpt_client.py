@@ -107,12 +107,19 @@ class OpenAIClient:
             "Content-Type": "application/json",
         }
 
-        payload = {
+        model_lower = self.model.lower()
+        is_fixed_temp_model = any(
+            tag in model_lower for tag in ("gpt-6", "gpt-5", "o1", "o3", "o4")
+        )
+        payload: dict[str, object] = {
             "model": self.model,
             "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
         }
+        if is_fixed_temp_model:
+            payload["max_completion_tokens"] = max(max_tokens, 4096)
+        else:
+            payload["temperature"] = temperature
+            payload["max_tokens"] = max_tokens
 
         last_error: Exception | None = None
 

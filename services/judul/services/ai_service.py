@@ -13,9 +13,9 @@ class AIService:
     """ Handle interaksi dengan AI """
 
     def __init__(self):
-        # Inisialisasi AI service dengan Groq client
-        self.client = settings.get_groq_client()
-        self.model = settings.GROQ_MODEL
+        # Inisialisasi AI service dengan OpenAI-compatible client
+        self.client = settings.get_openai_client()
+        self.model = settings.OPENAI_MODEL
 
     def get_recommendations(self, interests: str) -> Dict[str, Any]:
         # Validasi input
@@ -29,7 +29,7 @@ class AIService:
         prompt = prompt_service.create_recommendation_prompt(interests)
 
         # Call AI
-        response_content = self._call_groq_api(prompt)
+        response_content = self._call_openai_api(prompt)
 
         # Parse JSON response
         recommendations = json.loads(response_content)
@@ -50,23 +50,25 @@ class AIService:
 
         return recommendations_with_refs
 
-    def _call_groq_api(self, prompt: str) -> str:
+    def _call_openai_api(self, prompt: str) -> str:
         try:
-            chat_completion = self.client.chat.completions.create(
-                messages=[
+            kwargs: Dict[str, Any] = {
+                "messages": [
                     {
                         "role": "user",
                         "content": prompt,
                     }
                 ],
-                model=self.model,
-                response_format={"type": "json_object"},
-                temperature=0.4,
-            )
+                "model": self.model,
+                "response_format": {"type": "json_object"},
+            }
+            if not any(tag in self.model.lower() for tag in ("gpt-6", "gpt-5", "o1", "o3", "o4")):
+                kwargs["temperature"] = 0.4
+            chat_completion = self.client.chat.completions.create(**kwargs)
             return chat_completion.choices[0].message.content
 
         except Exception as e:
-            print(f"Error calling Groq API : {e}")
+            print(f"Error calling OpenAI API : {e}")
             raise
 
     def _validate_response(self, response: Dict[str, Any]) -> None:

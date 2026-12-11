@@ -49,7 +49,7 @@ class Settings(BaseSettings):
         validation_alias="OPENAI_API_KEY",
     )
     openai_model: str = Field(
-        default="gpt-4o-mini",
+        default="gpt-6-luna",
         validation_alias="OPENAI_MODEL",
     )
     openai_base_url: str = Field(

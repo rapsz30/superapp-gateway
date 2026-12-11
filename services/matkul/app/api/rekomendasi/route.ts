@@ -6,7 +6,10 @@ import { getMutu, getStatusLulus } from "@/src/lib/uii-grade";
 
 export const runtime = "nodejs";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+  ...(process.env.OPENAI_BASE_URL ? { baseURL: process.env.OPENAI_BASE_URL } : {}),
+});
 
 type KhsRow = { kode?: string; nama?: string; sks?: number; nilai?: string; semester?: string | number };
 type KhsPreview = {
@@ -62,12 +65,26 @@ const calcSemesterTarget = (khs: KhsPreview, evaluated: any[]): number => {
 };
 
 const safeJson = (raw: string) => {
+  const cleaned = String(raw ?? "")
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  if (!cleaned) {
+    throw new Error("AI output kosong (tidak mengembalikan JSON).");
+  }
   try {
-    return JSON.parse(raw);
+    return JSON.parse(cleaned);
   } catch {
-    const s = raw.indexOf("{");
-    const e = raw.lastIndexOf("}");
-    if (s >= 0 && e > s) return JSON.parse(raw.slice(s, e + 1));
+    const s = cleaned.indexOf("{");
+    const e = cleaned.lastIndexOf("}");
+    if (s >= 0 && e > s) {
+      try {
+        return JSON.parse(cleaned.slice(s, e + 1));
+      } catch {
+        // fall through to unified error
+      }
+    }
     throw new Error("AI output bukan JSON valid.");
   }
 };
@@ -161,17 +178,34 @@ ATURAN:
 - "rekomendasi_semester_depan" HANYA berisi mata kuliah BARU (belum pernah diambil, dan bukan mata kuliah yang sudah lulus), sesuai urutan kurikulum di panduan akademik untuk Semester ${semesterTarget}.
 `.trim();
 
+    const model = process.env.OPENAI_MODEL || "gpt-6-luna";
+    const useDefaultTemp = /(gpt-6|gpt-5|\bo[134])/i.test(model);
+
     const completion = await openai.chat.completions.create({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-      temperature: 0.3,
-      max_tokens: 1500,
+      model,
+      ...(useDefaultTemp ? {} : { temperature: 0.3 }),
+      max_completion_tokens: 16000,
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: "Kamu asisten akademik yang patuh panduan akademik." },
         { role: "user", content: prompt },
       ],
     });
 
-    const parsed = safeJson(completion.choices[0]?.message?.content?.trim() ?? "{}");
+    const rawContent = completion.choices[0]?.message?.content?.trim() ?? "";
+    let parsed: any;
+    try {
+      parsed = safeJson(rawContent);
+    } catch (parseErr: any) {
+      console.error("[rekomendasi] JSON parse failed:", {
+        model,
+        finishReason: completion.choices[0]?.finish_reason,
+        usage: completion.usage,
+        contentLength: rawContent.length,
+        preview: rawContent.slice(0, 300),
+      });
+      throw parseErr;
+    }
 
     //evaluasi nilai
     const aiEval = Array.isArray(parsed?.evaluasi_nilai) ? parsed.evaluasi_nilai : [];
