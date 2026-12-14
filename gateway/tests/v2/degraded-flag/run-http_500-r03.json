@@ -1,0 +1,429 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T13:50:08+07:00",
+    "scope": "degraded-flag",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "mock-llm": {
+        "image": "superapp-mock-llm",
+        "image_id": "sha256:a9d34fdc4cdfb2187eac289db2a3b60be77e1f394941bfcd2b9e5a09a21a0cbd"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T13:47:38+07:00",
+    "sequence": 10
+  },
+  "scenario": "http_500",
+  "repetition": 3,
+  "ok": true,
+  "assessment_id": "5941b915-a56c-4169-aa02-cba5236234a2",
+  "submit_http_status": 200,
+  "result_http_status": 200,
+  "final_status": "completed",
+  "submit_to_completed_sec": 14.856,
+  "degraded": true,
+  "rag_degraded": false,
+  "rag_match_count": 5,
+  "readiness_tier": "intermediate",
+  "force_foundation": false,
+  "theoretical_score": 300.0,
+  "profile_score": 340.0,
+  "essay_score": 181.4359523809524,
+  "overall_score": 821.4359523809524,
+  "n_recommendations": 5,
+  "status_response": {
+    "assessment_id": "5941b915-a56c-4169-aa02-cba5236234a2",
+    "status": "completed",
+    "submitted_at": "2026-12-14T06:50:06.811484+00:00",
+    "completed_at": "2026-12-14T06:50:06.811511+00:00",
+    "degraded": true,
+    "overall_progress": 100.0,
+    "stages": [
+      {
+        "name": "rule_score",
+        "status": "completed",
+        "percentage": 100.0
+      },
+      {
+        "name": "gpt",
+        "status": "completed",
+        "percentage": 100.0
+      },
+      {
+        "name": "rag",
+        "status": "completed",
+        "percentage": 100.0
+      },
+      {
+        "name": "fusion",
+        "status": "completed",
+        "percentage": 100.0
+      }
+    ],
+    "jobs": [
+      {
+        "job_type": "gpt",
+        "status": "completed",
+        "attempts": 1,
+        "max_attempts": 3,
+        "started_at": "2026-12-14T06:49:53.456463+00:00",
+        "completed_at": "2026-12-14T06:50:02.828330+00:00",
+        "error": "GPT scoring used fallback scoring for one or more essays.",
+        "progress_percentage": 100.0,
+        "progress_step": "Completed"
+      },
+      {
+        "job_type": "rag",
+        "status": "completed",
+        "attempts": 1,
+        "max_attempts": 3,
+        "started_at": "2026-12-14T06:50:02.855190+00:00",
+        "completed_at": "2026-12-14T06:50:06.753734+00:00",
+        "error": null,
+        "progress_percentage": 0.0,
+        "progress_step": "Queued"
+      },
+      {
+        "job_type": "fusion",
+        "status": "completed",
+        "attempts": 1,
+        "max_attempts": 3,
+        "started_at": "2026-12-14T06:50:06.787798+00:00",
+        "completed_at": "2026-12-14T06:50:06.811511+00:00",
+        "error": null,
+        "progress_percentage": 0.0,
+        "progress_step": "Queued"
+      }
+    ],
+    "webhook_url": null
+  },
+  "result_response": {
+    "assessment_id": "5941b915-a56c-4169-aa02-cba5236234a2",
+    "status": "completed",
+    "completed": true,
+    "summary": "**Halo, Mahasiswa Uji Kontrak!** **Kerja bagus!** Anda menunjukkan kemampuan yang kuat untuk peran Backend Engineer dengan skor keseluruhan **821.4 poin**. Minat Anda mempelajari **kubernetes, docker, gcp** sangat tepat untuk tahap ini.\n\n**Rincian Skor & Wawasan**\n\n• **Teori:** 300.0 poin\n  Pemahaman teori Anda sangat baik! Anda telah menguasai konsep-konsep dasar dan siap menghadapi tantangan dunia nyata. Pertimbangkan kursus lanjutan untuk memperdalam keahlian di bidang spesialisasi.\n\n• **Kualitas Esai:** 181.4 poin\n  Penjelasan Anda sudah cukup baik dan menunjukkan pemahaman yang jelas. Namun, jawaban esai Anda menunjukkan bahwa pemahaman Anda tentang **http-methods, rate-limiting**, dan **api** masih bisa diperkuat. Untuk meningkatkannya, pertimbangkan menambahkan contoh yang lebih spesifik dan detail teknis yang lebih mendalam pada bidang-bidang tersebut. Berlatih menulis dokumentasi teknis juga dapat membantu.\n\n• **Kesesuaian Profil:** 340.0 poin\n  Dengan skor profil **340.0 poin**, Anda memiliki pengalaman yang signifikan di bidang Backend Engineer. Perjalanan coding dan portofolio proyek Anda menunjukkan fondasi praktis yang solid. Anda tertarik mempelajari **kubernetes**, **docker**, dan **gcp**. Dari **pengalaman proyek Q7** Anda, Anda melaporkan **3 proyek** pada **proyek pribadi** dan **proyek kampus/bootcamp**. Preferensi belajar Anda: durasi apa pun, kursus gratis maupun berbayar. **Penilaian Kesiapan:** Anda memiliki dasar yang cukup untuk mulai menjelajahi kubernetes, docker, gcp! Pengetahuan teori Anda (300.0 poin) menunjukkan bahwa Anda memahami konsep inti. **Rekomendasi:** Kursus di bawah mencakup penguatan dasar sekaligus pengantar kubernetes, docker, gcp. Ikuti secara berurutan untuk membangun kepercayaan diri sebelum masuk ke implementasi lanjutan.\n\n\n**Personalized Learning Path**\n\nRecommendations are ranked using your **theoretical**, **essay**, and **profile** results, then filtered by your **payment** and **content duration** preferences.\n\nTarget Path was broadened by relaxing duration/payment filters while preserving target-topic relevance. Target Path enforces overlap with your selected technologies. Some target technologies are not available in the current course catalog: gcp.\n\nTarget coverage in current recommendations: **2/3 keywords (67.0%)**.\nUnavailable in current catalog: gcp.\n\nBased on your strong performance and interest in **kubernetes, docker, gcp**, these advanced courses will help you reach expert level as a Backend Engineer:\n\n1. **Docker Technologies for DevOps and Developers**\n   • Recommendation reason: Target Path • Matches your interest in: docker • Readiness gate applied • Beginner level • 3.0h duration • 19,210 students\n   • Preference match: Matches interest: docker\n   • Difficulty level: All Levels\n   • Match score: 0.49/1.0 (Somewhat Relevant)\n\n2. **The Docker for DevOps course: From development to production**\n   • Recommendation reason: Target Path • Matches your interest in: docker • Readiness gate applied • Beginner level • 7.5h duration\n   • Preference match: Matches interest: docker\n   • Difficulty level: All Levels\n   • Match score: 0.41/1.0 (Somewhat Relevant)\n\n3. **Dive Into Docker: The Docker Course for Developers**\n   • Recommendation reason: Target Path • Matches your interest in: docker • Readiness gate applied • Beginner level • Free course • 1.5h duration\n   • Preference match: Matches interest: docker\n   • Difficulty level: Beginner Level\n   • Match score: 0.35/1.0 (Somewhat Relevant)\n\n4. **Scaling Docker on AWS**\n   • Recommendation reason: Target Path • Matches your interest in: docker • Readiness gate applied • Beginner level • 6.0h duration\n   • Preference match: Matches interest: docker\n   • Difficulty level: All Levels\n   • Match score: 0.35/1.0 (Somewhat Relevant)\n\n5. **Learning Docker and Kubernetes by Lab**\n   • Recommendation reason: Target Path • Matches your interest in: docker, kubernetes • Readiness gate applied • Beginner level • 5.0h duration\n   • Preference match: Matches interest: kubernetes, docker\n   • Difficulty level: All Levels\n   • Match score: 0.35/1.0 (Somewhat Relevant)\n\n\n_Note: Some recommendations may be limited due to temporary service constraints._",
+    "overall_score": 821.4359523809524,
+    "score_breakdown": {
+      "theoretical": {
+        "score": 300.0,
+        "max": 300.0,
+        "percentage": 100.0
+      },
+      "profile": {
+        "score": 340.0,
+        "max": 400.0,
+        "percentage": 85.0
+      },
+      "essay": {
+        "score": 181.4359523809524,
+        "max": 300.0,
+        "percentage": 60.5
+      },
+      "overall": {
+        "score": 821.4359523809524,
+        "max": 1000.0,
+        "percentage": 82.1
+      }
+    },
+    "recommendations": [
+      {
+        "rank": 1,
+        "course_id": "714724",
+        "course_title": "Docker Technologies for DevOps and Developers",
+        "course_url": "https://www.udemy.com/docker-tutorial-for-devops-run-docker-containers/",
+        "relevance_score": 0.494,
+        "match_reason": "Target Path • Matches your interest in: docker • Readiness gate applied • Beginner level • 3.0h duration • 19,210 students",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 3.0,
+          "is_paid": true,
+          "price": 30.0,
+          "subscribers": 19210,
+          "num_reviews": 3137,
+          "enriched_tags": [
+            "docker"
+          ],
+          "tech_tags": [
+            "docker"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path"
+        }
+      },
+      {
+        "rank": 2,
+        "course_id": "641868",
+        "course_title": "The Docker for DevOps course: From development to production",
+        "course_url": "https://www.udemy.com/the-docker-for-devops-course-from-development-to-production/",
+        "relevance_score": 0.415,
+        "match_reason": "Target Path • Matches your interest in: docker • Readiness gate applied • Beginner level • 7.5h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 7.5,
+          "is_paid": true,
+          "price": 25.0,
+          "subscribers": 8234,
+          "num_reviews": 1111,
+          "enriched_tags": [
+            "docker"
+          ],
+          "tech_tags": [
+            "docker"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path"
+        }
+      },
+      {
+        "rank": 3,
+        "course_id": "1161118",
+        "course_title": "Dive Into Docker: The Docker Course for Developers",
+        "course_url": "https://www.udemy.com/dive-into-docker-the-complete-docker-course-for-developers/",
+        "relevance_score": 0.354,
+        "match_reason": "Target Path • Matches your interest in: docker • Readiness gate applied • Beginner level • Free course • 1.5h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "Beginner Level",
+          "duration_hours": 1.5,
+          "is_paid": false,
+          "price": 0.0,
+          "subscribers": 6437,
+          "num_reviews": 313,
+          "enriched_tags": [
+            "docker"
+          ],
+          "tech_tags": [
+            "docker"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path"
+        }
+      },
+      {
+        "rank": 4,
+        "course_id": "785388",
+        "course_title": "Scaling Docker on AWS",
+        "course_url": "https://www.udemy.com/scaling-docker-on-aws/",
+        "relevance_score": 0.347,
+        "match_reason": "Target Path • Matches your interest in: docker • Readiness gate applied • Beginner level • 6.0h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 6.0,
+          "is_paid": true,
+          "price": 25.0,
+          "subscribers": 3133,
+          "num_reviews": 351,
+          "enriched_tags": [
+            "aws",
+            "docker"
+          ],
+          "tech_tags": [
+            "aws",
+            "docker"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path"
+        }
+      },
+      {
+        "rank": 5,
+        "course_id": "1075662",
+        "course_title": "Learning Docker and Kubernetes by Lab",
+        "course_url": "https://www.udemy.com/learning-docker-and-k8s-by-practice/",
+        "relevance_score": 0.347,
+        "match_reason": "Target Path • Matches your interest in: docker, kubernetes • Readiness gate applied • Beginner level • 5.0h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 5.0,
+          "is_paid": true,
+          "price": 30.0,
+          "subscribers": 586,
+          "num_reviews": 54,
+          "enriched_tags": [
+            "docker",
+            "kubernetes"
+          ],
+          "tech_tags": [
+            "docker",
+            "kubernetes"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path"
+        }
+      }
+    ],
+    "rag_traces": {
+      "match_count": 5,
+      "degraded": false,
+      "error": null,
+      "readiness": {
+        "role_slug": "backend-engineer",
+        "readiness_tier": "intermediate",
+        "difficulty_pref": "intermediate",
+        "targeting_advanced": true,
+        "has_target_preferences": true,
+        "advanced_eligible": true,
+        "force_foundation": false,
+        "foundation_priority": false,
+        "advanced_threshold_pct": 71.9,
+        "advanced_kkm": 71.9,
+        "base_advanced_threshold_pct": 70.0,
+        "admin_base_advanced_threshold_pct": 70.0,
+        "threshold_adjustments": {
+          "target_base_adjustment": 0.0,
+          "complexity": 3.9,
+          "prerequisite_gap": 0.0,
+          "experience_bonus": 2.0,
+          "final": 71.9
+        },
+        "target_complexity": "advanced",
+        "target_complexity_counts": {
+          "advanced": 2,
+          "intermediate": 1,
+          "foundation": 0,
+          "unknown": 0
+        },
+        "overall_score": 821.4,
+        "overall_max": 1000.0,
+        "overall_pct": 82.1,
+        "theoretical_pct": 100.0,
+        "profile_pct": 85.0,
+        "essay_pct": 60.5,
+        "has_essay_scores": true,
+        "target_keywords": [
+          "kubernetes",
+          "docker",
+          "gcp"
+        ],
+        "reason": "Your score supports an intermediate track with continued foundation strengthening.",
+        "learning_paths": {
+          "mode": "single-path",
+          "target_path_count": 5,
+          "mandatory_foundation_count": 0,
+          "mandatory_bridge_count": 0,
+          "mandatory_target_overlap_count": 0,
+          "target_path_fallback_used": true,
+          "note": "Target Path was broadened by relaxing duration/payment filters while preserving target-topic relevance. Target Path enforces overlap with your selected technologies. Some target technologies are not available in the current course catalog: gcp."
+        },
+        "target_coverage": {
+          "target_keywords": [
+            "kubernetes",
+            "docker",
+            "gcp"
+          ],
+          "covered_keywords": [
+            "kubernetes",
+            "docker"
+          ],
+          "missing_keywords": [
+            "gcp"
+          ],
+          "catalog_covered_keywords": [
+            "kubernetes",
+            "docker"
+          ],
+          "catalog_missing_keywords": [
+            "gcp"
+          ],
+          "covered_count": 2,
+          "target_count": 3,
+          "coverage_percentage": 67.0,
+          "coverage_ratio": 0.67,
+          "catalog_coverage_ratio": 0.67,
+          "note": "Some target technologies are not available in the current course catalog: gcp."
+        }
+      }
+    },
+    "degraded": true,
+    "processing_duration_ms": 31,
+    "completed_at": "2026-12-14T06:50:06.811484+00:00",
+    "message": null
+  },
+  "log_audit": {
+    "matched_events_count": 12,
+    "event_names": [
+      "assessment_started",
+      "assessment_submitted",
+      "essay_scoring_failed",
+      "essay_scoring_fallback_used",
+      "essay_scoring_failed",
+      "essay_scoring_fallback_used",
+      "essay_scoring_failed",
+      "essay_scoring_fallback_used",
+      "essay_scoring_completed",
+      "rag_no_matches",
+      "rag_retrieval_success",
+      "fusion_completed"
+    ],
+    "essay_scoring_completed": {
+      "assessment_id": "5941b915-a56c-4169-aa02-cba5236234a2",
+      "scored_count": 3,
+      "failed_count": 3,
+      "fallback_count": 3,
+      "hard_failed_count": 0,
+      "parse_error_count": 0,
+      "parse_recovery_count": 0,
+      "retry_used_count": 0,
+      "total_score": 181.4359523809524,
+      "max_score": 300.0,
+      "event": "essay_scoring_completed",
+      "request_id": "e8cb7dfb-5e01-4b34-8aaa-0e72ddd6dd7e",
+      "path": "/assessments/5941b915-a56c-4169-aa02-cba5236234a2/submit",
+      "method": "POST",
+      "level": "info",
+      "timestamp": "2026-12-14T06:50:02.848192Z"
+    },
+    "essay_scoring_unexpected_error": null,
+    "essay_scoring_failed_events": 3,
+    "essay_scoring_fallback_used_events": 3,
+    "rag_fallback_activated_events": 0,
+    "essay_failed_count": 3,
+    "essay_fallback_count": 3,
+    "essay_scoring_failed": true,
+    "essay_failed_while_both_degraded_false": false
+  }
+}

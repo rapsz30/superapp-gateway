@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:04:39+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 18,
+    "profile_id": "p08-game",
+    "repeat": 2,
+    "started_at": "2026-12-14T09:04:14+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Game Development. Minat: game edukasi pengenalan aksara daerah untuk anak. Kompetensi: Unity, C#, desain antarmuka."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 25036.3,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Pengembangan Game Edukasi Pengenalan Aksara Sunda Berbasis Unity dengan Gamifikasi pada Android\",\"deskripsi\":\"Anak sering kesulitan mengenali bentuk dan bunyi aksara Sunda karena materi belajar disajikan secara monoton. Game Android dengan kuis, level, skor, dan umpan balik langsung dirancang untuk membantu anak belajar melalui permainan. Output penelitian berupa aplikasi Unity dan hasil evaluasi usability serta perubahan pemahaman anak melalui pre-test dan post-test.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Kaji penelitian game edukasi, gamifikasi, dan pembelajaran aksara Sunda; susun kebutuhan pengguna dengan Google Scholar, Zotero, dan Mendeley.\\nTahap 2: Persiapan Data (2 minggu) - Kumpulkan bentuk, nama, bunyi, dan contoh penggunaan aksara dari sumber berizin; validasikan konten bersama guru atau narasumber budaya; kelola aset dengan Google Sheets dan Figma.\\nTahap 3: Development (4 minggu) - Buat prototipe dan aplikasi Android menggunakan Unity, C#, TextMeshPro, serta Unity UI; implementasikan materi, kuis, level, skor, dan penyimpanan progres lokal.\\nTahap 4: Testing (2 minggu) - Lakukan black-box testing untuk fungsi, usability testing berbasis tugas pada anak dengan pendamping, serta pre-test dan post-test; catat hasil dengan Google Forms dan analisis deskriptif di Excel.\\nTahap 5: Dokumentasi (1 minggu) - Susun dokumentasi kebutuhan, desain, implementasi, hasil pengujian, dan panduan pengguna menggunakan Microsoft Word serta diagram draw.io.\\nTambahan jadwal 5 minggu di luar tahap inti untuk koordinasi sekolah, uji coba kelas lanjutan, revisi berdasarkan masukan, dan finalisasi; total estimasi 16 minggu atau 4 bulan.\",\"keywords\":[\"Educational Games\",\"Gamification\",\"Sundanese Script Learning\",\"Usability Testing\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Educational Games, Gamification, Sundanese Script Learning, Usability Testing' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Educational Games+Gamification+Sundanese Script Learning+Usability Testing\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Educational Games+Gamification+Sundanese Script Learning+Usability Testing\"}]},{\"judul\":\"Game Latihan Menulis Aksara Jawa dengan Pencocokan Pola Goresan Berbasis Unity dan C#\",\"deskripsi\":\"Anak dapat kesulitan mengingat urutan dan bentuk goresan saat belajar menulis aksara Jawa. Game ini menyediakan kanvas sentuh, petunjuk urutan goresan, dan umpan balik berdasarkan kemiripan pola dengan contoh yang tersimpan. Output penelitian berupa aplikasi Android dengan fitur latihan menulis serta evaluasi fungsi dan kemudahan penggunaan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari game pembelajaran menulis, interaksi berbasis sentuhan, dan pencocokan pola goresan; gunakan Google Scholar, Zotero, serta draw.io untuk memetakan konsep dan alur aplikasi.\\nTahap 2: Persiapan Data (2 minggu) - Pilih sejumlah aksara Jawa sesuai cakupan penelitian; kumpulkan gambar referensi dan contoh urutan goresan dari sumber tepercaya, lalu tinjau bersama guru atau narasumber; gunakan Figma dan Google Sheets untuk menyiapkan aset serta anotasi.\\nTahap 3: Development (4 minggu) - Bangun aplikasi Android menggunakan Unity dan C#; rekam koordinat input sentuhan, normalisasikan jalur goresan, lalu bandingkan dengan template menggunakan jarak titik atau Dynamic Time Warping sederhana; buat antarmuka latihan dengan Unity UI.\\nTahap 4: Testing (2 minggu) - Uji fungsi kanvas dan pencocokan dengan black-box testing; ukur konsistensi hasil pada contoh goresan yang telah disiapkan dan lakukan usability testing terarah; rekap data menggunakan Python (pandas) dan Google Forms.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan algoritma, rancangan aplikasi, skenario uji, hasil, dan batasan sistem; gunakan Microsoft Word, draw.io, serta Git untuk pengelolaan versi.\\nTambahan jadwal 5 minggu di luar tahap inti untuk konsultasi validasi aksara, pilot penggunaan di kelas, penyempurnaan toleransi pencocokan, dan finalisasi; total estimasi 16 minggu atau 4 bulan.\",\"keywords\":[\"Handwriting Recognition\",\"Dynamic Time Warping\",\"Touchscreen Learning\",\"Javanese Script\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Handwriting Recognition, Dynamic Time Warping, Touchscreen Learning, Javanese Script' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Handwriting Recognition+Dynamic Time Warping+Touchscreen Learning+Javanese Script\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Handwriting Recognition+Dynamic Time Warping+Touchscreen Learning+Javanese Script\"}]},{\"judul\":\"Pengembangan Game Petualangan Aksara Bali dengan Pengulangan Spasi Adaptif Berbasis Unity\",\"deskripsi\":\"Materi aksara Bali yang tidak diulang secara terencana berisiko cepat terlupakan oleh anak. Game petualangan ini menyisipkan tantangan pengenalan aksara dan mengatur kemunculan ulang soal berdasarkan jawaban serta riwayat latihan pemain. Output penelitian berupa aplikasi Android dengan sistem progres dan evaluasi retensi sederhana melalui kuis tertunda.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian game petualangan edukatif, spaced repetition, dan evaluasi retensi belajar; gunakan Google Scholar, Zotero, dan Mendeley untuk pencarian serta pengelolaan referensi.\\nTahap 2: Persiapan Data (2 minggu) - Tentukan materi aksara Bali dan tingkat kesulitan bersama guru atau narasumber; siapkan soal, jawaban, dan aturan penjadwalan pengulangan dalam CSV atau Google Sheets; buat storyboard dan mockup di Figma.\\nTahap 3: Development (4 minggu) - Kembangkan game Android menggunakan Unity dan C#; kelola materi dengan ScriptableObjects, simpan progres menggunakan SQLite, dan terapkan aturan pengulangan sederhana berdasarkan jawaban benar atau salah serta waktu sejak latihan terakhir.\\nTahap 4: Testing (2 minggu) - Lakukan black-box testing pada alur petualangan, kuis, dan penyimpanan progres; lakukan usability testing serta kuis awal dan kuis tertunda untuk mengamati retensi; olah hasil menggunakan Python (pandas) atau Excel.\\nTahap 5: Dokumentasi (1 minggu) - Susun dokumentasi aturan adaptasi, desain level, implementasi, hasil pengujian, dan panduan instalasi; gunakan Microsoft Word, draw.io, dan Git.\\nTambahan jadwal 5 minggu di luar tahap inti untuk koordinasi mitra, pilot kelas, pemantauan kuis tertunda, iterasi permainan, dan finalisasi; total estimasi 16 minggu atau 4 bulan.\",\"keywords\":[\"Spaced Repetition\",\"Adaptive Learning\",\"Educational Adventure Game\",\"Balinese Script\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Spaced Repetition, Adaptive Learning, Educational Adventure Game, Balinese Script' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Spaced Repetition+Adaptive Learning+Educational Adventure Game+Balinese Script\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Spaced Repetition+Adaptive Learning+Educational Adventure Game+Balinese Script\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

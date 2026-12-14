@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:09:05+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 30,
+    "profile_id": "p10-short",
+    "repeat": 3,
+    "started_at": "2026-12-14T09:08:42+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Cloud Computing. Minat: optimasi biaya server. Kompetensi: dasar Docker."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 22813.3,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Rekomendasi Right-Sizing CPU dan Memori Container Docker untuk Menekan Biaya Server Cloud Menggunakan Prometheus dan cAdvisor\",\"deskripsi\":\"Pengalokasian CPU dan memori yang terlalu besar pada container dapat membuat biaya server cloud membengkak, sedangkan alokasi terlalu kecil berisiko menurunkan kinerja aplikasi. Penelitian ini mengumpulkan metrik penggunaan container dan membangun rekomendasi alokasi sumber daya berbasis persentil penggunaan; keluarannya berupa dashboard rekomendasi serta perbandingan estimasi biaya dan kinerja sebelum dan sesudah right-sizing.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Menelaah penelitian tentang container resource right-sizing dan biaya cloud melalui Google Scholar serta IEEE Xplore; mengelola referensi dengan Zotero dan mencatat temuan di Google Sheets.\\nTahap 2: Persiapan Data (2 minggu) - Menjalankan aplikasi uji sederhana dalam Docker, membuat variasi beban dengan Apache JMeter dan stress-ng, lalu merekam CPU dan memori menggunakan Prometheus dan cAdvisor; mengolah data dengan Python dan pandas.\\nTahap 3: Development (4 minggu) - Membuat algoritma rekomendasi batas CPU dan memori berbasis persentil penggunaan dengan Python; menyediakan API menggunakan Flask dan dashboard menggunakan Streamlit; menghitung estimasi biaya dengan tarif instance cloud yang terdokumentasi.\\nTahap 4: Testing (2 minggu) - Membandingkan konfigurasi awal dan rekomendasi melalui pengujian beban JMeter; mengukur penghematan biaya, utilisasi, waktu respons, dan kegagalan permintaan; menjalankan minimal tiga skenario beban.\\nTahap 5: Dokumentasi (1 minggu) - Menulis laporan, mendokumentasikan konfigurasi Docker dan langkah instalasi, serta menyiapkan grafik hasil menggunakan Jupyter Notebook dan diagram dengan draw.io.\\nJadwal keseluruhan: 16 minggu, termasuk 2 minggu penyusunan proposal dan perancangan awal serta 3 minggu untuk validasi hasil, revisi, dan persiapan sidang di luar 11 minggu tahap inti.\",\"keywords\":[\"container resource right-sizing\",\"cloud cost optimization\",\"Docker resource utilization\",\"Prometheus monitoring\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'container resource right-sizing, cloud cost optimization, Docker resource utilization, Prometheus monitoring' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=container resource right-sizing+cloud cost optimization+Docker resource utilization+Prometheus monitoring\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=container resource right-sizing+cloud cost optimization+Docker resource utilization+Prometheus monitoring\"}]},{\"judul\":\"Prediksi Biaya Operasional Cloud dari Metrik Beban Kerja Container Docker Menggunakan Prophet dan XGBoost\",\"deskripsi\":\"Biaya cloud sulit dikendalikan jika lonjakan penggunaan sumber daya tidak diketahui sebelum tagihan meningkat. Penelitian ini membandingkan model peramalan untuk memprediksi penggunaan sumber daya dan estimasi biaya dari metrik container; keluarannya berupa model prediksi dan dashboard yang menampilkan perkiraan biaya serta peringatan ketika biaya diproyeksikan melewati anggaran.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Menelaah penelitian tentang cloud cost forecasting, time-series forecasting, dan metrik container melalui Google Scholar dan ACM Digital Library; menyusun matriks tinjauan menggunakan Zotero dan Google Sheets.\\nTahap 2: Persiapan Data (2 minggu) - Menghasilkan metrik CPU dan memori dari aplikasi Docker menggunakan beban terjadwal Apache JMeter; mengambil data setiap interval melalui Prometheus dan cAdvisor; membersihkan, memberi cap waktu, dan mengubah metrik menjadi estimasi biaya dengan Python, pandas, serta tarif cloud yang tercatat.\\nTahap 3: Development (4 minggu) - Melatih dan membandingkan model Prophet dan XGBoost menggunakan Python, scikit-learn, dan pustaka Prophet; membuat API Flask dan dashboard Streamlit untuk menampilkan prediksi biaya, rentang prediksi, serta peringatan anggaran.\\nTahap 4: Testing (2 minggu) - Mengevaluasi prediksi menggunakan pemisahan data berdasarkan waktu dan metrik MAE, RMSE, serta MAPE; membandingkan Prophet, XGBoost, dan baseline moving average pada beberapa pola beban.\\nTahap 5: Dokumentasi (1 minggu) - Menulis laporan, menyimpan eksperimen dan grafik dalam Jupyter Notebook, serta mendokumentasikan pipeline data dan deployment aplikasi Docker.\\nJadwal keseluruhan: 16 minggu, termasuk 2 minggu penyusunan proposal dan perancangan awal serta 3 minggu untuk validasi hasil, revisi, dan persiapan sidang di luar 11 minggu tahap inti.\",\"keywords\":[\"cloud cost forecasting\",\"container workload prediction\",\"time series forecasting\",\"cloud billing prediction\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'cloud cost forecasting, container workload prediction, time series forecasting, cloud billing prediction' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=cloud cost forecasting+container workload prediction+time series forecasting+cloud billing prediction\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=cloud cost forecasting+container workload prediction+time series forecasting+cloud billing prediction\"}]},{\"judul\":\"Simulasi Konsolidasi Workload Container untuk Pengurangan Biaya VM Cloud Menggunakan Google Cluster Trace dan Algoritma Bin Packing\",\"deskripsi\":\"Penempatan workload yang tersebar dan tidak efisien dapat menyebabkan banyak VM cloud tetap aktif dengan utilisasi rendah. Penelitian ini membangun simulator yang mengelompokkan workload ke VM berdasarkan kebutuhan CPU dan memori menggunakan beberapa strategi bin packing; keluarannya berupa perbandingan jumlah VM, estimasi biaya, utilisasi, dan potensi pelanggaran kapasitas untuk setiap strategi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Menelaah penelitian tentang VM consolidation, container scheduling, bin packing, dan cloud cost optimization melalui Google Scholar serta IEEE Xplore; mengelola sumber dengan Zotero dan menyusun perbandingan algoritma di Google Sheets.\\nTahap 2: Persiapan Data (2 minggu) - Mengunduh subset Google Cluster Trace, memilih kolom kebutuhan CPU dan memori, lalu membersihkan dan merangkum data menggunakan Python dan pandas; mendefinisikan kapasitas VM serta tarif biaya dari dokumentasi harga cloud yang dipilih.\\nTahap 3: Development (4 minggu) - Membuat simulator Python untuk membandingkan First Fit, Best Fit, dan First Fit Decreasing; mengemas simulator dengan Docker dan membuat antarmuka visualisasi hasil menggunakan Streamlit; menghitung jumlah VM dan estimasi biaya berdasarkan tarif yang ditetapkan.\\nTahap 4: Testing (2 minggu) - Menjalankan pengujian pada beberapa ukuran subset data dan kapasitas VM; membandingkan biaya, utilisasi CPU dan memori, waktu eksekusi algoritma, serta jumlah workload yang gagal ditempatkan; memverifikasi hasil dengan kasus uji kecil yang dihitung manual.\\nTahap 5: Dokumentasi (1 minggu) - Menulis laporan dan petunjuk menjalankan eksperimen, mencatat konfigurasi serta sumber dataset, dan menyimpan grafik analisis menggunakan Jupyter Notebook serta diagram dengan draw.io.\\nJadwal keseluruhan: 16 minggu, termasuk 2 minggu penyusunan proposal dan perancangan awal serta 3 minggu untuk validasi hasil, revisi, dan persiapan sidang di luar 11 minggu tahap inti.\",\"keywords\":[\"virtual machine consolidation\",\"container scheduling\",\"bin packing algorithms\",\"cloud infrastructure cost\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'virtual machine consolidation, container scheduling, bin packing algorithms, cloud infrastructure cost' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=virtual machine consolidation+container scheduling+bin packing algorithms+cloud infrastructure cost\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=virtual machine consolidation+container scheduling+bin packing algorithms+cloud infrastructure cost\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

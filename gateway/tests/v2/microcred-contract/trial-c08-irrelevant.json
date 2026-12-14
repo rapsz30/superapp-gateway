@@ -1,0 +1,536 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:27:48+07:00",
+    "scope": "microcred-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T09:25:37+07:00",
+    "run_started_utc": "2026-12-14T02:25:37Z",
+    "planned_cycles": 30,
+    "pause_sec": 2.0,
+    "poll_timeout_sec": 120.0
+  },
+  "cycle": {
+    "sequence": 8,
+    "pattern_id": "irrelevant",
+    "started_at": "2026-12-14T09:27:33+07:00",
+    "since_utc": "2026-12-14T02:27:33Z",
+    "assessment_id": "d6a9c7bf-c64c-46b4-9683-a56fb57d99f1"
+  },
+  "http": {
+    "register_login_ok": true,
+    "start_status": 200,
+    "submit_status": 200,
+    "result_status": 200
+  },
+  "status_response": {
+    "assessment_id": "d6a9c7bf-c64c-46b4-9683-a56fb57d99f1",
+    "status": "completed",
+    "submitted_at": "2026-12-14T02:27:45.431424+00:00",
+    "completed_at": "2026-12-14T02:27:45.431445+00:00",
+    "degraded": true,
+    "overall_progress": 100.0,
+    "stages": [
+      {
+        "name": "rule_score",
+        "status": "completed",
+        "percentage": 100.0
+      },
+      {
+        "name": "gpt",
+        "status": "completed",
+        "percentage": 100.0
+      },
+      {
+        "name": "rag",
+        "status": "completed",
+        "percentage": 100.0
+      },
+      {
+        "name": "fusion",
+        "status": "completed",
+        "percentage": 100.0
+      }
+    ],
+    "jobs": [
+      {
+        "job_type": "gpt",
+        "status": "completed",
+        "attempts": 1,
+        "max_attempts": 3,
+        "started_at": "2026-12-14T02:27:33.906680+00:00",
+        "completed_at": "2026-12-14T02:27:41.744767+00:00",
+        "error": null,
+        "progress_percentage": 100.0,
+        "progress_step": "Completed"
+      },
+      {
+        "job_type": "fusion",
+        "status": "completed",
+        "attempts": 1,
+        "max_attempts": 3,
+        "started_at": "2026-12-14T02:27:45.412262+00:00",
+        "completed_at": "2026-12-14T02:27:45.431445+00:00",
+        "error": null,
+        "progress_percentage": 0.0,
+        "progress_step": "Queued"
+      },
+      {
+        "job_type": "rag",
+        "status": "completed",
+        "attempts": 1,
+        "max_attempts": 3,
+        "started_at": "2026-12-14T02:27:41.757312+00:00",
+        "completed_at": "2026-12-14T02:27:45.385090+00:00",
+        "error": null,
+        "progress_percentage": 100.0,
+        "progress_step": "Completed"
+      }
+    ],
+    "webhook_url": null
+  },
+  "result_response": {
+    "assessment_id": "d6a9c7bf-c64c-46b4-9683-a56fb57d99f1",
+    "status": "completed",
+    "completed": true,
+    "summary": "**Halo, Mahasiswa Uji Kontrak!** **Terima kasih telah menyelesaikan asesmen Backend Engineer.** Skor keseluruhan: **492.5 poin**. Keinginan Anda mempelajari **aws, graphql, terraform** adalah langkah awal yang baik!\n\n**Rincian Skor & Wawasan**\n\n• **Teori:** 100.0 poin\n  Dasar teori Anda masih perlu diperkuat. Mulailah dengan kursus yang ramah bagi pemula dan mencakup konsep-konsep dasar, kemudian tingkatkan kemampuan melalui latihan praktik. Jangan terburu-buru, karena menguasai dasar adalah kunci keberhasilan jangka panjang.\n\n• **Kualitas Esai:** 52.5 poin\n  Masih ada ruang untuk meningkatkan kemampuan Anda menjelaskan konsep teknis. Jawaban esai Anda menunjukkan celah pemahaman pada **http-authz, api, rate-limiting, database-indexing, http-methods**, dan **auth-implementation**. Fokuslah mempelajari topik-topik tersebut, menyusun pemikiran secara logis, dan menjelaskan alasan di balik keputusan teknis. Membaca blog teknis dan dokumentasi dapat membantu.\n\n• **Kesesuaian Profil:** 340.0 poin\n  Dengan skor profil **340.0 poin**, Anda memiliki pengalaman yang signifikan di bidang Backend Engineer. Perjalanan coding dan portofolio proyek Anda menunjukkan fondasi praktis yang solid. Anda tertarik mempelajari **aws**, **graphql**, dan **terraform**. Dari **pengalaman proyek Q7** Anda, Anda melaporkan **3 proyek** pada **proyek pribadi** dan **proyek kampus/bootcamp**. Preferensi belajar Anda: durasi apa pun, kursus gratis maupun berbayar. **Penilaian Kesiapan:** Untuk target Anda **aws, graphql, terraform**, Skor Anda saat ini **492.5 / 1000.0 poin**, sehingga Anda belum siap. Ambang kesiapan minimum: **781.0 / 1000.0 poin**.\nRincian ambang batas: basis **700.0 poin** + kompleksitas **+50.0 poin** + kesenjangan prasyarat **+51.0 poin** - bonus pengalaman **20.0 poin** = ambang batas akhir **781.0 poin**.\n\n**Prioritas Tindakan:** Kerjakan **Fondasi Wajib** lebih dulu agar transisi ke topik lanjutan lebih aman dan efektif.\n\nKeputusan ini menggabungkan performa **teori**, **esai**, dan **profil** Anda. **Rekomendasi:** Selesaikan **Fondasi Wajib** terlebih dahulu, lalu lanjutkan ke **Jalur Target**.\n\n\n**Personalized Learning Path**\n\nRecommendations are ranked using your **theoretical**, **essay**, and **profile** results, then filtered by your **payment** and **content duration** preferences.\n\nTarget Path is aspirational. Complete Mandatory Foundation first to reduce learning failure risk. Mandatory Foundation includes one Target Bridge course for alignment. Mandatory Target Bridge was selected after relaxing duration/payment filters to avoid sparse results. Target Path was broadened by relaxing duration/payment filters while preserving target-topic relevance. Some target technologies are not available in the current course catalog: terraform. Some available targets were not matched in the top recommendations: graphql.\n\nTarget coverage in current recommendations: **1/3 keywords (33.0%)**.\nUnavailable in current catalog: terraform.\n\nYour current score is **492.5 / 1000.0 poin**, below the minimum readiness threshold (**781.0 / 1000.0 poin**). Prioritize **Mandatory Foundation** first, then continue to **Target Path** once your fundamentals are stronger.\nRincian ambang batas: basis **700.0 poin** + kompleksitas **+50.0 poin** + kesenjangan prasyarat **+51.0 poin** - bonus pengalaman **20.0 poin** = ambang batas akhir **781.0 poin**.\n\n**Mandatory Foundation (Top 5)**\n\n1. **The Web Developer Bootcamp**\n   • Recommendation reason: Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 121,584 students • 27445 reviews • Beginner-friendly\n   • Difficulty level: All Levels\n   • Match score: 0.41/1.0 (Somewhat Relevant)\n\n2. **The Complete Web Developer Course 2.0**\n   • Recommendation reason: Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 114,512 students • 22412 reviews • Beginner-friendly\n   • Difficulty level: All Levels\n   • Match score: 0.41/1.0 (Somewhat Relevant)\n\n3. **Learn and Understand NodeJS**\n   • Recommendation reason: Mandatory Foundation • Role-aligned fallback recommendation • Covers: java, node • 58,208 students • 11123 reviews • Beginner-friendly\n   • Difficulty level: All Levels\n   • Match score: 0.41/1.0 (Somewhat Relevant)\n\n4. **Build Your First Website in 1 Week with HTML5 and CSS3**\n   • Recommendation reason: Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 120,291 students • 5924 reviews • Beginner-friendly\n   • Difficulty level: Beginner Level\n   • Match score: 0.40/1.0 (Somewhat Relevant)\n\n5. **Beginner API development in Node, Express, ES6, & MongoDB**\n   • Recommendation reason: Mandatory Foundation • Target Bridge • Matches your interest in: api • Beginner level • 18.5h duration\n   • Difficulty level: Beginner Level\n   • Match score: 0.40/1.0 (Somewhat Relevant)\n\n**Target Path (Top 5)**\n\n1. **Serverless Architecture on Amazon Web Services**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: aws • Intermediate level • Free course • 0.6h duration • 13,210 students\n   • Difficulty level: Intermediate Level\n   • Match score: 0.42/1.0 (Somewhat Relevant)\n\n2. **Scaling Docker on AWS**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: aws • Beginner level • 6.0h duration\n   • Preference match: Matches interest: aws\n   • Difficulty level: All Levels\n   • Match score: 0.33/1.0 (Somewhat Relevant)\n\n3. **AWS Serverless APIs & Apps - A Complete Introduction**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: aws • Beginner level • 8.0h duration\n   • Preference match: Matches interest: aws\n   • Difficulty level: All Levels\n   • Match score: 0.31/1.0 (Somewhat Relevant)\n\n4. **Become a Full Stack Developer with Spring, AWS and Stripe**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: aws • Intermediate level • 10.0h duration\n   • Preference match: Matches interest: aws\n   • Difficulty level: Intermediate Level\n   • Match score: 0.29/1.0 (Somewhat Relevant)\n\n5. **Serverless Workflow Management with AWS Step Functions**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: aws • Intermediate level • Free course • 1.0h duration\n   • Preference match: Matches interest: aws\n   • Difficulty level: Intermediate Level\n   • Match score: 0.29/1.0 (Somewhat Relevant)\n\n\n_Note: Some recommendations may be limited due to temporary service constraints._",
+    "overall_score": 492.5,
+    "score_breakdown": {
+      "theoretical": {
+        "score": 100.0,
+        "max": 300.0,
+        "percentage": 33.3
+      },
+      "profile": {
+        "score": 340.0,
+        "max": 400.0,
+        "percentage": 85.0
+      },
+      "essay": {
+        "score": 52.5,
+        "max": 300.0,
+        "percentage": 17.5
+      },
+      "overall": {
+        "score": 492.5,
+        "max": 1000.0,
+        "percentage": 49.2
+      }
+    },
+    "recommendations": [
+      {
+        "rank": 1,
+        "course_id": "625204",
+        "course_title": "The Web Developer Bootcamp",
+        "course_url": "https://www.udemy.com/the-web-developer-bootcamp/",
+        "relevance_score": 0.415,
+        "match_reason": "Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 121,584 students • 27445 reviews • Beginner-friendly",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "is_paid": true,
+          "num_subscribers": 121584,
+          "num_reviews": 27445,
+          "tech_tags": [
+            "html",
+            "javascript"
+          ],
+          "enriched_tags": [
+            "html",
+            "javascript"
+          ],
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 2,
+        "course_id": "764164",
+        "course_title": "The Complete Web Developer Course 2.0",
+        "course_url": "https://www.udemy.com/the-complete-web-developer-course-2/",
+        "relevance_score": 0.415,
+        "match_reason": "Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 114,512 students • 22412 reviews • Beginner-friendly",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "is_paid": true,
+          "num_subscribers": 114512,
+          "num_reviews": 22412,
+          "tech_tags": [
+            "html",
+            "javascript"
+          ],
+          "enriched_tags": [
+            "html",
+            "javascript"
+          ],
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 3,
+        "course_id": "461160",
+        "course_title": "Learn and Understand NodeJS",
+        "course_url": "https://www.udemy.com/understand-nodejs/",
+        "relevance_score": 0.407,
+        "match_reason": "Mandatory Foundation • Role-aligned fallback recommendation • Covers: java, node • 58,208 students • 11123 reviews • Beginner-friendly",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "is_paid": true,
+          "num_subscribers": 58208,
+          "num_reviews": 11123,
+          "tech_tags": [
+            "javascript"
+          ],
+          "enriched_tags": [
+            "javascript"
+          ],
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 4,
+        "course_id": "173548",
+        "course_title": "Build Your First Website in 1 Week with HTML5 and CSS3",
+        "course_url": "https://www.udemy.com/build-your-first-website-in-1-week/",
+        "relevance_score": 0.4,
+        "match_reason": "Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 120,291 students • 5924 reviews • Beginner-friendly",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "Beginner Level",
+          "is_paid": false,
+          "num_subscribers": 120291,
+          "num_reviews": 5924,
+          "tech_tags": [
+            "html",
+            "javascript"
+          ],
+          "enriched_tags": [
+            "html",
+            "javascript"
+          ],
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 5,
+        "course_id": "1009254",
+        "course_title": "Beginner API development in Node, Express, ES6, & MongoDB",
+        "course_url": "https://www.udemy.com/api-development/",
+        "relevance_score": 0.397,
+        "match_reason": "Mandatory Foundation • Target Bridge • Matches your interest in: api • Beginner level • 18.5h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "Beginner Level",
+          "duration_hours": 18.5,
+          "is_paid": true,
+          "price": 165.0,
+          "subscribers": 7057,
+          "num_reviews": 655,
+          "enriched_tags": [
+            "api",
+            "javascript",
+            "mongodb"
+          ],
+          "tech_tags": [
+            "api",
+            "javascript",
+            "mongodb"
+          ],
+          "target_bridge": true,
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 6,
+        "course_id": "1023062",
+        "course_title": "Serverless Architecture on Amazon Web Services",
+        "course_url": "https://www.udemy.com/serverless-architecture-on-aws/",
+        "relevance_score": 0.418,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: aws • Intermediate level • Free course • 0.6h duration • 13,210 students",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "Intermediate Level",
+          "duration_hours": 0.55,
+          "is_paid": false,
+          "price": 0.0,
+          "subscribers": 13210,
+          "num_reviews": 978,
+          "enriched_tags": [
+            "aws"
+          ],
+          "tech_tags": [
+            "aws"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      },
+      {
+        "rank": 7,
+        "course_id": "785388",
+        "course_title": "Scaling Docker on AWS",
+        "course_url": "https://www.udemy.com/scaling-docker-on-aws/",
+        "relevance_score": 0.329,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: aws • Beginner level • 6.0h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 6.0,
+          "is_paid": true,
+          "price": 25.0,
+          "subscribers": 3133,
+          "num_reviews": 351,
+          "enriched_tags": [
+            "aws",
+            "docker"
+          ],
+          "tech_tags": [
+            "aws",
+            "docker"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      },
+      {
+        "rank": 8,
+        "course_id": "1241254",
+        "course_title": "AWS Serverless APIs & Apps - A Complete Introduction",
+        "course_url": "https://www.udemy.com/aws-serverless-a-complete-introduction/",
+        "relevance_score": 0.306,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: aws • Beginner level • 8.0h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 8.0,
+          "is_paid": true,
+          "price": 145.0,
+          "subscribers": 2145,
+          "num_reviews": 166,
+          "enriched_tags": [
+            "aws"
+          ],
+          "tech_tags": [
+            "aws"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      },
+      {
+        "rank": 9,
+        "course_id": "897146",
+        "course_title": "Become a Full Stack Developer with Spring, AWS and Stripe",
+        "course_url": "https://www.udemy.com/become-a-full-stack-developer-with-spring-aws-and-stripe/",
+        "relevance_score": 0.29,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: aws • Intermediate level • 10.0h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "Intermediate Level",
+          "duration_hours": 10.0,
+          "is_paid": true,
+          "price": 75.0,
+          "subscribers": 1696,
+          "num_reviews": 193,
+          "enriched_tags": [
+            "aws",
+            "java"
+          ],
+          "tech_tags": [
+            "aws",
+            "java"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      },
+      {
+        "rank": 10,
+        "course_id": "1033944",
+        "course_title": "Serverless Workflow Management with AWS Step Functions",
+        "course_url": "https://www.udemy.com/aws-step-functions/",
+        "relevance_score": 0.287,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: aws • Intermediate level • Free course • 1.0h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "Intermediate Level",
+          "duration_hours": 1.0,
+          "is_paid": false,
+          "price": 0.0,
+          "subscribers": 8768,
+          "num_reviews": 173,
+          "enriched_tags": [
+            "aws"
+          ],
+          "tech_tags": [
+            "aws"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      }
+    ],
+    "rag_traces": {
+      "match_count": 10,
+      "degraded": true,
+      "error": null,
+      "readiness": {
+        "role_slug": "backend-engineer",
+        "readiness_tier": "foundation",
+        "difficulty_pref": "beginner",
+        "targeting_advanced": true,
+        "has_target_preferences": true,
+        "advanced_eligible": false,
+        "force_foundation": true,
+        "foundation_priority": true,
+        "advanced_threshold_pct": 78.1,
+        "advanced_kkm": 78.1,
+        "base_advanced_threshold_pct": 70.0,
+        "admin_base_advanced_threshold_pct": 70.0,
+        "threshold_adjustments": {
+          "target_base_adjustment": 0.0,
+          "complexity": 5.0,
+          "prerequisite_gap": 5.1,
+          "experience_bonus": 2.0,
+          "final": 78.1
+        },
+        "target_complexity": "advanced",
+        "target_complexity_counts": {
+          "advanced": 3,
+          "intermediate": 0,
+          "foundation": 0,
+          "unknown": 0
+        },
+        "overall_score": 492.5,
+        "overall_max": 1000.0,
+        "overall_pct": 49.2,
+        "theoretical_pct": 33.3,
+        "profile_pct": 85.0,
+        "essay_pct": 17.5,
+        "has_essay_scores": true,
+        "target_keywords": [
+          "aws",
+          "graphql",
+          "terraform"
+        ],
+        "reason": "Your target technologies are advanced, and your current score is below the minimum readiness threshold. Recommendations are focused on fundamentals first.",
+        "learning_paths": {
+          "mode": "two-path",
+          "mandatory_foundation_count": 5,
+          "mandatory_bridge_count": 1,
+          "mandatory_target_overlap_count": 1,
+          "target_path_count": 5,
+          "mandatory_foundation_query": "programming fundamentals python api rest database sql programming fundamentals python api http-authz rate-limiting database-indexing http-methods auth-implementation nasi putih bawang python java node api database",
+          "target_path_query": "programming fundamentals python api rest database sql programming fundamentals python api aws graphql terraform http-authz rate-limiting database-indexing http-methods auth-implementation nasi putih bawang python java",
+          "target_path_fallback_used": true,
+          "note": "Target Path is aspirational. Complete Mandatory Foundation first to reduce learning failure risk. Mandatory Foundation includes one Target Bridge course for alignment. Mandatory Target Bridge was selected after relaxing duration/payment filters to avoid sparse results. Target Path was broadened by relaxing duration/payment filters while preserving target-topic relevance. Some target technologies are not available in the current course catalog: terraform. Some available targets were not matched in the top recommendations: graphql."
+        },
+        "target_coverage": {
+          "target_keywords": [
+            "aws",
+            "graphql",
+            "terraform"
+          ],
+          "covered_keywords": [
+            "aws"
+          ],
+          "missing_keywords": [
+            "graphql",
+            "terraform"
+          ],
+          "catalog_covered_keywords": [
+            "aws",
+            "graphql"
+          ],
+          "catalog_missing_keywords": [
+            "terraform"
+          ],
+          "covered_count": 1,
+          "target_count": 3,
+          "coverage_percentage": 33.0,
+          "coverage_ratio": 0.33,
+          "catalog_coverage_ratio": 0.67,
+          "note": "Some target technologies are not available in the current course catalog: terraform. Some available targets were not matched in the top recommendations: graphql."
+        }
+      }
+    },
+    "degraded": true,
+    "processing_duration_ms": 24,
+    "completed_at": "2026-12-14T02:27:45.431424+00:00",
+    "message": null
+  },
+  "evaluation": {
+    "final_status": "completed",
+    "submit_to_completed_sec": 13.522,
+    "server_processing_duration_ms": 24,
+    "n_recommendations": 10,
+    "recs_5_to_10": true,
+    "degraded": true,
+    "essay_scoring_failed_or_fallback": false,
+    "essay_failed_and_not_degraded": false,
+    "essay_diagnostics": {
+      "essay_scoring_failed_or_fallback": false,
+      "failed_jobs": [],
+      "score_breakdown_fallback": false,
+      "log_markers": [],
+      "api_log_lines_for_assessment": [],
+      "worker_log_lines_for_assessment": []
+    },
+    "summary_headings": {
+      "theory": true,
+      "essay": true,
+      "profile": true,
+      "readiness": true,
+      "all_4_headings_present": true
+    },
+    "error_message": null
+  }
+}

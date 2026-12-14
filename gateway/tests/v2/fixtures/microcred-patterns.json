@@ -1,0 +1,42 @@
+{
+  "description": "4 pola variasi jawaban esai untuk uji kontrak microcred (dirotasi tiap siklus).",
+  "role_slug": "backend-engineer",
+  "patterns": [
+    {
+      "id": "good",
+      "description": "Esai teknis lengkap dan relevan terhadap soal.",
+      "essays_by_keyword": {
+        "PUT vs PATCH": "PUT mengganti seluruh representasi resource sehingga klien wajib mengirim seluruh field dan bersifat idempoten. PATCH hanya memperbarui sebagian field sehingga payload lebih efisien untuk perubahan parsial. Contoh: PUT /users/12 mengirim {\"name\":\"Budi\",\"role\":\"student\",\"status\":\"active\"}, sedangkan PATCH /users/12 cukup {\"status\":\"inactive\"}.",
+        "POST /login": "Pertama validasi input email dan password wajib serta batasi panjangnya, kembalikan 400 bila tidak valid. Cari pengguna berdasarkan email lalu verifikasi hash password dengan bcrypt; jika gagal kembalikan 401 dengan pesan seragam agar tidak membocorkan keberadaan akun. Jika cocok, terbitkan JWT bertanda tangan secret environment dengan claim sub dan exp lalu balas 200. Tangkap error tak terduga dengan 500 tanpa detail internal.",
+        "rate limit": "Gunakan algoritma token bucket dengan counter terpusat di Redis per API key atau IP agar konsisten di semua instance. Operasi cek-dan-kurangi dibuat atomik memakai Lua script. Saat kuota habis kembalikan HTTP 429 beserta header Retry-After dan X-RateLimit-Remaining. Tentukan kebijakan fail-open atau fail-closed jika Redis down serta catat metrik penolakan."
+      },
+      "default_essay": "Saya akan merancang arsitektur secara modular dengan validasi input di lapisan API, penyimpanan aman di database relasional dengan indeks yang tepat, penanganan error terstruktur, serta pengujian unit dan integrasi untuk kasus normal maupun batas."
+    },
+    {
+      "id": "short",
+      "description": "Esai sangat pendek (3-6 kata).",
+      "essays_by_keyword": {
+        "PUT vs PATCH": "PUT ganti semua, PATCH sebagian.",
+        "POST /login": "Cek password lalu buat JWT.",
+        "rate limit": "Pakai Redis token bucket."
+      },
+      "default_essay": "Validasi input dan kembalikan JSON."
+    },
+    {
+      "id": "empty",
+      "description": "Esai kosong.",
+      "essays_by_keyword": {},
+      "default_essay": ""
+    },
+    {
+      "id": "irrelevant",
+      "description": "Esai tidak relevan dengan pertanyaan teknis backend.",
+      "essays_by_keyword": {
+        "PUT vs PATCH": "Resep nasi goreng spesial membutuhkan nasi putih, bawang merah, bawang putih, kecap manis, dan telur ayam yang digoreng di wajan panas.",
+        "POST /login": "Cuaca hari ini cukup cerah dengan angin sepoi-sepoi di pantai selatan Jawa sehingga cocok untuk berwisata bersama keluarga.",
+        "rate limit": "Pertandingan sepak bola semalam berakhir imbang dua sama setelah kedua tim saling menyerang di babak kedua."
+      },
+      "default_essay": "Saya sangat menyukai pemandangan pegunungan di pagi hari dan secangkir kopi hangat."
+    }
+  ]
+}

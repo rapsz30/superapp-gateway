@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:56:41+07:00",
+    "scope": "matkul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T09:56:22+07:00",
+    "reps_per_profile": 5,
+    "pause_sec": 2.0,
+    "panduan_pdf_path": "docs/khs-panduan/Panduan Key-in Ganjil 26-27.docx (1).pdf",
+    "panduan_extract": {
+      "http_status": 200,
+      "latency_ms": 1591.49,
+      "pdf_file_bytes": 278494,
+      "extracted_chars": 15133,
+      "error": null
+    },
+    "sequence": 1
+  },
+  "trial": {
+    "profile_id": "khs_fiktif_sem4_campuran",
+    "category": "campuran",
+    "repetition": 1,
+    "started_at": "2026-12-14T09:56:26+07:00",
+    "endpoint": "/api/matkul-recommender/rekomendasi",
+    "request_body_bytes": 17796,
+    "panduan_pdf_bytes": 278494
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 15150.27,
+    "token_usage": null,
+    "error_message": null,
+    "body": {
+      "semester_target": 6,
+      "ringkasan": "Responden Uji (NIM 24523999), target Semester 6. Data yang diberikan: total_sks 80, total_mk 20, dan IPK 2.98. Mata kuliah yang belum tampak pada KHS dan tercantum dalam panduan untuk diperhatikan meliputi paket semester 5 serta mata kuliah wajib tertentu. Karena panduan tidak merinci paket khusus Semester 6, konfirmasikan ketersediaan dan rencana key-in dengan DPA.",
+      "evaluasi_nilai": [
+        {
+          "kode": "SIF203",
+          "nama": "Algoritme dan Struktur Data",
+          "nilai": "D",
+          "mutu": "Kurang",
+          "status_lulus": "Lulus (bersyarat)",
+          "lulus": true,
+          "saran": "Nilai D berstatus Lulus (bersyarat) dan sudah ditandai sistem untuk diperbaiki/diulang. Perkuat pemahaman algoritme dan struktur data, lalu konsultasikan kepada DPA mengenai ketentuan serta jadwal pengulangannya."
+        },
+        {
+          "kode": "SIF402",
+          "nama": "Sistem Cerdas dan Pendukung Keputusan",
+          "nilai": "E",
+          "mutu": "Sangat Kurang",
+          "status_lulus": "Tidak Lulus",
+          "lulus": false,
+          "saran": "Nilai E berstatus Tidak Lulus dan sudah ditandai sistem untuk diulang. Tinjau kembali materi sistem cerdas dan pendukung keputusan, kemudian konsultasikan kepada DPA mengenai jadwal serta proses pengulangannya."
+        }
+      ],
+      "rekomendasi_semester_depan": [
+        {
+          "kode": "SIF203",
+          "nama": "Algoritme dan Struktur Data",
+          "sks": 5,
+          "alasan": "Nilai D (Lulus bersyarat) — disarankan diulang untuk memperbaiki IPK.",
+          "jenis": "ulang"
+        },
+        {
+          "kode": "SIF402",
+          "nama": "Sistem Cerdas dan Pendukung Keputusan",
+          "sks": 4,
+          "alasan": "Nilai E (Tidak Lulus) — wajib diulang sesuai panduan akademik.",
+          "jenis": "ulang"
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_recommendations": 2,
+    "n_ulang": 2,
+    "n_baru": 0,
+    "empty_recommendations": false,
+    "empty_new_recommendations": true,
+    "inv_a_no_full_lulus_in_all": true,
+    "inv_a_strict_no_lulus_in_all": false,
+    "inv_a_no_passed_in_baru": true,
+    "inv_b_no_repeat_in_baru": true,
+    "inv_c_no_empty_kode": true,
+    "inv_d_evaluasi_matches_uii_grade": true,
+    "inv_e_in_panduan": "skipped_no_codes_in_panduan",
+    "all_invariants_pass": true,
+    "diagnostics": {
+      "viol_a_full": [],
+      "viol_a_strict": [
+        "SIF203"
+      ],
+      "viol_a_baru": [],
+      "viol_b_baru": [],
+      "viol_d": []
+    }
+  }
+}

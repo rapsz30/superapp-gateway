@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:01:23+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 10,
+    "profile_id": "p10-short",
+    "repeat": 1,
+    "started_at": "2026-12-14T09:00:59+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Cloud Computing. Minat: optimasi biaya server. Kompetensi: dasar Docker."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 23872.9,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Dashboard Pemantauan dan Estimasi Biaya AWS EC2 untuk Aplikasi Docker Menggunakan Prometheus dan cAdvisor\",\"deskripsi\":\"Penggunaan CPU dan memori container yang rendah atau berlebih dapat menyebabkan biaya server tidak sebanding dengan kebutuhan aplikasi. Penelitian ini membangun dashboard yang menggabungkan metrik container dengan tarif instance AWS EC2 untuk menampilkan estimasi biaya dan rekomendasi konfigurasi sumber daya. Output-nya berupa aplikasi dashboard serta hasil evaluasi akurasi estimasi dan rekomendasi pada beberapa skenario beban.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian tentang container monitoring, cloud cost estimation, dan resource rightsizing melalui Google Scholar dan IEEE Xplore; kelola referensi dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Buat skenario aplikasi uji dalam Docker Compose, kumpulkan metrik CPU dan memori dengan cAdvisor dan Prometheus, serta susun tabel tarif EC2 dari AWS Pricing Calculator dalam CSV; gunakan Python dan pandas untuk pembersihan data.\\nTahap 3: Development (4 minggu) - Bangun layanan pengolah metrik dan estimasi biaya dengan Python, Prometheus API, dan FastAPI; buat dashboard dengan Streamlit dan jalankan komponen menggunakan Docker Compose.\\nTahap 4: Testing (2 minggu) - Uji fungsi dashboard, bandingkan estimasi dengan perhitungan AWS Pricing Calculator, dan ukur perubahan biaya estimasi pada skenario beban rendah, sedang, dan tinggi; gunakan pytest dan Locust.\\nTahap 5: Dokumentasi (1 minggu) - Susun laporan, panduan instalasi, dokumentasi API, dan petunjuk penggunaan dashboard; gunakan Markdown dan diagram Mermaid.\\nDurasi keseluruhan: 16 minggu, termasuk 5 minggu untuk integrasi, pengulangan eksperimen, analisis hasil, dan revisi. Pengujian dapat dilakukan pada lingkungan lokal; penggunaan akun AWS bersifat opsional dan perlu batas anggaran.\",\"keywords\":[\"cloud cost estimation\",\"container resource monitoring\",\"resource rightsizing\",\"Prometheus\",\"AWS EC2\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'cloud cost estimation, container resource monitoring, resource rightsizing, Prometheus, AWS EC2' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=cloud cost estimation+container resource monitoring+resource rightsizing+Prometheus+AWS EC2\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=cloud cost estimation+container resource monitoring+resource rightsizing+Prometheus+AWS EC2\"}]},{\"judul\":\"Otomatisasi Penjadwalan Stop-Start AWS EC2 untuk Mengurangi Biaya Server Aplikasi Docker\",\"deskripsi\":\"Server pengembangan atau aplikasi yang hanya digunakan pada jam tertentu tetap menimbulkan biaya ketika menyala di luar jam operasional. Penelitian ini mengembangkan otomasi untuk menghentikan dan menjalankan kembali instance EC2 sesuai jadwal, disertai pencatatan status dan estimasi penghematan. Output-nya berupa program otomasi dan analisis perbandingan biaya serta ketersediaan server pada beberapa jadwal.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari studi tentang cloud cost optimization, instance scheduling, dan availability; cari paper melalui Google Scholar dan ACM Digital Library, lalu kelola dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Tentukan jam operasional dan skenario pemakaian, susun tarif instance dari AWS Pricing Calculator, serta siapkan aplikasi contoh dalam Docker; olah catatan jadwal dan biaya dengan Python dan pandas.\\nTahap 3: Development (4 minggu) - Buat skrip penjadwalan stop-start dengan Python dan boto3, konfigurasi jadwal memakai Amazon EventBridge Scheduler, dan tambahkan logging ke Amazon CloudWatch; kemas aplikasi contoh menggunakan Docker.\\nTahap 4: Testing (2 minggu) - Uji ketepatan jadwal, keberhasilan pemulihan layanan, penanganan kegagalan API, dan estimasi penghematan dibanding server yang selalu aktif; gunakan pytest, simulasi jadwal, serta pemeriksaan log CloudWatch.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan arsitektur, konfigurasi IAM dengan hak akses minimum, langkah deployment, prosedur rollback, dan hasil eksperimen; gunakan Markdown dan diagram Mermaid.\\nDurasi keseluruhan: 16 minggu, termasuk 5 minggu untuk integrasi, uji berulang, analisis hasil, dan revisi. Uji pada AWS memerlukan pengaturan anggaran dan alarm biaya; sebagian pengujian logika dapat dilakukan dengan simulasi boto3 menggunakan moto.\",\"keywords\":[\"cloud instance scheduling\",\"AWS cost optimization\",\"EC2 automation\",\"server availability\",\"Docker deployment\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'cloud instance scheduling, AWS cost optimization, EC2 automation, server availability, Docker deployment' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=cloud instance scheduling+AWS cost optimization+EC2 automation+server availability+Docker deployment\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=cloud instance scheduling+AWS cost optimization+EC2 automation+server availability+Docker deployment\"}]},{\"judul\":\"Evaluasi Kebijakan Autoscaling AWS EC2 untuk Aplikasi Docker Berdasarkan Biaya dan Waktu Respons\",\"deskripsi\":\"Kapasitas server yang tetap dapat memboroskan biaya saat trafik rendah dan menurunkan kualitas layanan saat trafik meningkat. Penelitian ini membandingkan beberapa kebijakan autoscaling pada aplikasi Docker dengan mengukur biaya penggunaan, waktu respons, dan tingkat kegagalan permintaan. Output-nya berupa implementasi skenario uji dan rekomendasi kebijakan scaling yang sesuai dengan pola beban.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian tentang autoscaling, cloud cost-performance trade-off, dan metrik kinerja web; gunakan Google Scholar dan IEEE Xplore serta kelola sumber dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Siapkan aplikasi web Docker dan pola beban bertahap, lonjakan, serta rendah; buat lingkungan uji AWS Auto Scaling Group dan kumpulkan tarif serta spesifikasi instance dari AWS Pricing Calculator; gunakan Python untuk menyusun skenario dan format data.\\nTahap 3: Development (4 minggu) - Deploy aplikasi dalam Docker pada Amazon EC2, konfigurasi kebijakan target tracking dan kebijakan berbasis ambang CPU pada AWS Auto Scaling, lalu siapkan pemantauan dengan Amazon CloudWatch.\\nTahap 4: Testing (2 minggu) - Jalankan tiap skenario beban dengan Locust, catat waktu respons, error rate, jumlah instance, dan durasi pemakaian; analisis perbandingan biaya dan performa menggunakan Python, pandas, dan matplotlib.\\nTahap 5: Dokumentasi (1 minggu) - Susun konfigurasi eksperimen, instruksi deployment dan penghapusan resource, analisis hasil, serta rekomendasi; gunakan Markdown dan diagram Mermaid.\\nDurasi keseluruhan: 16 minggu, termasuk 5 minggu untuk integrasi, eksperimen berulang, analisis hasil, dan revisi. Batasi jumlah instance dan durasi pengujian, pasang AWS Budget, dan hapus resource setelah eksperimen untuk mengendalikan biaya.\",\"keywords\":[\"cloud autoscaling\",\"cost-performance trade-off\",\"AWS Auto Scaling\",\"Docker applications\",\"load testing\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'cloud autoscaling, cost-performance trade-off, AWS Auto Scaling, Docker applications, load testing' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=cloud autoscaling+cost-performance trade-off+AWS Auto Scaling+Docker applications+load testing\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=cloud autoscaling+cost-performance trade-off+AWS Auto Scaling+Docker applications+load testing\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

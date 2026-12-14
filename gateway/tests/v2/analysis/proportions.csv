@@ -1,0 +1,32 @@
+suite,metric,k,n,proportion,wilson_lo_95,wilson_hi_95
+smoke-s1 (smoke),checks_passed,39,39,1.0,0.9103,1.0
+smoke-s1 (s1a-healthz),http_requests_ok,109220,109220,1.0,1.0,1.0
+smoke-s1 (s1b-gw-tracks),http_requests_ok,10455,10455,1.0,0.9996,1.0
+smoke-s1 (s1c-direct-tracks),http_requests_ok,11018,11018,1.0,0.9997,1.0
+smoke-s1-clean (s1a-healthz),http_requests_ok,102247,102247,1.0,1.0,1.0
+smoke-s1-clean (s1a-healthz),calm_before_run,5,5,1.0,0.5655,1.0
+smoke-s1-clean (s1b-gw-tracks),http_requests_ok,14888,14888,1.0,0.9997,1.0
+smoke-s1-clean (s1b-gw-tracks),calm_before_run,5,5,1.0,0.5655,1.0
+smoke-s1-clean (s1c-direct-tracks),http_requests_ok,12675,12675,1.0,0.9997,1.0
+smoke-s1-clean (s1c-direct-tracks),calm_before_run,5,5,1.0,0.5655,1.0
+judul-contract,http_200,50,50,1.0,0.9287,1.0
+judul-contract,schema_valid,50,50,1.0,0.9287,1.0
+judul-contract,exactly_3_titles,50,50,1.0,0.9287,1.0
+judul-contract,has_references,50,50,1.0,0.9287,1.0
+judul-contract,http_5xx,0,50,0.0,0.0,0.0713
+microcred-contract,completed,30,30,1.0,0.8865,1.0
+microcred-contract,recs_5_to_10,29,30,0.9667,0.8333,0.9941
+microcred-contract,degraded_true,27,30,0.9,0.7438,0.9654
+microcred-contract,all_4_headings_present,30,30,1.0,0.8865,1.0
+matkul-contract,http_200,5,5,1.0,0.5655,1.0
+matkul-contract,schema_valid,5,5,1.0,0.5655,1.0
+matkul-contract,empty_recommendations,0,5,0.0,0.0,0.4345
+matkul-contract,empty_new_recommendations,4,5,0.8,0.3755,0.9638
+matkul-contract,all_invariants_pass,5,5,1.0,0.5655,1.0
+matkul-contract,inv_a_strict_no_lulus_in_all,0,5,0.0,0.0,0.4345
+fault-llm,judul_readable_error,6,6,1.0,0.6097,1.0
+fault-llm,matkul_readable_error,6,6,1.0,0.6097,1.0
+fault-llm,microcred_degraded_true,5,6,0.8333,0.4365,0.9699
+fault-llm,non_llm_healthz_200,6,6,1.0,0.6097,1.0
+fault-llm,non_llm_tracks_200,6,6,1.0,0.6097,1.0
+fault-llm,all_3_services_recovered,5,6,0.8333,0.4365,0.9699

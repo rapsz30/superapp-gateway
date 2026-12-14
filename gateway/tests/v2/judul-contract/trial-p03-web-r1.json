@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T08:58:31+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 3,
+    "profile_id": "p03-web",
+    "repeat": 1,
+    "started_at": "2026-12-14T08:58:12+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Pengembangan Web. Minat: sistem informasi akademik berbasis web untuk program studi. Kompetensi: JavaScript, React, Node.js, PostgreSQL."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 19188.3,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Pengembangan Sistem Informasi Pemantauan Kemajuan Studi Mahasiswa Berbasis React, Node.js, dan PostgreSQL\",\"deskripsi\":\"Program studi sering kesulitan mengidentifikasi mahasiswa yang berisiko terlambat lulus karena data kemajuan studi tersebar dan pemantauan masih manual. Sistem ini mengintegrasikan data akademik dan menampilkan dashboard kemajuan studi serta indikator peringatan berbasis aturan; output-nya berupa aplikasi web untuk mahasiswa, dosen wali, dan pengelola program studi.\",\"metodologi\":\"Total kalender 16 minggu: 11 minggu untuk tahapan inti dan 5 minggu tersebar untuk penyusunan proposal, konsultasi, persetujuan akses data, serta revisi berdasarkan masukan pembimbing dan pengguna.\\n- Tahap 1: Literature Review (2 minggu) - Cari penelitian tentang student information systems, academic progress monitoring, dan early warning systems melalui Google Scholar dan IEEE Xplore; kelola referensi dengan Zotero dan rangkum perbandingan fitur di Google Sheets.\\n- Tahap 2: Persiapan Data (2 minggu) - Identifikasi kebutuhan bersama pengelola program studi; gunakan data akademik sintetis atau data yang telah dianonimkan, bersihkan berkas CSV dengan Python dan pandas, lalu rancang skema serta impor data ke PostgreSQL.\\n- Tahap 3: Development (4 minggu) - Bangun antarmuka dan dashboard menggunakan React; buat REST API dan autentikasi berbasis peran menggunakan Node.js dan Express; simpan data di PostgreSQL dan gunakan GitHub untuk version control.\\n- Tahap 4: Testing (2 minggu) - Lakukan unit testing dengan Jest, pengujian API dengan Supertest, pengujian alur pengguna dengan Playwright, serta uji penerimaan pengguna bersama dosen wali dan staf program studi.\\n- Tahap 5: Dokumentasi (1 minggu) - Susun dokumentasi kebutuhan, desain basis data, API, panduan pengguna, dan laporan hasil pengujian menggunakan Markdown dan Google Docs.\",\"keywords\":[\"Student Information System\",\"Academic Progress Monitoring\",\"Early Warning System\",\"Higher Education\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Student Information System, Academic Progress Monitoring, Early Warning System, Higher Education' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Student Information System+Academic Progress Monitoring+Early Warning System+Higher Education\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Student Information System+Academic Progress Monitoring+Early Warning System+Higher Education\"}]},{\"judul\":\"Sistem Informasi Penjadwalan Mata Kuliah dan Deteksi Bentrok Berbasis React, Node.js, dan PostgreSQL\",\"deskripsi\":\"Penyusunan jadwal mata kuliah dapat menimbulkan bentrok ruang, waktu, dosen, atau kelas dan biasanya memerlukan pemeriksaan berulang. Aplikasi ini mengelola data jadwal serta memvalidasi konflik secara otomatis; output-nya berupa aplikasi web untuk menyusun, meninjau, dan memublikasikan jadwal program studi.\",\"metodologi\":\"Total kalender 16 minggu: 11 minggu untuk tahapan inti dan 5 minggu tersebar untuk penyusunan proposal, konsultasi, persetujuan akses data, serta revisi berdasarkan masukan pembimbing dan pengguna.\\n- Tahap 1: Literature Review (2 minggu) - Cari penelitian tentang university course timetabling, constraint-based scheduling, dan web-based scheduling systems melalui Google Scholar dan ScienceDirect; kelola referensi dengan Zotero dan buat matriks perbandingan di Google Sheets.\\n- Tahap 2: Persiapan Data (2 minggu) - Kumpulkan atau susun data mata kuliah, dosen, ruang, kapasitas, dan ketersediaan waktu; validasi data dalam CSV dengan Python dan pandas, kemudian rancang tabel relasional dan impor data uji ke PostgreSQL.\\n- Tahap 3: Development (4 minggu) - Kembangkan antarmuka kalender dan formulir menggunakan React; buat REST API dengan Node.js dan Express; implementasikan validasi bentrok ruang, dosen, kelas, dan waktu di sisi server; simpan jadwal pada PostgreSQL dan kelola kode dengan GitHub.\\n- Tahap 4: Testing (2 minggu) - Uji aturan bentrok dengan unit test Jest menggunakan skenario valid dan konflik; uji API dengan Supertest; jalankan pengujian alur penyusunan dan publikasi jadwal menggunakan Playwright; lakukan uji penerimaan dengan staf akademik.\\n- Tahap 5: Dokumentasi (1 minggu) - Dokumentasikan aturan validasi, skema basis data, API, panduan penyusunan jadwal, dan hasil pengujian menggunakan Markdown dan Google Docs.\",\"keywords\":[\"University Course Timetabling\",\"Constraint-Based Scheduling\",\"Academic Scheduling System\",\"Conflict Detection\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'University Course Timetabling, Constraint-Based Scheduling, Academic Scheduling System, Conflict Detection' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=University Course Timetabling+Constraint-Based Scheduling+Academic Scheduling System+Conflict Detection\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=University Course Timetabling+Constraint-Based Scheduling+Academic Scheduling System+Conflict Detection\"}]},{\"judul\":\"Pengembangan Sistem Informasi Pemetaan Capaian Pembelajaran dan Kurikulum Program Studi dengan React, Node.js, dan PostgreSQL\",\"deskripsi\":\"Program studi perlu memetakan keterkaitan mata kuliah dengan capaian pembelajaran, tetapi pemantauan kontribusi dan ketercapaiannya sering dilakukan secara terpisah. Sistem ini menyediakan pengelolaan kurikulum, pemetaan mata kuliah ke capaian pembelajaran, dan visualisasi rekap; output-nya berupa aplikasi web untuk membantu evaluasi kurikulum dan penyusunan laporan program studi.\",\"metodologi\":\"Total kalender 16 minggu: 11 minggu untuk tahapan inti dan 5 minggu tersebar untuk penyusunan proposal, konsultasi, persetujuan akses data, serta revisi berdasarkan masukan pembimbing dan pengguna.\\n- Tahap 1: Literature Review (2 minggu) - Cari penelitian tentang outcome-based education, curriculum mapping, dan learning outcome assessment melalui Google Scholar dan ERIC; kelola referensi dengan Zotero dan susun matriks konsep serta fitur di Google Sheets.\\n- Tahap 2: Persiapan Data (2 minggu) - Identifikasi struktur kurikulum, mata kuliah, dan capaian pembelajaran bersama pengelola program studi; bersihkan data kurikulum dalam CSV dengan Python dan pandas, lalu rancang relasi data dan masukkan data uji ke PostgreSQL.\\n- Tahap 3: Development (4 minggu) - Bangun halaman pengelolaan kurikulum dan visualisasi pemetaan menggunakan React; buat REST API dengan Node.js dan Express; simpan data kurikulum dan relasi capaian pembelajaran di PostgreSQL; gunakan GitHub untuk version control.\\n- Tahap 4: Testing (2 minggu) - Lakukan unit testing fungsi pengelolaan dan perhitungan rekap dengan Jest, pengujian API dengan Supertest, pengujian alur pemetaan dengan Playwright, serta uji penerimaan pengguna dengan pengelola kurikulum.\\n- Tahap 5: Dokumentasi (1 minggu) - Susun dokumentasi kebutuhan, model data, API, panduan penggunaan, dan laporan hasil pengujian menggunakan Markdown dan Google Docs.\",\"keywords\":[\"Curriculum Mapping\",\"Outcome-Based Education\",\"Learning Outcome Assessment\",\"Higher Education\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Curriculum Mapping, Outcome-Based Education, Learning Outcome Assessment, Higher Education' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Curriculum Mapping+Outcome-Based Education+Learning Outcome Assessment+Higher Education\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Curriculum Mapping+Outcome-Based Education+Learning Outcome Assessment+Higher Education\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

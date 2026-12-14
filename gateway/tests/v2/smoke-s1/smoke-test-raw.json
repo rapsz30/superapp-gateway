@@ -1,0 +1,387 @@
+﻿{
+    "metadata":  {
+                     "commit_hash":  "d4a75507a458e03dead881e24e321cdbb07601e8",
+                     "recorded_at":  "2026-12-12T15:54:03+07:00",
+                     "scope":  "smoke-test",
+                     "llm_model":  "judul=gpt-6-luna; matkul=gpt-6-luna; microcred=gpt-6-luna",
+                     "llm_called":  true,
+                     "docker_version":  "29.8.0",
+                     "image_versions":  {
+                                            "auth-verifier":  {
+                                                                  "container":  "superapp-auth-verifier-1",
+                                                                  "image":  "superapp-auth-verifier",
+                                                                  "image_id":  "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+                                                              },
+                                            "db":  {
+                                                       "container":  "superapp-db-1",
+                                                       "image":  "postgres:15.5",
+                                                       "image_id":  "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+                                                   },
+                                            "judul-api":  {
+                                                              "container":  "superapp-judul-api-1",
+                                                              "image":  "superapp-judul-api",
+                                                              "image_id":  "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+                                                          },
+                                            "matkul":  {
+                                                           "container":  "superapp-matkul-1",
+                                                           "image":  "superapp-matkul",
+                                                           "image_id":  "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+                                                       },
+                                            "microcred-api":  {
+                                                                  "container":  "superapp-microcred-api-1",
+                                                                  "image":  "superapp-microcred-api",
+                                                                  "image_id":  "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+                                                              },
+                                            "microcred-worker":  {
+                                                                     "container":  "superapp-microcred-worker-1",
+                                                                     "image":  "superapp-microcred-worker",
+                                                                     "image_id":  "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+                                                                 },
+                                            "nginx":  {
+                                                          "container":  "superapp-nginx-1",
+                                                          "image":  "nginx:1.27-alpine",
+                                                          "image_id":  "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+                                                      },
+                                            "pocketbase":  {
+                                                               "container":  "superapp-pocketbase-1",
+                                                               "image":  "superapp-pocketbase",
+                                                               "image_id":  "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+                                                           },
+                                            "redis":  {
+                                                          "container":  "superapp-redis-1",
+                                                          "image":  "redis:7.2",
+                                                          "image_id":  "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+                                                      },
+                                            "grafana/k6":  {
+                                                               "image":  "grafana/k6:latest",
+                                                               "image_id":  "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+                                                               "repo_digest":  "grafana/k6@sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e"
+                                                           }
+                                        }
+                 },
+    "started_at":  "2026-12-12T15:52:48+07:00",
+    "ended_at":  "2026-12-12T15:54:01+07:00",
+    "exit_code":  0,
+    "total_checks":  39,
+    "passed_checks":  39,
+    "failed_checks":  0,
+    "paper_check_count":  39,
+    "post_smoke_ready":  true,
+    "post_smoke_notes":  [
+
+                         ],
+    "checks":  [
+                   {
+                       "index":  1,
+                       "group":  "1. Publik tanpa token",
+                       "name":  "GET /healthz",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "200"
+                   },
+                   {
+                       "index":  2,
+                       "group":  "1. Publik tanpa token",
+                       "name":  "GET /api/micro-cred/health",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "200"
+                   },
+                   {
+                       "index":  3,
+                       "group":  "1. Publik tanpa token",
+                       "name":  "POST register",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "201"
+                   },
+                   {
+                       "index":  4,
+                       "group":  "1. Publik tanpa token",
+                       "name":  "POST login",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "200"
+                   },
+                   {
+                       "index":  5,
+                       "group":  "2. Tanpa token -\u003e 401 JSON dari gateway",
+                       "name":  "GET /api/micro-cred/tracks tanpa token",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401 Token tidak ada atau tidak valid"
+                   },
+                   {
+                       "index":  6,
+                       "group":  "2. Tanpa token -\u003e 401 JSON dari gateway",
+                       "name":  "GET /api/micro-cred/auth/me tanpa token",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401 Token tidak ada atau tidak valid"
+                   },
+                   {
+                       "index":  7,
+                       "group":  "2. Tanpa token -\u003e 401 JSON dari gateway",
+                       "name":  "GET /api/judul-recommender/ tanpa token",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401 Token tidak ada atau tidak valid"
+                   },
+                   {
+                       "index":  8,
+                       "group":  "2. Tanpa token -\u003e 401 JSON dari gateway",
+                       "name":  "POST /api/judul-recommender/get-recommendations tanpa token",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401 Token tidak ada atau tidak valid"
+                   },
+                   {
+                       "index":  9,
+                       "group":  "2. Tanpa token -\u003e 401 JSON dari gateway",
+                       "name":  "POST /api/matkul-recommender/rekomendasi tanpa token",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401 Token tidak ada atau tidak valid"
+                   },
+                   {
+                       "index":  10,
+                       "group":  "3. Token diubah satu karakter -\u003e 401",
+                       "name":  "token diubah",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401"
+                   },
+                   {
+                       "index":  11,
+                       "group":  "4. Token kedaluwarsa -\u003e 401",
+                       "name":  "token kedaluwarsa",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401"
+                   },
+                   {
+                       "index":  12,
+                       "group":  "4b. Token ditandatangani dengan secret lain -\u003e 401",
+                       "name":  "token secret lain",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401"
+                   },
+                   {
+                       "index":  13,
+                       "group":  "5. Token student sah",
+                       "name":  "GET /auth/me",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "200"
+                   },
+                   {
+                       "index":  14,
+                       "group":  "5. Token student sah",
+                       "name":  "GET /tracks",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "200"
+                   },
+                   {
+                       "index":  15,
+                       "group":  "5. Token student sah",
+                       "name":  "POST get-recommendations",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "200"
+                   },
+                   {
+                       "index":  16,
+                       "group":  "5. Token student sah",
+                       "name":  "POST extract-upload bukan PDF",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "400"
+                   },
+                   {
+                       "index":  17,
+                       "group":  "6. Student menulis tracks -\u003e 403 dari gateway",
+                       "name":  "POST /tracks (student)",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "403 Akses ditolak"
+                   },
+                   {
+                       "index":  18,
+                       "group":  "6b. Percobaan melewati kebijakan (student)",
+                       "name":  "POST /api/micro-cred/tracks?x=1",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "403"
+                   },
+                   {
+                       "index":  19,
+                       "group":  "6b. Percobaan melewati kebijakan (student)",
+                       "name":  "POST /api/micro-cred/%74racks",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "403"
+                   },
+                   {
+                       "index":  20,
+                       "group":  "6b. Percobaan melewati kebijakan (student)",
+                       "name":  "POST /api/micro-cred//tracks",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "403"
+                   },
+                   {
+                       "index":  21,
+                       "group":  "6b. Percobaan melewati kebijakan (student)",
+                       "name":  "POST /api/micro-cred/tracks/",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "403"
+                   },
+                   {
+                       "index":  22,
+                       "group":  "7. Admin menulis tracks -\u003e bukan 401/403 dari gateway",
+                       "name":  "POST /tracks (admin)",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "422"
+                   },
+                   {
+                       "index":  23,
+                       "group":  "8. Batas upload dengan token student",
+                       "name":  "upload 14 MB",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "400"
+                   },
+                   {
+                       "index":  24,
+                       "group":  "8. Batas upload dengan token student",
+                       "name":  "upload 17 MB",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "413"
+                   },
+                   {
+                       "index":  25,
+                       "group":  "9. CORS",
+                       "name":  "preflight origin diizinkan",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "204"
+                   },
+                   {
+                       "index":  26,
+                       "group":  "9. CORS",
+                       "name":  "preflight origin asing",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "204"
+                   },
+                   {
+                       "index":  27,
+                       "group":  "9. CORS",
+                       "name":  "401 memuat header CORS",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401"
+                   },
+                   {
+                       "index":  28,
+                       "group":  "10. Pemalsuan header X-User-*",
+                       "name":  "student + header admin palsu tetap 403",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "403"
+                   },
+                   {
+                       "index":  29,
+                       "group":  "10b. Token berbahaya dibuat di container",
+                       "name":  "token alg none",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401"
+                   },
+                   {
+                       "index":  30,
+                       "group":  "10b. Token berbahaya dibuat di container",
+                       "name":  "token HS512 secret asli",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401"
+                   },
+                   {
+                       "index":  31,
+                       "group":  "10b. Token berbahaya dibuat di container",
+                       "name":  "roles [\"superadmin\"]",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "403"
+                   },
+                   {
+                       "index":  32,
+                       "group":  "10b. Token berbahaya dibuat di container",
+                       "name":  "roles []",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "403"
+                   },
+                   {
+                       "index":  33,
+                       "group":  "10b. Token berbahaya dibuat di container",
+                       "name":  "sub \"\"",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401"
+                   },
+                   {
+                       "index":  34,
+                       "group":  "10b. Token berbahaya dibuat di container",
+                       "name":  "email non-ASCII",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "404"
+                   },
+                   {
+                       "index":  35,
+                       "group":  "10c. Rute publik eksak dengan method salah dan slash akhir",
+                       "name":  "GET /auth/login -\u003e 405 JSON",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "405 Method not allowed"
+                   },
+                   {
+                       "index":  36,
+                       "group":  "10c. Rute publik eksak dengan method salah dan slash akhir",
+                       "name":  "POST /auth/register/ tanpa token -\u003e 401",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "401"
+                   },
+                   {
+                       "index":  37,
+                       "group":  "11. Verifier mati (fail closed)",
+                       "name":  "rute terproteksi -\u003e 503",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "503 Layanan autentikasi tidak tersedia"
+                   },
+                   {
+                       "index":  38,
+                       "group":  "11. Verifier mati (fail closed)",
+                       "name":  "health publik tetap 200",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "200"
+                   },
+                   {
+                       "index":  39,
+                       "group":  "11. Verifier mati (fail closed)",
+                       "name":  "pulih setelah start verifier + restart nginx",
+                       "status":  "PASS",
+                       "passed":  true,
+                       "info":  "200"
+                   }
+               ]
+}

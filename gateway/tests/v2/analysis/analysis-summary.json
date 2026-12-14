@@ -1,0 +1,1030 @@
+{
+  "generated_at": "2026-12-14T13:23:36+07:00",
+  "source_metadata": {
+    "smoke-s1": {
+      "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+      "recorded_at": "2026-12-12T15:54:03+07:00",
+      "scope": "smoke-test",
+      "llm_model": "judul=gpt-6-luna; matkul=gpt-6-luna; microcred=gpt-6-luna",
+      "llm_called": true,
+      "docker_version": "29.8.0",
+      "image_versions": {
+        "auth-verifier": {
+          "container": "superapp-auth-verifier-1",
+          "image": "superapp-auth-verifier",
+          "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+        },
+        "db": {
+          "container": "superapp-db-1",
+          "image": "postgres:15.5",
+          "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+        },
+        "judul-api": {
+          "container": "superapp-judul-api-1",
+          "image": "superapp-judul-api",
+          "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+        },
+        "matkul": {
+          "container": "superapp-matkul-1",
+          "image": "superapp-matkul",
+          "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+        },
+        "microcred-api": {
+          "container": "superapp-microcred-api-1",
+          "image": "superapp-microcred-api",
+          "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+        },
+        "microcred-worker": {
+          "container": "superapp-microcred-worker-1",
+          "image": "superapp-microcred-worker",
+          "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+        },
+        "nginx": {
+          "container": "superapp-nginx-1",
+          "image": "nginx:1.27-alpine",
+          "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+        },
+        "pocketbase": {
+          "container": "superapp-pocketbase-1",
+          "image": "superapp-pocketbase",
+          "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+        },
+        "redis": {
+          "container": "superapp-redis-1",
+          "image": "redis:7.2",
+          "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+        },
+        "grafana/k6": {
+          "image": "grafana/k6:latest",
+          "image_id": "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+          "repo_digest": "grafana/k6@sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e"
+        }
+      }
+    },
+    "smoke-s1-clean": {
+      "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+      "recorded_at": "2026-12-12T16:26:13+07:00",
+      "scope": "s1a-healthz-100rps-r1",
+      "llm_model": "judul=gpt-6-luna; matkul=gpt-6-luna; microcred=gpt-6-luna",
+      "llm_called": false,
+      "docker_version": "29.8.0",
+      "image_versions": {
+        "auth-verifier": {
+          "container": "superapp-auth-verifier-1",
+          "image": "superapp-auth-verifier",
+          "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+        },
+        "db": {
+          "container": "superapp-db-1",
+          "image": "postgres:15.5",
+          "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+        },
+        "judul-api": {
+          "container": "superapp-judul-api-1",
+          "image": "superapp-judul-api",
+          "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+        },
+        "matkul": {
+          "container": "superapp-matkul-1",
+          "image": "superapp-matkul",
+          "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+        },
+        "microcred-api": {
+          "container": "superapp-microcred-api-1",
+          "image": "superapp-microcred-api",
+          "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+        },
+        "microcred-worker": {
+          "container": "superapp-microcred-worker-1",
+          "image": "superapp-microcred-worker",
+          "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+        },
+        "nginx": {
+          "container": "superapp-nginx-1",
+          "image": "nginx:1.27-alpine",
+          "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+        },
+        "pocketbase": {
+          "container": "superapp-pocketbase-1",
+          "image": "superapp-pocketbase",
+          "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+        },
+        "redis": {
+          "container": "superapp-redis-1",
+          "image": "redis:7.2",
+          "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+        },
+        "grafana/k6": {
+          "image": "grafana/k6:latest",
+          "image_id": "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+          "repo_digest": "grafana/k6@sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e"
+        }
+      }
+    },
+    "judul-contract": {
+      "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+      "recorded_at": "2026-12-14T08:57:45+07:00",
+      "scope": "judul-contract",
+      "llm_model": {
+        "judul": "gpt-6-luna",
+        "matkul": "gpt-6-luna",
+        "microcred": "gpt-6-luna"
+      },
+      "image_versions": {
+        "auth-verifier": {
+          "image": "superapp-auth-verifier",
+          "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+        },
+        "db": {
+          "image": "postgres:15.5",
+          "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+        },
+        "judul-api": {
+          "image": "superapp-judul-api",
+          "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+        },
+        "matkul": {
+          "image": "superapp-matkul",
+          "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+        },
+        "microcred-api": {
+          "image": "superapp-microcred-api",
+          "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+        },
+        "microcred-worker": {
+          "image": "superapp-microcred-worker",
+          "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+        },
+        "nginx": {
+          "image": "nginx:1.27-alpine",
+          "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+        },
+        "pocketbase": {
+          "image": "superapp-pocketbase",
+          "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+        },
+        "redis": {
+          "image": "redis:7.2",
+          "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+        }
+      },
+      "run_started_at": "2026-12-14T08:57:14+07:00",
+      "planned_trials": 50,
+      "pause_sec": 2.0,
+      "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+    },
+    "microcred-contract": {
+      "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+      "recorded_at": "2026-12-14T09:26:05+07:00",
+      "scope": "microcred-contract",
+      "llm_model": {
+        "judul": "gpt-6-luna",
+        "matkul": "gpt-6-luna",
+        "microcred": "gpt-6-luna"
+      },
+      "image_versions": {
+        "auth-verifier": {
+          "image": "superapp-auth-verifier",
+          "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+        },
+        "db": {
+          "image": "postgres:15.5",
+          "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+        },
+        "judul-api": {
+          "image": "superapp-judul-api",
+          "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+        },
+        "matkul": {
+          "image": "superapp-matkul",
+          "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+        },
+        "microcred-api": {
+          "image": "superapp-microcred-api",
+          "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+        },
+        "microcred-worker": {
+          "image": "superapp-microcred-worker",
+          "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+        },
+        "nginx": {
+          "image": "nginx:1.27-alpine",
+          "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+        },
+        "pocketbase": {
+          "image": "superapp-pocketbase",
+          "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+        },
+        "redis": {
+          "image": "redis:7.2",
+          "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+        }
+      },
+      "run_started_at": "2026-12-14T09:25:37+07:00",
+      "run_started_utc": "2026-12-14T02:25:37Z",
+      "planned_cycles": 30,
+      "pause_sec": 2.0,
+      "poll_timeout_sec": 120.0
+    },
+    "matkul-contract": {
+      "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+      "recorded_at": "2026-12-14T09:56:41+07:00",
+      "scope": "matkul-contract",
+      "llm_model": {
+        "judul": "gpt-6-luna",
+        "matkul": "gpt-6-luna",
+        "microcred": "gpt-6-luna"
+      },
+      "image_versions": {
+        "auth-verifier": {
+          "image": "superapp-auth-verifier",
+          "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+        },
+        "db": {
+          "image": "postgres:15.5",
+          "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+        },
+        "judul-api": {
+          "image": "superapp-judul-api",
+          "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+        },
+        "matkul": {
+          "image": "superapp-matkul",
+          "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+        },
+        "microcred-api": {
+          "image": "superapp-microcred-api",
+          "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+        },
+        "microcred-worker": {
+          "image": "superapp-microcred-worker",
+          "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+        },
+        "nginx": {
+          "image": "nginx:1.27-alpine",
+          "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+        },
+        "pocketbase": {
+          "image": "superapp-pocketbase",
+          "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+        },
+        "redis": {
+          "image": "redis:7.2",
+          "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+        }
+      },
+      "run_started_at": "2026-12-14T09:56:22+07:00",
+      "reps_per_profile": 5,
+      "pause_sec": 2.0,
+      "panduan_pdf_path": "docs/khs-panduan/Panduan Key-in Ganjil 26-27.docx (1).pdf",
+      "panduan_extract": {
+        "http_status": 200,
+        "latency_ms": 1591.49,
+        "pdf_file_bytes": 278494,
+        "extracted_chars": 15133,
+        "error": null
+      },
+      "sequence": 1
+    },
+    "fault-llm": {
+      "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+      "recorded_at": "2026-12-14T10:38:36+07:00",
+      "scope": "fault-llm",
+      "llm_model": {
+        "judul": "gpt-6-luna",
+        "matkul": "gpt-6-luna",
+        "microcred": "gpt-6-luna"
+      },
+      "image_versions": {
+        "auth-verifier": {
+          "image": "superapp-auth-verifier",
+          "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+        },
+        "db": {
+          "image": "postgres:15.5",
+          "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+        },
+        "judul-api": {
+          "image": "superapp-judul-api",
+          "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+        },
+        "matkul": {
+          "image": "superapp-matkul",
+          "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+        },
+        "microcred-api": {
+          "image": "superapp-microcred-api",
+          "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+        },
+        "microcred-worker": {
+          "image": "superapp-microcred-worker",
+          "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+        },
+        "mock-llm": {
+          "image": "superapp-mock-llm",
+          "image_id": "sha256:b3c9f82db900e990e0276e2f14d6ec1658d100e2eb5b2e19b0354e030881b6f5"
+        },
+        "nginx": {
+          "image": "nginx:1.27-alpine",
+          "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+        },
+        "pocketbase": {
+          "image": "superapp-pocketbase",
+          "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+        },
+        "redis": {
+          "image": "redis:7.2",
+          "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+        }
+      },
+      "run_started_at": "2026-12-14T10:30:31+07:00"
+    }
+  },
+  "proportions": [
+    {
+      "suite": "smoke-s1 (smoke)",
+      "metric": "checks_passed",
+      "k": 39,
+      "n": 39,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.9103,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "smoke-s1 (s1a-healthz)",
+      "metric": "http_requests_ok",
+      "k": 109220,
+      "n": 109220,
+      "proportion": 1.0,
+      "wilson_lo_95": 1.0,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "smoke-s1 (s1b-gw-tracks)",
+      "metric": "http_requests_ok",
+      "k": 10455,
+      "n": 10455,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.9996,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "smoke-s1 (s1c-direct-tracks)",
+      "metric": "http_requests_ok",
+      "k": 11018,
+      "n": 11018,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.9997,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "smoke-s1-clean (s1a-healthz)",
+      "metric": "http_requests_ok",
+      "k": 102247,
+      "n": 102247,
+      "proportion": 1.0,
+      "wilson_lo_95": 1.0,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "smoke-s1-clean (s1a-healthz)",
+      "metric": "calm_before_run",
+      "k": 5,
+      "n": 5,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.5655,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "smoke-s1-clean (s1b-gw-tracks)",
+      "metric": "http_requests_ok",
+      "k": 14888,
+      "n": 14888,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.9997,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "smoke-s1-clean (s1b-gw-tracks)",
+      "metric": "calm_before_run",
+      "k": 5,
+      "n": 5,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.5655,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "smoke-s1-clean (s1c-direct-tracks)",
+      "metric": "http_requests_ok",
+      "k": 12675,
+      "n": 12675,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.9997,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "smoke-s1-clean (s1c-direct-tracks)",
+      "metric": "calm_before_run",
+      "k": 5,
+      "n": 5,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.5655,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "judul-contract",
+      "metric": "http_200",
+      "k": 50,
+      "n": 50,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.9287,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "judul-contract",
+      "metric": "schema_valid",
+      "k": 50,
+      "n": 50,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.9287,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "judul-contract",
+      "metric": "exactly_3_titles",
+      "k": 50,
+      "n": 50,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.9287,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "judul-contract",
+      "metric": "has_references",
+      "k": 50,
+      "n": 50,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.9287,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "judul-contract",
+      "metric": "http_5xx",
+      "k": 0,
+      "n": 50,
+      "proportion": 0.0,
+      "wilson_lo_95": 0.0,
+      "wilson_hi_95": 0.0713
+    },
+    {
+      "suite": "microcred-contract",
+      "metric": "completed",
+      "k": 30,
+      "n": 30,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.8865,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "microcred-contract",
+      "metric": "recs_5_to_10",
+      "k": 29,
+      "n": 30,
+      "proportion": 0.9667,
+      "wilson_lo_95": 0.8333,
+      "wilson_hi_95": 0.9941
+    },
+    {
+      "suite": "microcred-contract",
+      "metric": "degraded_true",
+      "k": 27,
+      "n": 30,
+      "proportion": 0.9,
+      "wilson_lo_95": 0.7438,
+      "wilson_hi_95": 0.9654
+    },
+    {
+      "suite": "microcred-contract",
+      "metric": "all_4_headings_present",
+      "k": 30,
+      "n": 30,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.8865,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "matkul-contract",
+      "metric": "http_200",
+      "k": 5,
+      "n": 5,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.5655,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "matkul-contract",
+      "metric": "schema_valid",
+      "k": 5,
+      "n": 5,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.5655,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "matkul-contract",
+      "metric": "empty_recommendations",
+      "k": 0,
+      "n": 5,
+      "proportion": 0.0,
+      "wilson_lo_95": 0.0,
+      "wilson_hi_95": 0.4345
+    },
+    {
+      "suite": "matkul-contract",
+      "metric": "empty_new_recommendations",
+      "k": 4,
+      "n": 5,
+      "proportion": 0.8,
+      "wilson_lo_95": 0.3755,
+      "wilson_hi_95": 0.9638
+    },
+    {
+      "suite": "matkul-contract",
+      "metric": "all_invariants_pass",
+      "k": 5,
+      "n": 5,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.5655,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "matkul-contract",
+      "metric": "inv_a_strict_no_lulus_in_all",
+      "k": 0,
+      "n": 5,
+      "proportion": 0.0,
+      "wilson_lo_95": 0.0,
+      "wilson_hi_95": 0.4345
+    },
+    {
+      "suite": "fault-llm",
+      "metric": "judul_readable_error",
+      "k": 6,
+      "n": 6,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.6097,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "fault-llm",
+      "metric": "matkul_readable_error",
+      "k": 6,
+      "n": 6,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.6097,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "fault-llm",
+      "metric": "microcred_degraded_true",
+      "k": 5,
+      "n": 6,
+      "proportion": 0.8333,
+      "wilson_lo_95": 0.4365,
+      "wilson_hi_95": 0.9699
+    },
+    {
+      "suite": "fault-llm",
+      "metric": "non_llm_healthz_200",
+      "k": 6,
+      "n": 6,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.6097,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "fault-llm",
+      "metric": "non_llm_tracks_200",
+      "k": 6,
+      "n": 6,
+      "proportion": 1.0,
+      "wilson_lo_95": 0.6097,
+      "wilson_hi_95": 1.0
+    },
+    {
+      "suite": "fault-llm",
+      "metric": "all_3_services_recovered",
+      "k": 5,
+      "n": 6,
+      "proportion": 0.8333,
+      "wilson_lo_95": 0.4365,
+      "wilson_hi_95": 0.9699
+    }
+  ],
+  "latency_stats": [
+    {
+      "suite": "smoke-s1 (s1a-healthz)",
+      "metric": "k6_p50_ms (across runs)",
+      "n": 3,
+      "median": 0.476,
+      "q1": 0.476,
+      "q3": 0.481,
+      "iqr": 0.005,
+      "p95": 0.485,
+      "min": 0.476,
+      "max": 0.486
+    },
+    {
+      "suite": "smoke-s1 (s1a-healthz)",
+      "metric": "k6_p95_ms (across runs)",
+      "n": 3,
+      "median": 0.646,
+      "q1": 0.645,
+      "q3": 0.697,
+      "iqr": 0.052,
+      "p95": 0.738,
+      "min": 0.644,
+      "max": 0.748
+    },
+    {
+      "suite": "smoke-s1 (s1b-gw-tracks)",
+      "metric": "k6_p50_ms (across runs)",
+      "n": 3,
+      "median": 10.01,
+      "q1": 9.328,
+      "q3": 10.623,
+      "iqr": 1.295,
+      "p95": 11.113,
+      "min": 8.647,
+      "max": 11.236
+    },
+    {
+      "suite": "smoke-s1 (s1b-gw-tracks)",
+      "metric": "k6_p95_ms (across runs)",
+      "n": 3,
+      "median": 435.87,
+      "q1": 264.908,
+      "q3": 495.18,
+      "iqr": 230.271,
+      "p95": 542.627,
+      "min": 93.946,
+      "max": 554.489
+    },
+    {
+      "suite": "smoke-s1 (s1c-direct-tracks)",
+      "metric": "k6_p50_ms (across runs)",
+      "n": 3,
+      "median": 5.89,
+      "q1": 5.831,
+      "q3": 7.1,
+      "iqr": 1.269,
+      "p95": 8.068,
+      "min": 5.771,
+      "max": 8.31
+    },
+    {
+      "suite": "smoke-s1 (s1c-direct-tracks)",
+      "metric": "k6_p95_ms (across runs)",
+      "n": 3,
+      "median": 247.149,
+      "q1": 172.344,
+      "q3": 537.794,
+      "iqr": 365.45,
+      "p95": 770.31,
+      "min": 97.539,
+      "max": 828.439
+    },
+    {
+      "suite": "smoke-s1-clean (s1a-healthz)",
+      "metric": "k6_p50_ms (across runs)",
+      "n": 5,
+      "median": 0.404,
+      "q1": 0.401,
+      "q3": 0.478,
+      "iqr": 0.077,
+      "p95": 0.697,
+      "min": 0.399,
+      "max": 0.752
+    },
+    {
+      "suite": "smoke-s1-clean (s1a-healthz)",
+      "metric": "k6_p95_ms (across runs)",
+      "n": 5,
+      "median": 0.723,
+      "q1": 0.698,
+      "q3": 0.797,
+      "iqr": 0.099,
+      "p95": 1.493,
+      "min": 0.633,
+      "max": 1.667
+    },
+    {
+      "suite": "smoke-s1-clean (s1b-gw-tracks)",
+      "metric": "k6_p50_ms (across runs)",
+      "n": 5,
+      "median": 7.494,
+      "q1": 6.812,
+      "q3": 13.435,
+      "iqr": 6.623,
+      "p95": 916.759,
+      "min": 6.56,
+      "max": 1142.589
+    },
+    {
+      "suite": "smoke-s1-clean (s1b-gw-tracks)",
+      "metric": "k6_p95_ms (across runs)",
+      "n": 5,
+      "median": 1609.576,
+      "q1": 713.524,
+      "q3": 1737.401,
+      "iqr": 1023.877,
+      "p95": 2503.649,
+      "min": 452.606,
+      "max": 2695.211
+    },
+    {
+      "suite": "smoke-s1-clean (s1c-direct-tracks)",
+      "metric": "k6_p50_ms (across runs)",
+      "n": 5,
+      "median": 667.916,
+      "q1": 4.72,
+      "q3": 719.955,
+      "iqr": 715.235,
+      "p95": 1615.07,
+      "min": 4.69,
+      "max": 1838.848
+    },
+    {
+      "suite": "smoke-s1-clean (s1c-direct-tracks)",
+      "metric": "k6_p95_ms (across runs)",
+      "n": 5,
+      "median": 2375.184,
+      "q1": 617.341,
+      "q3": 2522.39,
+      "iqr": 1905.049,
+      "p95": 4923.434,
+      "min": 12.041,
+      "max": 5523.695
+    },
+    {
+      "suite": "judul-contract",
+      "metric": "latency_ms",
+      "n": 50,
+      "median": 19289.95,
+      "q1": 17841.15,
+      "q3": 22859.275,
+      "iqr": 5018.125,
+      "p95": 26603.265,
+      "min": 16137.7,
+      "max": 28754.1
+    },
+    {
+      "suite": "microcred-contract",
+      "metric": "submit_to_completed_ms",
+      "n": 30,
+      "median": 13397.5,
+      "q1": 12420.75,
+      "q3": 13996.75,
+      "iqr": 1576.0,
+      "p95": 19769.5,
+      "min": 5123.0,
+      "max": 25438.0
+    },
+    {
+      "suite": "microcred-contract",
+      "metric": "server_processing_duration_ms",
+      "n": 30,
+      "median": 21.0,
+      "q1": 20.0,
+      "q3": 24.75,
+      "iqr": 4.75,
+      "p95": 50.45,
+      "min": 18.0,
+      "max": 83.0
+    },
+    {
+      "suite": "matkul-contract",
+      "metric": "latency_ms",
+      "n": 5,
+      "median": 13925.72,
+      "q1": 12308.67,
+      "q3": 14004.22,
+      "iqr": 1695.55,
+      "p95": 14921.06,
+      "min": 12261.95,
+      "max": 15150.27
+    },
+    {
+      "suite": "fault-llm (judul)",
+      "metric": "fault_latency_ms",
+      "n": 6,
+      "median": 9343.42,
+      "q1": 375.772,
+      "q3": 48469.355,
+      "iqr": 48093.582,
+      "p95": 59801.635,
+      "min": 25.27,
+      "max": 60125.11
+    },
+    {
+      "suite": "fault-llm (matkul)",
+      "metric": "fault_latency_ms",
+      "n": 6,
+      "median": 1353.005,
+      "q1": 403.58,
+      "q3": 13356.297,
+      "iqr": 12952.717,
+      "p95": 94409.072,
+      "min": 40.34,
+      "max": 120094.61
+    },
+    {
+      "suite": "fault-llm (microcred)",
+      "metric": "fault_latency_ms",
+      "n": 6,
+      "median": 16744.84,
+      "q1": 9777.403,
+      "q3": 55725.795,
+      "iqr": 45948.393,
+      "p95": 213264.345,
+      "min": 6158.78,
+      "max": 261492.14
+    }
+  ],
+  "failure_summary": [
+    {
+      "suite": "fault-llm",
+      "cause": "incomplete_recovery_within_window",
+      "count": 1
+    },
+    {
+      "suite": "fault-llm",
+      "cause": "judul_root_http_504",
+      "count": 1
+    },
+    {
+      "suite": "fault-llm",
+      "cause": "microcred_not_degraded (status=submitted)",
+      "count": 1
+    },
+    {
+      "suite": "matkul-contract",
+      "cause": "inv_a_strict_false (SIF203 grade D in ulang)",
+      "count": 5
+    },
+    {
+      "suite": "microcred-contract",
+      "cause": "n_recommendations=1 (outside 5..10)",
+      "count": 1
+    }
+  ],
+  "failures": [
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c09-good",
+      "cause": "n_recommendations=1 (outside 5..10)"
+    },
+    {
+      "suite": "matkul-contract",
+      "trial_id": "trial-khs_fiktif_sem4_campuran-r01",
+      "cause": "inv_a_strict_false (SIF203 grade D in ulang)"
+    },
+    {
+      "suite": "matkul-contract",
+      "trial_id": "trial-khs_fiktif_sem4_campuran-r02",
+      "cause": "inv_a_strict_false (SIF203 grade D in ulang)"
+    },
+    {
+      "suite": "matkul-contract",
+      "trial_id": "trial-khs_fiktif_sem4_campuran-r03",
+      "cause": "inv_a_strict_false (SIF203 grade D in ulang)"
+    },
+    {
+      "suite": "matkul-contract",
+      "trial_id": "trial-khs_fiktif_sem4_campuran-r04",
+      "cause": "inv_a_strict_false (SIF203 grade D in ulang)"
+    },
+    {
+      "suite": "matkul-contract",
+      "trial_id": "trial-khs_fiktif_sem4_campuran-r05",
+      "cause": "inv_a_strict_false (SIF203 grade D in ulang)"
+    },
+    {
+      "suite": "fault-llm",
+      "trial_id": "timeout",
+      "cause": "microcred_not_degraded (status=submitted)"
+    },
+    {
+      "suite": "fault-llm",
+      "trial_id": "timeout",
+      "cause": "judul_root_http_504"
+    },
+    {
+      "suite": "fault-llm",
+      "trial_id": "timeout",
+      "cause": "incomplete_recovery_within_window"
+    }
+  ],
+  "outliers": [
+    {
+      "suite": "smoke-s1 (s1b-gw-tracks)",
+      "trial_id": "s1b-gw-tracks-100rps-r2",
+      "reason": "k6_p95_ms=554.489 (>2x min run)"
+    },
+    {
+      "suite": "smoke-s1 (s1b-gw-tracks)",
+      "trial_id": "s1b-gw-tracks-100rps-r3",
+      "reason": "k6_p95_ms=435.87 (>2x min run)"
+    },
+    {
+      "suite": "smoke-s1 (s1c-direct-tracks)",
+      "trial_id": "s1c-direct-tracks-100rps-r2",
+      "reason": "k6_p95_ms=828.439 (>2x min run)"
+    },
+    {
+      "suite": "smoke-s1 (s1c-direct-tracks)",
+      "trial_id": "s1c-direct-tracks-100rps-r3",
+      "reason": "k6_p95_ms=247.149 (>2x min run)"
+    },
+    {
+      "suite": "smoke-s1-clean (s1a-healthz)",
+      "trial_id": "s1a-healthz-100rps-r2",
+      "reason": "k6_p95_ms=1.667 > hi_fence=0.946"
+    },
+    {
+      "suite": "smoke-s1-clean (s1c-direct-tracks)",
+      "trial_id": "s1c-direct-tracks-100rps-r3",
+      "reason": "k6_p95_ms=5523.695 > hi_fence=5379.963"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c09-good",
+      "reason": "n_recommendations=1 (<5)"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c01-good",
+      "reason": "submit_to_completed_ms=25438.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c03-empty",
+      "reason": "submit_to_completed_ms=5338.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c07-empty",
+      "reason": "submit_to_completed_ms=5123.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c09-good",
+      "reason": "submit_to_completed_ms=21844.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c11-empty",
+      "reason": "submit_to_completed_ms=5358.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c15-empty",
+      "reason": "submit_to_completed_ms=5893.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c19-empty",
+      "reason": "submit_to_completed_ms=5578.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c23-empty",
+      "reason": "submit_to_completed_ms=5359.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c27-empty",
+      "reason": "submit_to_completed_ms=6544.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "microcred-contract",
+      "trial_id": "trial-c29-good",
+      "reason": "submit_to_completed_ms=17234.0 (fence [10056.75, 16360.75])"
+    },
+    {
+      "suite": "matkul-contract",
+      "trial_id": "trial-khs_fiktif_sem4_campuran-r05",
+      "reason": "n_baru=6 with placeholder kode"
+    },
+    {
+      "suite": "fault-llm",
+      "trial_id": "timeout",
+      "reason": "microcred stayed submitted (>260s)"
+    },
+    {
+      "suite": "fault-llm",
+      "trial_id": "timeout",
+      "reason": "judul_root blocked -> HTTP 504"
+    }
+  ]
+}

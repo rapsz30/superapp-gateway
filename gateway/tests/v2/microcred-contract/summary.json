@@ -1,0 +1,426 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:26:05+07:00",
+    "scope": "microcred-contract-summary",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T09:25:37+07:00",
+    "run_started_utc": "2026-12-14T02:25:37Z",
+    "planned_cycles": 30,
+    "pause_sec": 2.0,
+    "poll_timeout_sec": 120.0
+  },
+  "planned_cycles": 30,
+  "executed_cycles": 30,
+  "aborted": false,
+  "abort_reason": null,
+  "worker_observation": {
+    "microcred_worker_total_log_lines_since_start": 0,
+    "microcred_worker_job_lines_count": 0,
+    "microcred_worker_sample_lines": [],
+    "microcred_api_pipeline_lines_count": 0
+  },
+  "completion_rate": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+  },
+  "recs_5_to_10_of_all": {
+    "k": 29,
+    "n": 30,
+    "p": 0.9667,
+    "lo": 0.8333,
+    "hi": 0.9941
+  },
+  "recs_5_to_10_of_completed": {
+    "k": 29,
+    "n": 30,
+    "p": 0.9667,
+    "lo": 0.8333,
+    "hi": 0.9941
+  },
+  "degraded_rate": {
+    "k": 27,
+    "n": 30,
+    "p": 0.9,
+    "lo": 0.7438,
+    "hi": 0.9654
+  },
+  "essay_scoring_failed_or_fallback_rate": {
+    "k": 0,
+    "n": 30,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.1135
+  },
+  "essay_failed_and_not_degraded_rate": {
+    "k": 0,
+    "n": 30,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.1135
+  },
+  "essay_failed_and_not_degraded_cycles": [],
+  "summary_4_headings_of_all": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+  },
+  "summary_4_headings_of_completed": {
+    "k": 30,
+    "n": 30,
+    "p": 1.0,
+    "lo": 0.8865,
+    "hi": 1.0
+  },
+  "completion_time_sec_completed": {
+    "n": 30,
+    "p50": {
+      "n": 30,
+      "estimate": 13.4,
+      "lo": 13.0,
+      "hi": 13.87,
+      "lower_rank": 10,
+      "upper_rank": 21,
+      "coverage": 0.9572
+    },
+    "p95": {
+      "n": 30,
+      "estimate": 19.77,
+      "lo": 14.19,
+      "hi": null,
+      "lower_rank": 26,
+      "upper_rank": null,
+      "coverage": null
+    }
+  },
+  "server_processing_duration_ms_completed": {
+    "n": 30,
+    "p50": {
+      "n": 30,
+      "estimate": 21.0,
+      "lo": 21.0,
+      "hi": 24.0,
+      "lower_rank": 10,
+      "upper_rank": 21,
+      "coverage": 0.9572
+    },
+    "p95": {
+      "n": 30,
+      "estimate": 50.45,
+      "lo": 28.0,
+      "hi": null,
+      "lower_rank": 26,
+      "upper_rank": null,
+      "coverage": null
+    }
+  },
+  "by_pattern": {
+    "good": {
+      "n": 8,
+      "completed": {
+        "k": 8,
+        "n": 8,
+        "p": 1.0,
+        "lo": 0.6756,
+        "hi": 1.0
+      },
+      "recs_5_to_10": {
+        "k": 7,
+        "n": 8,
+        "p": 0.875,
+        "lo": 0.5291,
+        "hi": 0.9776
+      },
+      "degraded": {
+        "k": 5,
+        "n": 8,
+        "p": 0.625,
+        "lo": 0.3057,
+        "hi": 0.8632
+      },
+      "essay_scoring_failed_or_fallback": {
+        "k": 0,
+        "n": 8,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.3244
+      },
+      "essay_failed_and_not_degraded": {
+        "k": 0,
+        "n": 8,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.3244
+      },
+      "all_4_headings_present": {
+        "k": 8,
+        "n": 8,
+        "p": 1.0,
+        "lo": 0.6756,
+        "hi": 1.0
+      },
+      "completion_time_sec": {
+        "p50": {
+          "n": 8,
+          "estimate": 13.5,
+          "lo": 13.0,
+          "hi": 25.44,
+          "lower_rank": 1,
+          "upper_rank": 8,
+          "coverage": 0.9922
+        },
+        "p95": {
+          "n": 8,
+          "estimate": 24.18,
+          "lo": 17.23,
+          "hi": null,
+          "lower_rank": 6,
+          "upper_rank": null,
+          "coverage": null
+        }
+      }
+    },
+    "short": {
+      "n": 8,
+      "completed": {
+        "k": 8,
+        "n": 8,
+        "p": 1.0,
+        "lo": 0.6756,
+        "hi": 1.0
+      },
+      "recs_5_to_10": {
+        "k": 8,
+        "n": 8,
+        "p": 1.0,
+        "lo": 0.6756,
+        "hi": 1.0
+      },
+      "degraded": {
+        "k": 8,
+        "n": 8,
+        "p": 1.0,
+        "lo": 0.6756,
+        "hi": 1.0
+      },
+      "essay_scoring_failed_or_fallback": {
+        "k": 0,
+        "n": 8,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.3244
+      },
+      "essay_failed_and_not_degraded": {
+        "k": 0,
+        "n": 8,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.3244
+      },
+      "all_4_headings_present": {
+        "k": 8,
+        "n": 8,
+        "p": 1.0,
+        "lo": 0.6756,
+        "hi": 1.0
+      },
+      "completion_time_sec": {
+        "p50": {
+          "n": 8,
+          "estimate": 13.89,
+          "lo": 13.03,
+          "hi": 14.46,
+          "lower_rank": 1,
+          "upper_rank": 8,
+          "coverage": 0.9922
+        },
+        "p95": {
+          "n": 8,
+          "estimate": 14.36,
+          "lo": 14.1,
+          "hi": null,
+          "lower_rank": 6,
+          "upper_rank": null,
+          "coverage": null
+        }
+      }
+    },
+    "empty": {
+      "n": 7,
+      "completed": {
+        "k": 7,
+        "n": 7,
+        "p": 1.0,
+        "lo": 0.6457,
+        "hi": 1.0
+      },
+      "recs_5_to_10": {
+        "k": 7,
+        "n": 7,
+        "p": 1.0,
+        "lo": 0.6457,
+        "hi": 1.0
+      },
+      "degraded": {
+        "k": 7,
+        "n": 7,
+        "p": 1.0,
+        "lo": 0.6457,
+        "hi": 1.0
+      },
+      "essay_scoring_failed_or_fallback": {
+        "k": 0,
+        "n": 7,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.3543
+      },
+      "essay_failed_and_not_degraded": {
+        "k": 0,
+        "n": 7,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.3543
+      },
+      "all_4_headings_present": {
+        "k": 7,
+        "n": 7,
+        "p": 1.0,
+        "lo": 0.6457,
+        "hi": 1.0
+      },
+      "completion_time_sec": {
+        "p50": {
+          "n": 7,
+          "estimate": 5.36,
+          "lo": 5.12,
+          "hi": 6.54,
+          "lower_rank": 1,
+          "upper_rank": 7,
+          "coverage": 0.9844
+        },
+        "p95": {
+          "n": 7,
+          "estimate": 6.35,
+          "lo": 5.58,
+          "hi": null,
+          "lower_rank": 5,
+          "upper_rank": null,
+          "coverage": null
+        }
+      }
+    },
+    "irrelevant": {
+      "n": 7,
+      "completed": {
+        "k": 7,
+        "n": 7,
+        "p": 1.0,
+        "lo": 0.6457,
+        "hi": 1.0
+      },
+      "recs_5_to_10": {
+        "k": 7,
+        "n": 7,
+        "p": 1.0,
+        "lo": 0.6457,
+        "hi": 1.0
+      },
+      "degraded": {
+        "k": 7,
+        "n": 7,
+        "p": 1.0,
+        "lo": 0.6457,
+        "hi": 1.0
+      },
+      "essay_scoring_failed_or_fallback": {
+        "k": 0,
+        "n": 7,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.3543
+      },
+      "essay_failed_and_not_degraded": {
+        "k": 0,
+        "n": 7,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.3543
+      },
+      "all_4_headings_present": {
+        "k": 7,
+        "n": 7,
+        "p": 1.0,
+        "lo": 0.6457,
+        "hi": 1.0
+      },
+      "completion_time_sec": {
+        "p50": {
+          "n": 7,
+          "estimate": 13.52,
+          "lo": 12.28,
+          "hi": 14.16,
+          "lower_rank": 1,
+          "upper_rank": 7,
+          "coverage": 0.9844
+        },
+        "p95": {
+          "n": 7,
+          "estimate": 14.12,
+          "lo": 13.66,
+          "hi": null,
+          "lower_rank": 5,
+          "upper_rank": null,
+          "coverage": null
+        }
+      }
+    }
+  }
+}

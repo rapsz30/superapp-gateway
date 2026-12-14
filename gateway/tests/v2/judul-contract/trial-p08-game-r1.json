@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:00:29+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 8,
+    "profile_id": "p08-game",
+    "repeat": 1,
+    "started_at": "2026-12-14T09:00:10+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Game Development. Minat: game edukasi pengenalan aksara daerah untuk anak. Kompetensi: Unity, C#, desain antarmuka."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 18851.3,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Pengembangan Game Edukasi Menulis Aksara Jawa Berbasis Unity dengan Pengenalan Urutan Goresan pada Perangkat Android\",\"deskripsi\":\"Anak sering kesulitan mengingat bentuk dan urutan goresan aksara Jawa melalui media belajar satu arah. Game Android ini menyediakan contoh animasi dan latihan menelusuri aksara menggunakan sentuhan, lalu memberi umpan balik berdasarkan kedekatan jalur goresan. Output penelitian berupa aplikasi Unity dan hasil evaluasi kelayakan serta pemahaman pengguna.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau paper tentang game edukasi aksara, pembelajaran menulis untuk anak, dan evaluasi usability; susun matriks literatur menggunakan Google Scholar, Zotero, dan Google Sheets. Tahap 2: Persiapan Data (2 minggu) - Pilih 10–15 aksara dasar, validasi nama dan urutan goresan dengan guru atau sumber tepercaya, lalu siapkan ilustrasi vektor dan jalur goresan memakai Inkscape; susun data latihan di Google Sheets. Tahap 3: Development (4 minggu) - Bangun game 2D dengan Unity dan C#; implementasikan animasi goresan, deteksi sentuhan dan pencocokan jalur sederhana, skor, serta antarmuka prototipe dari Figma; simpan progres lokal dengan PlayerPrefs. Tahap 4: Testing (2 minggu) - Lakukan black-box testing, validasi materi oleh ahli, dan uji coba terbatas pada anak dengan persetujuan orang tua; ukur pemahaman melalui pre-test/post-test sederhana dan usability melalui observasi serta skala bergambar. Tahap 5: Dokumentasi (1 minggu) - Rapikan kode dan aset, analisis hasil pre-test/post-test di Microsoft Excel, serta susun laporan dan panduan penggunaan. Estimasi keseluruhan 4 bulan: 11 minggu tahapan inti ditambah 5 minggu untuk proposal, persiapan instrumen, analisis lanjutan, dan revisi.\",\"keywords\":[\"educational game\",\"Javanese script learning\",\"handwriting recognition\",\"children's learning\",\"Unity\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'educational game, Javanese script learning, handwriting recognition, children's learning, Unity' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=educational game+Javanese script learning+handwriting recognition+children's learning+Unity\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=educational game+Javanese script learning+handwriting recognition+children's learning+Unity\"}]},{\"judul\":\"Game Edukasi Pengenalan Aksara Sunda dengan Tingkat Kesulitan Adaptif Berbasis Unity dan SQLite\",\"deskripsi\":\"Latihan aksara yang memiliki tingkat kesulitan tetap dapat membuat anak bosan atau kesulitan mengikuti materi. Game ini menyesuaikan urutan dan tingkat latihan berdasarkan jawaban serta skor pemain menggunakan aturan adaptif sederhana, bukan model machine learning. Output penelitian berupa game Android, mekanisme penyesuaian latihan, dan evaluasi pengalaman serta hasil belajar anak.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari game edukasi aksara, adaptive learning berbasis aturan, dan evaluasi pembelajaran anak; gunakan Google Scholar, Zotero, dan Google Sheets untuk pencatatan literatur. Tahap 2: Persiapan Data (2 minggu) - Susun materi 10–15 aksara Sunda, pasangan bentuk-nama-bunyi, dan soal bertingkat; validasi materi dengan guru atau narasumber, lalu olah daftar soal menggunakan Microsoft Excel dan siapkan aset antarmuka di Figma. Tahap 3: Development (4 minggu) - Kembangkan game kuis dan mini-game pencocokan dengan Unity dan C#; gunakan aturan adaptif berbasis akurasi dan jumlah percobaan untuk memilih tingkat berikutnya, serta SQLite melalui plugin Unity untuk menyimpan skor dan progres. Tahap 4: Testing (2 minggu) - Lakukan pengujian black-box, uji fungsional aturan adaptif dengan skenario skor yang berbeda, dan uji coba terbatas pada anak dengan persetujuan orang tua; ukur pemahaman menggunakan pre-test/post-test dan pengalaman pengguna melalui observasi serta skala bergambar. Tahap 5: Dokumentasi (1 minggu) - Analisis skor dan hasil belajar dengan Microsoft Excel, dokumentasikan aturan adaptif, kode, dan hasil pengujian, lalu susun laporan serta panduan aplikasi. Estimasi keseluruhan 4 bulan: 11 minggu tahapan inti ditambah 5 minggu untuk proposal, persiapan instrumen, analisis lanjutan, dan revisi.\",\"keywords\":[\"adaptive learning\",\"Sundanese script\",\"educational game\",\"personalized learning\",\"Unity\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'adaptive learning, Sundanese script, educational game, personalized learning, Unity' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=adaptive learning+Sundanese script+educational game+personalized learning+Unity\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=adaptive learning+Sundanese script+educational game+personalized learning+Unity\"}]},{\"judul\":\"Pengembangan Game Pengenalan Aksara Bali Berbasis Augmented Reality dengan Unity AR Foundation\",\"deskripsi\":\"Materi pengenalan aksara Bali sering disajikan sebagai gambar statis sehingga anak sulit menghubungkan bentuk aksara dengan bunyi atau contoh penggunaannya. Aplikasi ini menampilkan objek dan informasi digital saat kamera mengenali kartu aksara, disertai kuis interaktif di Unity. Output penelitian berupa aplikasi Android berbasis AR dan evaluasi fungsi, usability, serta pemahaman materi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian AR untuk pembelajaran anak, game edukasi aksara, dan evaluasi usability; gunakan Google Scholar, Zotero, dan Google Sheets. Tahap 2: Persiapan Data (2 minggu) - Pilih 10–15 aksara Bali dan materi pengucapan atau contoh penggunaannya; verifikasi isi bersama guru atau narasumber, buat kartu target dan aset visual menggunakan Inkscape, serta siapkan naskah kuis di Microsoft Excel. Tahap 3: Development (4 minggu) - Buat aplikasi Android dengan Unity, C#, dan AR Foundation; implementasikan pengenalan gambar kartu, tampilan informasi 2D/3D sederhana, kuis, serta navigasi antarmuka yang dirancang di Figma; uji kompatibilitas pada perangkat Android yang mendukung ARCore. Tahap 4: Testing (2 minggu) - Lakukan black-box testing, uji pengenalan kartu pada variasi jarak dan pencahayaan, validasi materi oleh ahli, serta uji coba terbatas pada anak dengan persetujuan orang tua; ukur pemahaman dengan pre-test/post-test dan usability melalui observasi serta skala bergambar. Tahap 5: Dokumentasi (1 minggu) - Rangkum hasil uji AR dan pembelajaran menggunakan Microsoft Excel, dokumentasikan kebutuhan perangkat, kode, aset, serta prosedur penggunaan, lalu susun laporan akhir. Estimasi keseluruhan 4 bulan: 11 minggu tahapan inti ditambah 5 minggu untuk proposal, persiapan instrumen, analisis lanjutan, dan revisi.\",\"keywords\":[\"augmented reality\",\"Balinese script\",\"mobile learning\",\"educational game\",\"AR Foundation\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'augmented reality, Balinese script, mobile learning, educational game, AR Foundation' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=augmented reality+Balinese script+mobile learning+educational game+AR Foundation\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=augmented reality+Balinese script+mobile learning+educational game+AR Foundation\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

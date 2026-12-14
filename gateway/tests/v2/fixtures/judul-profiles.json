@@ -1,0 +1,16 @@
+{
+  "description": "10 profil input uji kontrak judul. Skema request judul hanya memiliki satu field 'interests' (string); runner menyusun bidang/minat/kompetensi menjadi satu string dengan format tetap.",
+  "compose_format": "Bidang: {bidang}. Minat: {minat}. Kompetensi: {kompetensi}.",
+  "profiles": [
+    {"id": "p01-cv", "bidang": "Computer Vision", "minat": "deteksi kantuk pengemudi secara real-time", "kompetensi": "Python, OpenCV, dasar deep learning"},
+    {"id": "p02-security", "bidang": "Keamanan Siber", "minat": "deteksi serangan phishing dan malware pada email kampus", "kompetensi": "Linux, jaringan komputer, Python, dasar machine learning"},
+    {"id": "p03-web", "bidang": "Pengembangan Web", "minat": "sistem informasi akademik berbasis web untuk program studi", "kompetensi": "JavaScript, React, Node.js, PostgreSQL"},
+    {"id": "p04-iot", "bidang": "Internet of Things", "minat": "pemantauan kualitas udara dalam ruangan dengan sensor murah", "kompetensi": "Arduino, ESP32, C++, MQTT"},
+    {"id": "p05-nlp", "bidang": "Pemrosesan Bahasa Alami", "minat": "analisis sentimen ulasan aplikasi berbahasa Indonesia", "kompetensi": "Python, scikit-learn, dasar transformer"},
+    {"id": "p06-data", "bidang": "Data Engineering", "minat": "pipeline data penjualan UMKM untuk dashboard keputusan", "kompetensi": "SQL, Python, Apache Airflow, visualisasi data"},
+    {"id": "p07-mobile", "bidang": "Aplikasi Mobile", "minat": "aplikasi pelacak kebiasaan belajar mahasiswa", "kompetensi": "Flutter, Dart, Firebase"},
+    {"id": "p08-game", "bidang": "Game Development", "minat": "game edukasi pengenalan aksara daerah untuk anak", "kompetensi": "Unity, C#, desain antarmuka"},
+    {"id": "p09-recsys", "bidang": "Sistem Rekomendasi", "minat": "rekomendasi mata kuliah pilihan berdasarkan riwayat nilai", "kompetensi": "Python, pandas, collaborative filtering"},
+    {"id": "p10-short", "bidang": "Cloud Computing", "minat": "optimasi biaya server", "kompetensi": "dasar Docker"}
+  ]
+}

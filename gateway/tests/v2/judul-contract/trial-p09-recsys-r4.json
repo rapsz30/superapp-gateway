@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:12:14+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 39,
+    "profile_id": "p09-recsys",
+    "repeat": 4,
+    "started_at": "2026-12-14T09:11:56+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Sistem Rekomendasi. Minat: rekomendasi mata kuliah pilihan berdasarkan riwayat nilai. Kompetensi: Python, pandas, collaborative filtering."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 18119.7,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Sistem Rekomendasi Mata Kuliah Pilihan Menggunakan Item-Based Collaborative Filtering dengan Python dan scikit-learn\",\"deskripsi\":\"Mahasiswa sering kesulitan memilih mata kuliah pilihan yang sesuai dengan performa akademiknya, sementara riwayat nilai belum dimanfaatkan secara sistematis. Penelitian membangun rekomendasi berbasis kemiripan pola nilai antarmata kuliah dan menghasilkan daftar Top-N mata kuliah pilihan untuk setiap mahasiswa.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - menelaah paper tentang item-based collaborative filtering, rekomendasi pendidikan, dan evaluasi Top-N melalui Google Scholar dan Semantic Scholar; mengelola referensi dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - mengumpulkan data KRS dan nilai yang telah dianonimkan, memeriksa data hilang dan duplikat, membentuk matriks mahasiswa-mata kuliah, serta memetakan nilai ke skala numerik menggunakan Python dan pandas. Tahap 3: Development (4 minggu) - menghitung kemiripan mata kuliah menggunakan cosine similarity dan Pearson correlation; membuat rekomendasi Top-N dengan scikit-learn dan pandas; menyediakan prototipe antarmuka menggunakan Streamlit. Tahap 4: Testing (2 minggu) - menguji dengan temporal split berdasarkan semester agar tidak terjadi kebocoran data; menghitung Precision@K, Recall@K, NDCG@K, dan membandingkan hasil cosine similarity dengan Pearson correlation menggunakan Python. Tahap 5: Dokumentasi (1 minggu) - menyusun laporan, diagram alur, dokumentasi kode, dan panduan penggunaan menggunakan Markdown dan Microsoft Word. Durasi kalender keseluruhan 4 bulan (16 minggu); 5 minggu tambahan digunakan untuk perizinan dan akses data, konsultasi, revisi iteratif, serta persiapan seminar.\",\"keywords\":[\"Item-Based Collaborative Filtering\",\"Course Recommendation\",\"Educational Recommender Systems\",\"Top-N Recommendation\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Item-Based Collaborative Filtering, Course Recommendation, Educational Recommender Systems, Top-N Recommendation' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Item-Based Collaborative Filtering+Course Recommendation+Educational Recommender Systems+Top-N Recommendation\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Item-Based Collaborative Filtering+Course Recommendation+Educational Recommender Systems+Top-N Recommendation\"}]},{\"judul\":\"Sistem Rekomendasi Hybrid Mata Kuliah Pilihan Berbasis Nilai dan Kemiripan Konten Menggunakan Python\",\"deskripsi\":\"Collaborative filtering dapat kurang efektif ketika data nilai mahasiswa atau interaksi pada suatu mata kuliah masih terbatas. Penelitian menggabungkan pola nilai antarmahasiswa dengan informasi konten mata kuliah, seperti kategori, SKS, prasyarat, dan deskripsi, untuk menghasilkan rekomendasi Top-N yang disertai alasan rekomendasi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - mencari dan membandingkan penelitian hybrid recommender, content-based filtering, dan rekomendasi mata kuliah melalui Google Scholar dan IEEE Xplore; mengelola sitasi dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - membersihkan data nilai dan metadata mata kuliah yang dianonimkan, menormalisasi nilai, mengolah deskripsi mata kuliah dengan TF-IDF, serta membuat fitur kategori dan prasyarat menggunakan Python, pandas, dan scikit-learn. Tahap 3: Development (4 minggu) - membangun skor collaborative filtering berbasis kemiripan mahasiswa atau mata kuliah, skor kemiripan konten dengan TF-IDF dan cosine similarity, lalu menggabungkannya dengan bobot yang dapat diatur; membuat prototipe rekomendasi dan penjelasan hasil menggunakan Streamlit. Tahap 4: Testing (2 minggu) - melakukan temporal split, menguji beberapa kombinasi bobot hybrid, membandingkan dengan collaborative filtering dan content-based filtering sebagai baseline, serta mengukur Precision@K, Recall@K, dan NDCG@K menggunakan Python. Tahap 5: Dokumentasi (1 minggu) - menyusun laporan eksperimen, dokumentasi fitur dan konfigurasi bobot, serta panduan prototipe menggunakan Markdown dan Microsoft Word. Durasi kalender keseluruhan 4 bulan (16 minggu); 5 minggu tambahan digunakan untuk perizinan dan akses data, konsultasi, revisi iteratif, serta persiapan seminar.\",\"keywords\":[\"Hybrid Recommender Systems\",\"Course Recommendation\",\"Content-Based Filtering\",\"Academic Performance\",\"TF-IDF\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Hybrid Recommender Systems, Course Recommendation, Content-Based Filtering, Academic Performance, TF-IDF' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Hybrid Recommender Systems+Course Recommendation+Content-Based Filtering+Academic Performance+TF-IDF\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Hybrid Recommender Systems+Course Recommendation+Content-Based Filtering+Academic Performance+TF-IDF\"}]},{\"judul\":\"Evaluasi User-Based KNN, Item-Based KNN, dan Matrix Factorization SVD untuk Rekomendasi Mata Kuliah Pilihan Berbasis Riwayat Nilai\",\"deskripsi\":\"Belum tentu satu algoritma collaborative filtering paling sesuai untuk pola data nilai mata kuliah di suatu program studi. Penelitian membandingkan User-Based KNN, Item-Based KNN, dan matrix factorization SVD, lalu menghasilkan rekomendasi Top-N serta analisis kinerja setiap algoritma berdasarkan kondisi data.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - menelaah paper tentang neighborhood-based collaborative filtering, matrix factorization, dan evaluasi rekomendasi akademik melalui Google Scholar dan Semantic Scholar; merangkum metode dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - mengimpor data nilai dan KRS yang telah dianonimkan, menangani nilai kosong, menyusun matriks mahasiswa-mata kuliah, dan membagi data berdasarkan semester menggunakan Python dan pandas. Tahap 3: Development (4 minggu) - membangun baseline popularitas serta model User-Based KNN, Item-Based KNN, dan SVD menggunakan Surprise; mengatur parameter dengan GridSearchCV yang sesuai, menghasilkan daftar Top-N, dan menampilkan hasil melalui Streamlit. Tahap 4: Testing (2 minggu) - menguji model menggunakan temporal split; membandingkan MAE dan RMSE untuk prediksi nilai serta Precision@K, Recall@K, dan NDCG@K untuk rekomendasi; merangkum hasil dengan pandas dan visualisasi Matplotlib. Tahap 5: Dokumentasi (1 minggu) - menyusun laporan perbandingan algoritma, tabel hasil pengujian, dokumentasi eksperimen, dan panduan menjalankan aplikasi menggunakan Markdown dan Microsoft Word. Durasi kalender keseluruhan 4 bulan (16 minggu); 5 minggu tambahan digunakan untuk perizinan dan akses data, konsultasi, revisi iteratif, serta persiapan seminar.\",\"keywords\":[\"Collaborative Filtering\",\"Matrix Factorization\",\"Singular Value Decomposition\",\"Course Recommendation\",\"Recommender Systems Evaluation\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Collaborative Filtering, Matrix Factorization, Singular Value Decomposition, Course Recommendation, Recommender Systems Evaluation' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Collaborative Filtering+Matrix Factorization+Singular Value Decomposition+Course Recommendation+Recommender Systems Evaluation\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Collaborative Filtering+Matrix Factorization+Singular Value Decomposition+Course Recommendation+Recommender Systems Evaluation\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

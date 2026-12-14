@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T08:59:20+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 5,
+    "profile_id": "p05-nlp",
+    "repeat": 1,
+    "started_at": "2026-12-14T08:58:54+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Pemrosesan Bahasa Alami. Minat: analisis sentimen ulasan aplikasi berbahasa Indonesia. Kompetensi: Python, scikit-learn, dasar transformer."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 25914.7,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Perbandingan TF-IDF–SVM dan Fine-Tuning IndoBERT untuk Analisis Sentimen Ulasan Aplikasi Berbahasa Indonesia\",\"deskripsi\":\"Klasifikasi sentimen ulasan aplikasi sering terkendala variasi bahasa informal dan ketidakseimbangan kelas. Penelitian membandingkan model TF-IDF–SVM sebagai baseline dengan IndoBERT yang di-fine-tune, lalu menghasilkan evaluasi performa dan model klasifikasi sentimen positif, netral, dan negatif.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - telaah riset analisis sentimen Bahasa Indonesia, SVM, dan IndoBERT; susun pertanyaan penelitian dan metrik evaluasi. Tools: Google Scholar, Semantic Scholar, Zotero.\\nTahap 2: Persiapan Data (2 minggu) - kumpulkan ulasan aplikasi dari Google Play menggunakan google-play-scraper; hapus duplikasi dan informasi pribadi, anotasi sentimen secara manual, lalu bagi data secara stratified menjadi train, validation, dan test. Tools: Python, pandas, google-play-scraper, Label Studio, Jupyter Notebook.\\nTahap 3: Development (4 minggu) - bangun baseline TF-IDF–SVM dan fine-tune IndoBERT untuk klasifikasi tiga kelas; lakukan tokenisasi, penanganan imbalance, dan pencatatan eksperimen. Tools: Python, scikit-learn, Hugging Face Transformers, PyTorch, Google Colab.\\nTahap 4: Testing (2 minggu) - bandingkan model menggunakan macro-F1, precision, recall, akurasi, dan confusion matrix; lakukan uji pada data test yang tidak digunakan saat pelatihan serta analisis kesalahan per kelas. Tools: scikit-learn, pandas, Matplotlib, Seaborn.\\nTahap 5: Dokumentasi (1 minggu) - dokumentasikan proses pengumpulan data, eksperimen, hasil, keterbatasan, dan petunjuk menjalankan kode. Tools: LaTeX atau Microsoft Word, GitHub.\\nDurasi inti 11 minggu; sediakan 5-9 minggu tambahan untuk revisi, pengayaan data, dan penyelesaian naskah sehingga total sekitar 4-5 bulan.\",\"keywords\":[\"Indonesian sentiment analysis\",\"IndoBERT\",\"TF-IDF SVM\",\"mobile app reviews\",\"text classification\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Indonesian sentiment analysis, IndoBERT, TF-IDF SVM, mobile app reviews, text classification' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Indonesian sentiment analysis+IndoBERT+TF-IDF SVM+mobile app reviews+text classification\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Indonesian sentiment analysis+IndoBERT+TF-IDF SVM+mobile app reviews+text classification\"}]},{\"judul\":\"Evaluasi Generalisasi Lintas Kategori Aplikasi pada Analisis Sentimen Ulasan Bahasa Indonesia dengan IndoBERT\",\"deskripsi\":\"Model sentimen yang dilatih pada satu kategori aplikasi belum tentu bekerja baik pada kategori lain karena kosakata dan konteks ulasannya berbeda. Penelitian menguji model TF-IDF–SVM dan IndoBERT dalam skenario lintas kategori, kemudian menghasilkan analisis penurunan performa serta rekomendasi strategi pelatihan yang lebih general.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - kaji domain adaptation, cross-domain sentiment analysis, dan evaluasi generalisasi; tentukan kategori aplikasi serta rancangan eksperimen. Tools: Google Scholar, Semantic Scholar, Zotero.\\nTahap 2: Persiapan Data (2 minggu) - kumpulkan ulasan dari tiga kategori aplikasi, misalnya keuangan, belanja, dan pendidikan; bersihkan teks, anotasi sampel secara manual dengan pedoman yang konsisten, dan susun split in-domain serta cross-domain. Tools: Python, pandas, google-play-scraper, Label Studio, Jupyter Notebook.\\nTahap 3: Development (4 minggu) - latih baseline TF-IDF–SVM dan fine-tune IndoBERT pada satu kategori; uji transfer langsung ke kategori lain, lalu bandingkan dengan eksperimen fine-tuning menggunakan sebagian data berlabel dari kategori target. Tools: Python, scikit-learn, Hugging Face Transformers, PyTorch, Google Colab.\\nTahap 4: Testing (2 minggu) - ukur macro-F1, precision, recall, dan confusion matrix untuk tiap pasangan kategori; ulangi eksperimen dengan beberapa random seed dan analisis kesalahan berdasarkan istilah atau kategori. Tools: scikit-learn, NumPy, pandas, Matplotlib, Seaborn.\\nTahap 5: Dokumentasi (1 minggu) - sajikan protokol eksperimen, hasil per kategori, interpretasi generalisasi, keterbatasan, dan rekomendasi penggunaan model. Tools: LaTeX atau Microsoft Word, GitHub.\\nDurasi inti 11 minggu; sediakan 5-9 minggu tambahan untuk revisi, penambahan anotasi bila diperlukan, dan penyelesaian naskah sehingga total sekitar 4-5 bulan.\",\"keywords\":[\"cross-domain sentiment analysis\",\"domain adaptation\",\"Indonesian language\",\"IndoBERT\",\"mobile app reviews\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'cross-domain sentiment analysis, domain adaptation, Indonesian language, IndoBERT, mobile app reviews' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=cross-domain sentiment analysis+domain adaptation+Indonesian language+IndoBERT+mobile app reviews\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=cross-domain sentiment analysis+domain adaptation+Indonesian language+IndoBERT+mobile app reviews\"}]},{\"judul\":\"Analisis Sentimen Ulasan Aplikasi Berbahasa Indonesia yang Dapat Dijelaskan Menggunakan IndoBERT dan LIME\",\"deskripsi\":\"Prediksi sentimen dari model transformer sulit ditafsirkan, sehingga pengguna tidak mengetahui kata atau frasa yang memengaruhi hasil klasifikasi. Penelitian mengembangkan classifier IndoBERT dan menambahkan penjelasan lokal dengan LIME, dengan output berupa label sentimen, kata yang berkontribusi, serta evaluasi kualitas prediksi dan penjelasannya.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - telaah analisis sentimen, explainable AI untuk teks, LIME, dan metode evaluasi penjelasan; tetapkan kriteria penilaian penjelasan. Tools: Google Scholar, Semantic Scholar, Zotero.\\nTahap 2: Persiapan Data (2 minggu) - kumpulkan dan bersihkan ulasan aplikasi, lakukan anotasi sentimen manual pada sampel, serta siapkan data train, validation, dan test. Tools: Python, pandas, google-play-scraper, Label Studio, Jupyter Notebook.\\nTahap 3: Development (4 minggu) - fine-tune IndoBERT untuk klasifikasi sentimen tiga kelas; integrasikan LIME untuk menghasilkan kata atau frasa penting pada prediksi terpilih dan buat demo sederhana untuk menampilkan hasil. Tools: Python, Hugging Face Transformers, PyTorch, LIME, Streamlit, Google Colab.\\nTahap 4: Testing (2 minggu) - evaluasi classifier dengan macro-F1, precision, recall, dan confusion matrix; uji stabilitas penjelasan pada sejumlah ulasan, lalu minta penilai manusia menilai apakah kata yang disorot relevan terhadap sentimen. Tools: scikit-learn, LIME, pandas, Streamlit, Google Forms.\\nTahap 5: Dokumentasi (1 minggu) - dokumentasikan model, metode pembuatan penjelasan, hasil evaluasi, contoh interpretasi, keterbatasan, dan cara menjalankan demo. Tools: LaTeX atau Microsoft Word, GitHub.\\nDurasi inti 11 minggu; sediakan 5-9 minggu tambahan untuk anotasi dan penilaian manusia, revisi, serta penyelesaian naskah sehingga total sekitar 4-5 bulan.\",\"keywords\":[\"explainable artificial intelligence\",\"LIME\",\"Indonesian sentiment analysis\",\"transformer models\",\"mobile app reviews\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'explainable artificial intelligence, LIME, Indonesian sentiment analysis, transformer models, mobile app reviews' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=explainable artificial intelligence+LIME+Indonesian sentiment analysis+transformer models+mobile app reviews\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=explainable artificial intelligence+LIME+Indonesian sentiment analysis+transformer models+mobile app reviews\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

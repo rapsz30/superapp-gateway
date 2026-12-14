@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:13:58+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 44,
+    "profile_id": "p04-iot",
+    "repeat": 5,
+    "started_at": "2026-12-14T09:13:40+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Internet of Things. Minat: pemantauan kualitas udara dalam ruangan dengan sensor murah. Kompetensi: Arduino, ESP32, C++, MQTT."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 18267.8,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Rancang Bangun Sistem Pemantauan PM2.5 dan Suhu-Kelembapan Ruangan Berbasis ESP32, PMS5003, MQTT, dan Grafana\",\"deskripsi\":\"Pengukuran kualitas udara dalam ruangan sering tidak dilakukan secara berkelanjutan karena perangkat pemantauan komersial relatif mahal. Penelitian ini membangun perangkat murah untuk mengirim data PM2.5, suhu, dan kelembapan melalui MQTT; keluarannya berupa dashboard pemantauan waktu nyata dan riwayat kualitas udara.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Telaah paper sensor partikulat berbiaya rendah, MQTT, dan sistem pemantauan udara menggunakan Google Scholar, IEEE Xplore, dan Zotero; susun kebutuhan sistem dengan diagrams.net. Tahap 2: Persiapan Data (2 minggu) - Rakit ESP32, PMS5003, dan BME280; kumpulkan data awal serta bandingkan pembacaan dengan alat referensi PM2.5 yang tersedia; simpan dan periksa data menggunakan Python, pandas, dan Jupyter Notebook. Tahap 3: Development (4 minggu) - Program pembacaan sensor dengan Arduino IDE dan C++; kirim data melalui MQTT Mosquitto; simpan data menggunakan InfluxDB dan tampilkan dashboard dengan Grafana. Tahap 4: Testing (2 minggu) - Uji fungsional, kestabilan pengiriman, dan kehilangan paket; ukur MAE/RMSE pembacaan terhadap alat referensi serta uji operasi berkelanjutan. Tahap 5: Dokumentasi (1 minggu) - Susun laporan, diagram rangkaian, kode, dan panduan instalasi menggunakan Google Docs atau Microsoft Word dan GitHub. Durasi total yang disarankan 4-6 bulan, termasuk pengadaan alat, pengamatan lapangan lanjutan 4-8 minggu, konsultasi, dan revisi; tahapan inti di atas berlangsung 11 minggu.\",\"keywords\":[\"indoor air quality monitoring\",\"low-cost particulate matter sensor\",\"ESP32 MQTT\",\"PM2.5 measurement\",\"IoT air quality dashboard\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'indoor air quality monitoring, low-cost particulate matter sensor, ESP32 MQTT, PM2.5 measurement, IoT air quality dashboard' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=indoor air quality monitoring+low-cost particulate matter sensor+ESP32 MQTT+PM2.5 measurement+IoT air quality dashboard\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=indoor air quality monitoring+low-cost particulate matter sensor+ESP32 MQTT+PM2.5 measurement+IoT air quality dashboard\"}]},{\"judul\":\"Sistem Rekomendasi Ventilasi Ruangan Berbasis ESP32, Sensor CO2 MH-Z19B, PMS5003, dan MQTT\",\"deskripsi\":\"Kadar CO2 dan partikulat dapat meningkat di ruangan berpenghuni, tetapi pengguna sering tidak mengetahui kapan ventilasi perlu ditingkatkan. Penelitian ini mengembangkan pemantauan CO2 dan PM2.5 dengan rekomendasi ventilasi berbasis ambang yang dapat dikonfigurasi; keluarannya berupa notifikasi dan dashboard status ruangan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Telaah penelitian tentang CO2, ventilasi, PM2.5, dan ambang kualitas udara menggunakan Google Scholar, PubMed, dan Zotero; petakan kebutuhan pengguna dengan diagrams.net. Tahap 2: Persiapan Data (2 minggu) - Rakit ESP32, MH-Z19B, PMS5003, dan BME280; kumpulkan data pada kondisi ruangan berventilasi dan tertutup; bersihkan serta visualisasikan data menggunakan Python, pandas, dan Jupyter Notebook. Tahap 3: Development (4 minggu) - Implementasikan pembacaan sensor, aturan rekomendasi, dan konfigurasi ambang dengan Arduino IDE serta C++; kirim telemetri melalui MQTT Mosquitto dan bangun dashboard serta notifikasi menggunakan Node-RED. Tahap 4: Testing (2 minggu) - Uji fungsi sensor dan notifikasi pada beberapa skenario ventilasi; bandingkan rekomendasi dengan kondisi aktual, ukur latensi MQTT, dan lakukan uji penerimaan pengguna sederhana. Tahap 5: Dokumentasi (1 minggu) - Dokumentasikan rancangan, aturan rekomendasi, hasil pengujian, kode, dan prosedur penggunaan menggunakan Microsoft Word atau Google Docs serta GitHub. Durasi total yang disarankan 4-6 bulan, termasuk pengadaan dan kalibrasi alat, pengamatan beberapa kondisi ruangan selama 4-8 minggu, konsultasi, dan revisi; tahapan inti di atas berlangsung 11 minggu.\",\"keywords\":[\"indoor CO2 monitoring\",\"ventilation recommendation system\",\"low-cost air quality sensors\",\"MQTT-based IoT\",\"indoor environmental monitoring\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'indoor CO2 monitoring, ventilation recommendation system, low-cost air quality sensors, MQTT-based IoT, indoor environmental monitoring' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=indoor CO2 monitoring+ventilation recommendation system+low-cost air quality sensors+MQTT-based IoT+indoor environmental monitoring\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=indoor CO2 monitoring+ventilation recommendation system+low-cost air quality sensors+MQTT-based IoT+indoor environmental monitoring\"}]},{\"judul\":\"Prediksi Konsentrasi PM2.5 Ruangan Berbasis Data Sensor PMS5003, ESP32, MQTT, dan Machine Learning\",\"deskripsi\":\"Pemantauan yang hanya menampilkan kondisi saat ini belum membantu pengguna mengantisipasi kenaikan partikulat dalam waktu dekat. Penelitian ini mengumpulkan data PM2.5 dan variabel lingkungan untuk membangun model prediksi jangka pendek; keluarannya berupa evaluasi model dan dashboard yang menampilkan nilai prediksi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Telaah studi prediksi kualitas udara dan metode time-series menggunakan Google Scholar, IEEE Xplore, dan Zotero; bandingkan Linear Regression, Random Forest, dan model baseline persistensi. Tahap 2: Persiapan Data (2 minggu) - Rakit ESP32 dengan PMS5003 dan BME280, kirim data melalui MQTT, lalu siapkan data historis; lakukan pemeriksaan data hilang, sinkronisasi waktu, dan visualisasi dengan Python, pandas, dan Jupyter Notebook. Tahap 3: Development (4 minggu) - Simpan data pada InfluxDB atau CSV; latih dan bandingkan model baseline, Linear Regression, dan Random Forest menggunakan scikit-learn; integrasikan prediksi ke dashboard Grafana melalui layanan Python sederhana. Tahap 4: Testing (2 minggu) - Pisahkan data secara kronologis menjadi data latih dan uji; evaluasi MAE, RMSE, dan R², bandingkan dengan baseline, serta uji alur data sensor hingga dashboard. Tahap 5: Dokumentasi (1 minggu) - Dokumentasikan proses pengumpulan data, fitur, model, evaluasi, keterbatasan, dan kode menggunakan Jupyter Notebook, Microsoft Word atau Google Docs, serta GitHub. Durasi total yang disarankan 4-6 bulan, termasuk pengadaan perangkat, pengumpulan data berkelanjutan 6-10 minggu, konsultasi, dan revisi; tahapan inti di atas berlangsung 11 minggu.\",\"keywords\":[\"indoor PM2.5 prediction\",\"time-series forecasting\",\"low-cost air quality sensors\",\"Random Forest air quality\",\"IoT sensor data\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'indoor PM2.5 prediction, time-series forecasting, low-cost air quality sensors, Random Forest air quality, IoT sensor data' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=indoor PM2.5 prediction+time-series forecasting+low-cost air quality sensors+Random Forest air quality+IoT sensor data\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=indoor PM2.5 prediction+time-series forecasting+low-cost air quality sensors+Random Forest air quality+IoT sensor data\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

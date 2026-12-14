@@ -1,0 +1,10 @@
+suite,trial_id,cause
+microcred-contract,trial-c09-good,n_recommendations=1 (outside 5..10)
+matkul-contract,trial-khs_fiktif_sem4_campuran-r01,inv_a_strict_false (SIF203 grade D in ulang)
+matkul-contract,trial-khs_fiktif_sem4_campuran-r02,inv_a_strict_false (SIF203 grade D in ulang)
+matkul-contract,trial-khs_fiktif_sem4_campuran-r03,inv_a_strict_false (SIF203 grade D in ulang)
+matkul-contract,trial-khs_fiktif_sem4_campuran-r04,inv_a_strict_false (SIF203 grade D in ulang)
+matkul-contract,trial-khs_fiktif_sem4_campuran-r05,inv_a_strict_false (SIF203 grade D in ulang)
+fault-llm,timeout,microcred_not_degraded (status=submitted)
+fault-llm,timeout,judul_root_http_504
+fault-llm,timeout,incomplete_recovery_within_window

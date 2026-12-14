@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:14:56+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 47,
+    "profile_id": "p07-mobile",
+    "repeat": 5,
+    "started_at": "2026-12-14T09:14:39+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Aplikasi Mobile. Minat: aplikasi pelacak kebiasaan belajar mahasiswa. Kompetensi: Flutter, Dart, Firebase."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 16517.5,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Pengembangan Aplikasi Pelacak Kebiasaan Belajar Mahasiswa Berbasis Flutter dengan Visualisasi Progres dan Firebase\",\"deskripsi\":\"Mahasiswa sering kesulitan mempertahankan rutinitas belajar dan mengetahui konsistensi belajarnya dari waktu ke waktu. Aplikasi Flutter ini menyediakan pencatatan kebiasaan harian, target belajar, pengingat, serta visualisasi progres yang disimpan di Firebase; output penelitian berupa aplikasi dan hasil evaluasi kegunaan serta fungsi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - menelaah paper tentang habit tracking, self-regulated learning, dan visualisasi progres melalui Google Scholar dan IEEE Xplore; mengelola referensi dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - mengumpulkan kebutuhan melalui kuesioner Google Forms kepada mahasiswa, menyusun user stories, skema data kebiasaan, dan data uji anonim menggunakan Google Sheets dan Firebase Emulator Suite. Tahap 3: Development (4 minggu) - membangun aplikasi dengan Flutter dan Dart; menerapkan Firebase Authentication, Cloud Firestore, dan Firebase Cloud Messaging; membuat grafik progres menggunakan fl_chart. Tahap 4: Testing (2 minggu) - melakukan unit test dengan flutter_test, widget test, integration test, uji aturan keamanan Firestore, dan usability testing berbasis tugas kepada mahasiswa. Tahap 5: Dokumentasi (1 minggu) - menyusun dokumentasi kebutuhan, rancangan UML, panduan penggunaan, hasil pengujian, dan laporan dengan diagrams.net, Google Docs, serta GitHub. Durasi kalender total 16 minggu (4 bulan): 11 minggu untuk tahapan inti dan 5 minggu untuk penyusunan proposal, konsultasi, rekrutmen responden, serta revisi dan perbaikan hasil evaluasi.\",\"keywords\":[\"Student Study Habits\",\"Habit Tracking Application\",\"Self-Regulated Learning\",\"Mobile Application Usability\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Student Study Habits, Habit Tracking Application, Self-Regulated Learning, Mobile Application Usability' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Student Study Habits+Habit Tracking Application+Self-Regulated Learning+Mobile Application Usability\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Student Study Habits+Habit Tracking Application+Self-Regulated Learning+Mobile Application Usability\"}]},{\"judul\":\"Aplikasi Pengingat Belajar Adaptif Berbasis Flutter dengan Firebase Cloud Messaging dan Aturan Preferensi Pengguna\",\"deskripsi\":\"Pengingat belajar dengan jadwal tetap dapat kurang sesuai dengan jadwal kuliah dan preferensi mahasiswa sehingga mudah diabaikan. Aplikasi ini menjadwalkan pengingat berdasarkan waktu belajar yang dipilih pengguna dan aturan sederhana dari riwayat responsnya; output penelitian berupa aplikasi, mekanisme penjadwalan pengingat, dan evaluasi ketepatan serta penerimaan pengingat.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - mengkaji paper tentang mobile learning reminders, notification timing, dan user engagement melalui Google Scholar dan ACM Digital Library; mengelola referensi dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - melakukan wawancara singkat atau kuesioner Google Forms untuk memetakan preferensi waktu belajar, menyusun aturan pengingat dan skenario uji, lalu mengolah respons anonim di Google Sheets. Tahap 3: Development (4 minggu) - mengembangkan aplikasi dengan Flutter dan Dart; menyimpan preferensi serta catatan respons di Firebase Authentication dan Cloud Firestore; mengirim notifikasi melalui Firebase Cloud Messaging dan menerapkan aturan penjadwalan berbasis preferensi tanpa machine learning. Tahap 4: Testing (2 minggu) - menguji fungsi penjadwalan dengan skenario batas waktu, menjalankan unit dan widget test menggunakan flutter_test, memeriksa pengiriman notifikasi pada perangkat Android, serta melakukan usability testing kepada mahasiswa. Tahap 5: Dokumentasi (1 minggu) - mendokumentasikan aturan pengingat, rancangan sistem, hasil pengujian, dan panduan aplikasi menggunakan diagrams.net, Google Docs, dan GitHub. Durasi kalender total 16 minggu (4 bulan): 11 minggu untuk tahapan inti dan 5 minggu untuk proposal, koordinasi responden, konsultasi, serta revisi dan perbaikan hasil evaluasi.\",\"keywords\":[\"Mobile Learning Reminders\",\"Notification Timing\",\"Student Engagement\",\"Context-Aware Notifications\",\"Flutter Application\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Mobile Learning Reminders, Notification Timing, Student Engagement, Context-Aware Notifications, Flutter Application' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Mobile Learning Reminders+Notification Timing+Student Engagement+Context-Aware Notifications+Flutter Application\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Mobile Learning Reminders+Notification Timing+Student Engagement+Context-Aware Notifications+Flutter Application\"}]},{\"judul\":\"Pengembangan Aplikasi Pelacak Sesi Belajar dengan Teknik Pomodoro dan Gamifikasi Menggunakan Flutter dan Firebase\",\"deskripsi\":\"Mahasiswa dapat mengalami kesulitan menjaga fokus dan mencatat durasi belajar secara konsisten, sementara pencatatan manual menambah usaha. Aplikasi ini menggabungkan timer Pomodoro, pencatatan sesi belajar, target kebiasaan, dan pencapaian sederhana; output penelitian berupa aplikasi serta evaluasi fungsi, kegunaan, dan persepsi pengguna terhadap fitur gamifikasi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - menelaah paper tentang Pomodoro technique, gamification in education, dan study tracking melalui Google Scholar dan ScienceDirect; mengelola referensi dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - mengumpulkan kebutuhan fitur dan preferensi durasi sesi melalui Google Forms, menyusun aturan timer, target, dan pencapaian, serta membuat data uji di Google Sheets dan Firebase Emulator Suite. Tahap 3: Development (4 minggu) - membangun antarmuka dan logika timer dengan Flutter dan Dart; menyimpan sesi, target, dan pencapaian menggunakan Firebase Authentication dan Cloud Firestore; menambahkan notifikasi lokal dengan flutter_local_notifications. Tahap 4: Testing (2 minggu) - menjalankan unit test untuk logika timer dan pencapaian, widget serta integration test menggunakan flutter_test, uji notifikasi pada perangkat Android, dan usability testing berbasis skenario kepada mahasiswa. Tahap 5: Dokumentasi (1 minggu) - menyusun dokumentasi alur timer, rancangan basis data, panduan pengguna, dan laporan hasil pengujian menggunakan diagrams.net, Google Docs, dan GitHub. Durasi kalender total 16 minggu (4 bulan): 11 minggu untuk tahapan inti dan 5 minggu untuk proposal, persiapan responden, konsultasi, serta revisi dan perbaikan hasil evaluasi.\",\"keywords\":[\"Pomodoro Technique\",\"Gamification in Education\",\"Study Session Tracking\",\"Student Self-Regulation\",\"Mobile Learning Application\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Pomodoro Technique, Gamification in Education, Study Session Tracking, Student Self-Regulation, Mobile Learning Application' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Pomodoro Technique+Gamification in Education+Study Session Tracking+Student Self-Regulation+Mobile Learning Application\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Pomodoro Technique+Gamification in Education+Study Session Tracking+Student Self-Regulation+Mobile Learning Application\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

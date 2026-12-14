@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:10:52+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 35,
+    "profile_id": "p05-nlp",
+    "repeat": 4,
+    "started_at": "2026-12-14T09:10:34+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Pemrosesan Bahasa Alami. Minat: analisis sentimen ulasan aplikasi berbahasa Indonesia. Kompetensi: Python, scikit-learn, dasar transformer."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 18008.4,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Perbandingan TF-IDF-SVM dan IndoBERT untuk Analisis Sentimen Ulasan Aplikasi Berbahasa Indonesia\",\"deskripsi\":\"Klasifikasi sentimen ulasan aplikasi sering terkendala variasi bahasa informal, singkatan, dan kata tidak baku. Penelitian membandingkan pendekatan TF-IDF dengan SVM dan fine-tuning IndoBERT; outputnya berupa model terbaik, evaluasi kinerja, dan analisis kesalahan klasifikasi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Telaah paper tentang analisis sentimen bahasa Indonesia, TF-IDF, SVM, dan IndoBERT; catat perbandingan metode menggunakan Google Scholar, Zotero, dan spreadsheet.\\nTahap 2: Persiapan Data (2 minggu) - Kumpulkan ulasan aplikasi dari Google Play menggunakan google-play-scraper atau dataset publik; bersihkan duplikasi dengan pandas, susun pedoman anotasi, beri label positif/negatif/netral di Doccano, lalu ukur kesepakatan anotator dengan Cohen's kappa.\\nTahap 3: Development (4 minggu) - Bangun baseline TF-IDF dan SVM menggunakan scikit-learn; fine-tune IndoBERT menggunakan Hugging Face Transformers dan PyTorch; kelola eksperimen dengan Google Colab dan simpan kode di GitHub.\\nTahap 4: Testing (2 minggu) - Evaluasi dengan stratified train-validation-test split, accuracy, precision, recall, macro-F1, confusion matrix, dan analisis error; bandingkan hasil kedua pendekatan pada data uji yang sama.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan sumber data, preprocessing, eksperimen, dan hasil dalam laporan; rapikan notebook Python, kode, serta instruksi reproduksi di GitHub. Durasi tahapan penelitian 11 minggu; total kalender 4-6 bulan mencakup penyusunan proposal, konsultasi, revisi, dan persiapan sidang.\",\"keywords\":[\"Indonesian sentiment analysis\",\"IndoBERT\",\"TF-IDF SVM\",\"Google Play reviews\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Indonesian sentiment analysis, IndoBERT, TF-IDF SVM, Google Play reviews' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Indonesian sentiment analysis+IndoBERT+TF-IDF SVM+Google Play reviews\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Indonesian sentiment analysis+IndoBERT+TF-IDF SVM+Google Play reviews\"}]},{\"judul\":\"Klasifikasi Sentimen Berbasis Aspek pada Ulasan Aplikasi Indonesia Menggunakan IndoBERT\",\"deskripsi\":\"Rating keseluruhan tidak menunjukkan aspek aplikasi yang dipuji atau dikeluhkan pengguna, seperti performa, kemudahan penggunaan, dan layanan pelanggan. Penelitian mengidentifikasi aspek dan sentimennya pada ulasan berbahasa Indonesia; outputnya berupa model klasifikasi serta ringkasan sentimen untuk setiap aspek.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari aspect-based sentiment analysis, klasifikasi multi-label, dan model bahasa Indonesia; cari paper melalui Google Scholar dan Semantic Scholar, lalu kelola referensi dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Kumpulkan ulasan publik dengan google-play-scraper; gunakan pandas untuk pembersihan dan pemilihan sampel; tetapkan 4-6 kategori aspek, susun pedoman anotasi, lalu anotasi aspek dan polaritas di Doccano. Hitung Cohen's kappa pada sampel yang dianotasi lebih dari satu orang.\\nTahap 3: Development (4 minggu) - Fine-tune IndoBERT dengan Hugging Face Transformers dan PyTorch untuk prediksi aspek dan sentimen; sebagai pembanding, bangun baseline TF-IDF dengan One-vs-Rest Logistic Regression menggunakan scikit-learn; buat visualisasi ringkasan aspek dengan Matplotlib atau Seaborn.\\nTahap 4: Testing (2 minggu) - Uji pada data yang tidak digunakan saat pelatihan; hitung precision, recall, dan F1-score per aspek serta macro-F1; periksa confusion matrix dan lakukan analisis error pada ulasan yang memuat beberapa aspek.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan definisi aspek, proses anotasi, konfigurasi model, dan hasil; siapkan notebook, skrip evaluasi, serta panduan menjalankan eksperimen di GitHub. Durasi tahapan penelitian 11 minggu; total kalender 4-6 bulan mencakup penyusunan proposal, konsultasi, revisi, dan persiapan sidang.\",\"keywords\":[\"Aspect-based sentiment analysis\",\"Indonesian language\",\"IndoBERT\",\"Aspect extraction\",\"Sentiment classification\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Aspect-based sentiment analysis, Indonesian language, IndoBERT, Aspect extraction, Sentiment classification' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Aspect-based sentiment analysis+Indonesian language+IndoBERT+Aspect extraction+Sentiment classification\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Aspect-based sentiment analysis+Indonesian language+IndoBERT+Aspect extraction+Sentiment classification\"}]},{\"judul\":\"Analisis Sentimen Ulasan Aplikasi Berbahasa Indonesia dengan IndoBERT dan Interpretasi LIME\",\"deskripsi\":\"Model sentimen dapat memberikan prediksi tanpa menjelaskan kata atau frasa yang memengaruhinya, sehingga hasilnya sulit ditinjau oleh pengelola aplikasi. Penelitian mengembangkan klasifikasi sentimen dan menggunakan LIME untuk menjelaskan prediksi pada tingkat ulasan; outputnya berupa model, evaluasi, dan contoh penjelasan prediksi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari klasifikasi sentimen, IndoBERT, explainable AI, dan LIME; telusuri paper di Google Scholar dan Semantic Scholar, lalu kelola referensi menggunakan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Ambil ulasan aplikasi dari dataset publik atau Google Play dengan google-play-scraper; bersihkan dan deduplikasi menggunakan pandas; anotasi label sentimen di Doccano, tetapkan pembagian data yang menjaga proporsi kelas, serta dokumentasikan data yang digunakan.\\nTahap 3: Development (4 minggu) - Bangun baseline TF-IDF dan Logistic Regression memakai scikit-learn; fine-tune IndoBERT menggunakan Hugging Face Transformers dan PyTorch; terapkan LIME dengan lime untuk menghasilkan penjelasan lokal, lalu visualisasikan kata pendukung dan penyangkal prediksi menggunakan Matplotlib.\\nTahap 4: Testing (2 minggu) - Evaluasi klasifikasi dengan macro-F1, precision, recall, dan confusion matrix; periksa penjelasan LIME pada sampel benar dan salah, serta uji kestabilan penjelasan melalui beberapa pengaturan jumlah fitur dan pengulangan eksperimen.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan data, pelatihan, evaluasi, keterbatasan LIME, dan contoh interpretasi; rapikan notebook serta kode reproduksi di GitHub. Durasi tahapan penelitian 11 minggu; total kalender 4-6 bulan mencakup penyusunan proposal, konsultasi, revisi, dan persiapan sidang.\",\"keywords\":[\"Explainable sentiment analysis\",\"IndoBERT\",\"LIME\",\"Indonesian app reviews\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Explainable sentiment analysis, IndoBERT, LIME, Indonesian app reviews' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Explainable sentiment analysis+IndoBERT+LIME+Indonesian app reviews\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Explainable sentiment analysis+IndoBERT+LIME+Indonesian app reviews\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

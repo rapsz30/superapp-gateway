@@ -1,0 +1,20 @@
+suite,metric,n,median,q1,q3,iqr,p95,min,max
+smoke-s1 (s1a-healthz),k6_p50_ms (across runs),3,0.476,0.476,0.481,0.005,0.485,0.476,0.486
+smoke-s1 (s1a-healthz),k6_p95_ms (across runs),3,0.646,0.645,0.697,0.052,0.738,0.644,0.748
+smoke-s1 (s1b-gw-tracks),k6_p50_ms (across runs),3,10.01,9.328,10.623,1.295,11.113,8.647,11.236
+smoke-s1 (s1b-gw-tracks),k6_p95_ms (across runs),3,435.87,264.908,495.18,230.271,542.627,93.946,554.489
+smoke-s1 (s1c-direct-tracks),k6_p50_ms (across runs),3,5.89,5.831,7.1,1.269,8.068,5.771,8.31
+smoke-s1 (s1c-direct-tracks),k6_p95_ms (across runs),3,247.149,172.344,537.794,365.45,770.31,97.539,828.439
+smoke-s1-clean (s1a-healthz),k6_p50_ms (across runs),5,0.404,0.401,0.478,0.077,0.697,0.399,0.752
+smoke-s1-clean (s1a-healthz),k6_p95_ms (across runs),5,0.723,0.698,0.797,0.099,1.493,0.633,1.667
+smoke-s1-clean (s1b-gw-tracks),k6_p50_ms (across runs),5,7.494,6.812,13.435,6.623,916.759,6.56,1142.589
+smoke-s1-clean (s1b-gw-tracks),k6_p95_ms (across runs),5,1609.576,713.524,1737.401,1023.877,2503.649,452.606,2695.211
+smoke-s1-clean (s1c-direct-tracks),k6_p50_ms (across runs),5,667.916,4.72,719.955,715.235,1615.07,4.69,1838.848
+smoke-s1-clean (s1c-direct-tracks),k6_p95_ms (across runs),5,2375.184,617.341,2522.39,1905.049,4923.434,12.041,5523.695
+judul-contract,latency_ms,50,19289.95,17841.15,22859.275,5018.125,26603.265,16137.7,28754.1
+microcred-contract,submit_to_completed_ms,30,13397.5,12420.75,13996.75,1576.0,19769.5,5123.0,25438.0
+microcred-contract,server_processing_duration_ms,30,21.0,20.0,24.75,4.75,50.45,18.0,83.0
+matkul-contract,latency_ms,5,13925.72,12308.67,14004.22,1695.55,14921.06,12261.95,15150.27
+fault-llm (judul),fault_latency_ms,6,9343.42,375.772,48469.355,48093.582,59801.635,25.27,60125.11
+fault-llm (matkul),fault_latency_ms,6,1353.005,403.58,13356.297,12952.717,94409.072,40.34,120094.61
+fault-llm (microcred),fault_latency_ms,6,16744.84,9777.403,55725.795,45948.393,213264.345,6158.78,261492.14

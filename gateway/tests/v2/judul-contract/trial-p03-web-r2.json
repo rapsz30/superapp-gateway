@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:02:30+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 13,
+    "profile_id": "p03-web",
+    "repeat": 2,
+    "started_at": "2026-12-14T09:02:12+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Pengembangan Web. Minat: sistem informasi akademik berbasis web untuk program studi. Kompetensi: JavaScript, React, Node.js, PostgreSQL."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 17839.0,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Pengembangan Sistem Informasi Perencanaan dan Validasi Jadwal Kuliah Program Studi Berbasis React, Node.js, dan PostgreSQL\",\"deskripsi\":\"Penyusunan jadwal kuliah program studi berisiko menimbulkan bentrok dosen, ruang, dan waktu, serta sering memerlukan pemeriksaan manual. Sistem web ini membantu pengelola menyusun jadwal dan mendeteksi konflik berdasarkan aturan yang ditentukan; output-nya berupa aplikasi pengelolaan jadwal dan laporan konflik yang dapat diuji oleh pengguna program studi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Telaah paper tentang academic timetabling dan conflict detection melalui Google Scholar; kelola referensi dengan Zotero dan susun matriks perbandingan di Google Sheets.\\nTahap 2: Persiapan Data (2 minggu) - Wawancarai pengelola jadwal, dokumentasikan aturan penjadwalan, lalu siapkan data mata kuliah, dosen, ruang, dan slot waktu dalam CSV; validasi struktur data dengan Python dan pandas.\\nTahap 3: Development (4 minggu) - Rancang skema relasional dan constraint dengan PostgreSQL; bangun REST API menggunakan Node.js dan Express, antarmuka menggunakan React, serta deteksi konflik berbasis aturan aplikasi; kelola kode dengan GitHub.\\nTahap 4: Testing (2 minggu) - Lakukan unit testing API dengan Jest, integration testing endpoint dengan Supertest, pengujian skenario konflik jadwal, dan user acceptance testing bersama pengelola menggunakan checklist.\\nTahap 5: Dokumentasi (1 minggu) - Susun dokumentasi kebutuhan, desain basis data, panduan pengguna, dan laporan pengujian dengan diagrams.net, Markdown, dan Google Docs.\\nTotal rencana 16 minggu (sekitar 4 bulan): 11 minggu untuk tahapan inti dan 5 minggu untuk persetujuan proposal, koordinasi pengguna, revisi berdasarkan umpan balik, serta persiapan seminar dan serah terima.\",\"keywords\":[\"academic timetabling\",\"course scheduling\",\"constraint-based scheduling\",\"web-based information system\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'academic timetabling, course scheduling, constraint-based scheduling, web-based information system' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=academic timetabling+course scheduling+constraint-based scheduling+web-based information system\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=academic timetabling+course scheduling+constraint-based scheduling+web-based information system\"}]},{\"judul\":\"Sistem Informasi Bimbingan Tugas Akhir dan Pemantauan Progres Mahasiswa Berbasis React, Node.js, dan PostgreSQL\",\"deskripsi\":\"Progres bimbingan tugas akhir sering tersebar di pesan dan dokumen terpisah sehingga riwayat konsultasi, revisi, dan tenggat sulit dipantau. Sistem ini menyediakan pencatatan bimbingan, unggah dokumen, komentar revisi, dan pemantauan status; output-nya berupa aplikasi web untuk mahasiswa, dosen pembimbing, dan pengelola program studi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Telaah paper tentang thesis supervision systems, project tracking, dan student information systems melalui Google Scholar atau IEEE Xplore; kelola sitasi dengan Zotero dan catat temuan di Google Sheets.\\nTahap 2: Persiapan Data (2 minggu) - Wawancarai mahasiswa, dosen, dan koordinator tugas akhir; petakan alur bimbingan dan status progres, lalu siapkan data contoh yang dianonimkan menggunakan Python dan pandas.\\nTahap 3: Development (4 minggu) - Buat skema pengguna, tugas akhir, sesi bimbingan, komentar, dan berkas di PostgreSQL; implementasikan autentikasi dan REST API dengan Node.js dan Express, antarmuka per peran dengan React, serta penyimpanan berkas lokal untuk prototipe; gunakan GitHub untuk version control.\\nTahap 4: Testing (2 minggu) - Jalankan unit testing dengan Jest, integration testing API dengan Supertest, uji hak akses tiap peran dan alur unggah-revisi, lalu lakukan usability testing dan user acceptance testing dengan skenario tugas.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan kebutuhan, diagram alur, skema basis data, API, panduan pengguna, dan hasil uji menggunakan diagrams.net, Markdown, dan Google Docs.\\nTotal rencana 16 minggu (sekitar 4 bulan): 11 minggu untuk tahapan inti dan 5 minggu untuk persetujuan proposal, koordinasi partisipan, perbaikan dari hasil evaluasi, serta persiapan seminar dan serah terima.\",\"keywords\":[\"thesis supervision system\",\"student progress tracking\",\"academic information system\",\"web application\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'thesis supervision system, student progress tracking, academic information system, web application' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=thesis supervision system+student progress tracking+academic information system+web application\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=thesis supervision system+student progress tracking+academic information system+web application\"}]},{\"judul\":\"Sistem Informasi Penasihat Akademik dengan Peringatan Dini Berbasis Aturan Menggunakan React, Node.js, dan PostgreSQL\",\"deskripsi\":\"Penasihat akademik dapat kesulitan mengidentifikasi mahasiswa yang memerlukan tindak lanjut ketika informasi nilai, beban studi, dan konsultasi tidak tersaji secara terpadu. Sistem ini merangkum indikator akademik dan memberi peringatan berdasarkan aturan yang transparan, bukan prediksi otomatis; output-nya berupa dashboard pemantauan dan daftar tindak lanjut yang dapat digunakan penasihat akademik.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Telaah paper tentang academic advising, student support, dan rule-based early warning melalui Google Scholar atau IEEE Xplore; gunakan Zotero untuk referensi dan Google Sheets untuk matriks indikator serta aturan.\\nTahap 2: Persiapan Data (2 minggu) - Wawancarai penasihat akademik untuk menyepakati indikator dan ambang aturan; siapkan data akademik sintetis atau data nyata yang telah dianonimkan, kemudian cek kelengkapan dan konsistensinya dengan Python dan pandas.\\nTahap 3: Development (4 minggu) - Rancang tabel mahasiswa, semester, nilai, konsultasi, dan tindak lanjut di PostgreSQL; bangun REST API dengan Node.js dan Express serta dashboard React; implementasikan aturan peringatan yang dapat dikonfigurasi, pembatasan akses berbasis peran, dan pencatatan aktivitas; kelola kode dengan GitHub.\\nTahap 4: Testing (2 minggu) - Uji aturan menggunakan kasus uji positif dan negatif yang disepakati penasihat, lakukan unit testing dengan Jest dan integration testing dengan Supertest, serta evaluasi kemudahan penggunaan dan penerimaan pengguna melalui usability testing dan user acceptance testing.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan definisi indikator, aturan peringatan, batasan penggunaan data, desain sistem, panduan pengguna, dan hasil pengujian menggunakan diagrams.net, Markdown, dan Google Docs.\\nTotal rencana 16 minggu (sekitar 4 bulan): 11 minggu untuk tahapan inti dan 5 minggu untuk persetujuan proposal, validasi aturan bersama pemangku kepentingan, revisi hasil evaluasi, serta persiapan seminar dan serah terima.\",\"keywords\":[\"academic advising\",\"early warning system\",\"student support system\",\"rule-based system\",\"student information system\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'academic advising, early warning system, student support system, rule-based system, student information system' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=academic advising+early warning system+student support system+rule-based system+student information system\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=academic advising+early warning system+student support system+rule-based system+student information system\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:07:50+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 27,
+    "profile_id": "p07-mobile",
+    "repeat": 3,
+    "started_at": "2026-12-14T09:07:33+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Aplikasi Mobile. Minat: aplikasi pelacak kebiasaan belajar mahasiswa. Kompetensi: Flutter, Dart, Firebase."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 17634.1,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Rancang Bangun Aplikasi Pelacak Kebiasaan Belajar Mahasiswa Berbasis Flutter dengan Firebase dan Visualisasi Konsistensi Belajar\",\"deskripsi\":\"Mahasiswa sering kesulitan mengetahui konsistensi dan pola kebiasaan belajarnya karena pencatatan aktivitas masih dilakukan secara manual atau tidak teratur. Aplikasi Flutter ini menyediakan pencatatan sesi belajar, target kebiasaan, pengingat, dan visualisasi progres menggunakan Firebase; output penelitian berupa aplikasi mobile dan hasil evaluasi kegunaan.\",\"metodologi\":\"Durasi total 4 bulan: 11 minggu tahapan inti dan 5 minggu untuk persiapan proposal, rekrutmen partisipan, revisi, serta persiapan sidang.\\n- Tahap 1: Literature Review (2 minggu) - mencari paper tentang habit tracking, self-regulated learning, dan usability di Google Scholar serta IEEE Xplore; mengelola referensi dengan Zotero; merangkum temuan dalam matriks literatur menggunakan Google Sheets.\\n- Tahap 2: Persiapan Data (2 minggu) - menyusun kebutuhan fitur melalui wawancara singkat dengan 5–8 mahasiswa; membuat skema data pengguna, kebiasaan, dan sesi belajar di Firebase Firestore; menyiapkan data uji sintetis menggunakan Python dan spreadsheet, serta formulir persetujuan partisipan di Google Forms.\\n- Tahap 3: Development (4 minggu) - membangun antarmuka dan navigasi dengan Flutter dan Dart; menerapkan autentikasi Firebase Authentication, penyimpanan Firestore, pengingat lokal dengan flutter_local_notifications, serta grafik progres dengan fl_chart; mengelola kode menggunakan Git dan GitHub.\\n- Tahap 4: Testing (2 minggu) - menjalankan unit test dan widget test dengan flutter_test, integration test dengan integration_test, pengujian aturan Firestore melalui Firebase Emulator Suite, serta uji kegunaan dengan System Usability Scale (SUS) pada 10–15 mahasiswa; menghitung skor SUS menggunakan Python.\\n- Tahap 5: Dokumentasi (1 minggu) - menyusun dokumentasi kebutuhan, desain, skema Firestore, hasil pengujian, dan panduan penggunaan di Google Docs; melengkapi diagram menggunakan draw.io dan merapikan repositori GitHub.\",\"keywords\":[\"study habit tracking\",\"self-regulated learning\",\"mobile learning application\",\"habit formation\",\"usability evaluation\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'study habit tracking, self-regulated learning, mobile learning application, habit formation, usability evaluation' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=study habit tracking+self-regulated learning+mobile learning application+habit formation+usability evaluation\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=study habit tracking+self-regulated learning+mobile learning application+habit formation+usability evaluation\"}]},{\"judul\":\"Pengembangan Aplikasi Flutter dengan Firebase untuk Pengingat Adaptif dan Evaluasi Kepatuhan Kebiasaan Belajar Mahasiswa\",\"deskripsi\":\"Pengingat belajar dengan jadwal tetap kurang sesuai ketika jadwal kuliah dan waktu luang mahasiswa berubah-ubah, sehingga target belajar sering terlewat. Aplikasi ini memungkinkan mahasiswa mengatur preferensi waktu dan menerima pengingat yang dapat disesuaikan secara manual berdasarkan riwayat aktivitas; outputnya berupa aplikasi dan evaluasi perubahan kepatuhan terhadap target belajar dalam uji coba terbatas.\",\"metodologi\":\"Durasi total 4 bulan: 11 minggu tahapan inti dan 5 minggu untuk persiapan proposal, rekrutmen partisipan, revisi, serta persiapan sidang.\\n- Tahap 1: Literature Review (2 minggu) - menelusuri penelitian tentang reminder systems, notification timing, dan study habit pada Google Scholar serta ACM Digital Library; mengelola paper di Zotero; menyusun perbandingan fitur dan metode evaluasi di Google Sheets.\\n- Tahap 2: Persiapan Data (2 minggu) - mengumpulkan kebutuhan jadwal dan preferensi pengingat melalui wawancara dengan 5–8 mahasiswa; menentukan skema Firestore untuk target, jadwal, preferensi, dan status pengingat; membuat data uji sintetis dengan Python serta menyiapkan protokol uji coba dan persetujuan partisipan di Google Forms.\\n- Tahap 3: Development (4 minggu) - membuat aplikasi dengan Flutter dan Dart; menggunakan Firebase Authentication dan Cloud Firestore; menjadwalkan notifikasi lokal melalui flutter_local_notifications; menerapkan aturan penyesuaian pengingat berbasis preferensi pengguna dan riwayat pencatatan, tanpa model machine learning; menyimpan kode di GitHub.\\n- Tahap 4: Testing (2 minggu) - melakukan unit dan widget test dengan flutter_test, integration test dengan integration_test, serta pengujian notifikasi pada beberapa versi Android; menjalankan uji coba 2 minggu pada 10–15 mahasiswa dan membandingkan persentase target yang tercatat sebelum dan selama penggunaan menggunakan Python, disertai kuesioner SUS.\\n- Tahap 5: Dokumentasi (1 minggu) - mendokumentasikan aturan pengingat, desain aplikasi, struktur Firestore, prosedur uji coba, dan hasil analisis di Google Docs; membuat diagram alur dengan draw.io dan menyimpan panduan implementasi di GitHub.\",\"keywords\":[\"mobile notification\",\"study habit\",\"adaptive reminders\",\"student engagement\",\"behavior change\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'mobile notification, study habit, adaptive reminders, student engagement, behavior change' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=mobile notification+study habit+adaptive reminders+student engagement+behavior change\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=mobile notification+study habit+adaptive reminders+student engagement+behavior change\"}]},{\"judul\":\"Rancang Bangun Aplikasi Flutter untuk Pelacakan Sesi Belajar dan Analisis Pola Kebiasaan Mahasiswa Menggunakan Firebase\",\"deskripsi\":\"Mahasiswa kerap mencatat durasi belajar tanpa memperoleh gambaran kapan mereka paling konsisten atau apakah target durasi tercapai. Aplikasi ini menggabungkan timer sesi belajar, pencatatan mata kuliah, target mingguan, dan ringkasan pola aktivitas dari data Firebase; output penelitian berupa aplikasi beserta evaluasi akurasi pencatatan dan kegunaannya.\",\"metodologi\":\"Durasi total 4 bulan: 11 minggu tahapan inti dan 5 minggu untuk persiapan proposal, rekrutmen partisipan, revisi, serta persiapan sidang.\\n- Tahap 1: Literature Review (2 minggu) - mencari paper tentang time tracking, learning analytics, dan mobile study applications pada Google Scholar serta ScienceDirect; mengatur referensi dengan Zotero; merangkum indikator dan teknik visualisasi yang relevan di Google Sheets.\\n- Tahap 2: Persiapan Data (2 minggu) - menetapkan atribut data sesi belajar melalui diskusi dengan 5–8 mahasiswa; merancang koleksi Firestore untuk sesi, mata kuliah, dan target mingguan; membuat data uji sintetis dan skrip pemeriksaan ringkasan statistik menggunakan Python dan pandas; menyiapkan formulir persetujuan di Google Forms.\\n- Tahap 3: Development (4 minggu) - mengembangkan timer, pencatatan sesi, target mingguan, dan ringkasan dalam Flutter dan Dart; menyimpan data melalui Firebase Authentication dan Cloud Firestore; menampilkan grafik durasi serta frekuensi menggunakan fl_chart; menggunakan Git dan GitHub untuk version control.\\n- Tahap 4: Testing (2 minggu) - memeriksa perhitungan durasi dan agregasi data dengan unit test flutter_test; menguji alur aplikasi dengan integration_test dan Firebase Emulator Suite; melakukan uji coba pada 10–15 mahasiswa, membandingkan catatan manual dan hasil aplikasi pada sampel sesi, serta mengevaluasi kegunaan dengan SUS; menganalisis data menggunakan Python dan pandas.\\n- Tahap 5: Dokumentasi (1 minggu) - menyusun spesifikasi fitur, rancangan basis data, test case, hasil uji coba, dan panduan pengguna di Google Docs; membuat diagram arsitektur dengan draw.io serta menyiapkan README dan kode sumber di GitHub.\",\"keywords\":[\"learning analytics\",\"study time tracking\",\"mobile learning\",\"student study patterns\",\"self-monitoring\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'learning analytics, study time tracking, mobile learning, student study patterns, self-monitoring' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=learning analytics+study time tracking+mobile learning+student study patterns+self-monitoring\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=learning analytics+study time tracking+mobile learning+student study patterns+self-monitoring\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

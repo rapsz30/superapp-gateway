@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:03:48+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 16,
+    "profile_id": "p06-data",
+    "repeat": 2,
+    "started_at": "2026-12-14T09:03:24+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Data Engineering. Minat: pipeline data penjualan UMKM untuk dashboard keputusan. Kompetensi: SQL, Python, Apache Airflow, visualisasi data."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 24405.4,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Perancangan Pipeline ETL Penjualan UMKM Berbasis Apache Airflow, PostgreSQL, dan Metabase\",\"deskripsi\":\"Data penjualan UMKM yang tersebar di file CSV atau spreadsheet sering sulit diperbarui dan dibandingkan secara konsisten. Penelitian ini membangun pipeline ETL terjadwal untuk membersihkan dan memuat data ke PostgreSQL, lalu menyajikan dashboard Metabase berisi tren penjualan, produk terlaris, dan performa periode tertentu.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian tentang ETL, data warehouse, dan dashboard UMKM melalui Google Scholar; kelola referensi dengan Zotero dan susun kebutuhan menggunakan draw.io. Tahap 2: Persiapan Data (2 minggu) - Inventarisasi file CSV/Excel dari UMKM, analisis skema dan kualitas data dengan Python, pandas, dan Jupyter Notebook; definisikan aturan pembersihan serta skema tabel PostgreSQL. Tahap 3: Development (4 minggu) - Bangun DAG ETL terjadwal menggunakan Apache Airflow dan Python, transformasi dengan pandas/SQL, simpan data bersih di PostgreSQL, dan buat dashboard dengan Metabase. Tahap 4: Testing (2 minggu) - Lakukan unit testing transformasi dengan pytest, uji integrasi DAG dan basis data, rekonsiliasi jumlah/nilai transaksi dengan sumber, serta uji penerimaan pengguna menggunakan skenario tugas. Tahap 5: Dokumentasi (1 minggu) - Susun dokumentasi arsitektur, DAG, kamus data, panduan instalasi, dan panduan penggunaan; gunakan Markdown dan diagrams.net. Durasi keseluruhan direncanakan 4 bulan: 11 minggu tahapan inti ditambah waktu untuk perizinan data, validasi kebutuhan, perbaikan berdasarkan umpan balik, dan presentasi hasil.\",\"keywords\":[\"ETL pipeline\",\"SME sales analytics\",\"Apache Airflow\",\"data warehouse\",\"business intelligence dashboard\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'ETL pipeline, SME sales analytics, Apache Airflow, data warehouse, business intelligence dashboard' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=ETL pipeline+SME sales analytics+Apache Airflow+data warehouse+business intelligence dashboard\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=ETL pipeline+SME sales analytics+Apache Airflow+data warehouse+business intelligence dashboard\"}]},{\"judul\":\"Implementasi Data Quality Monitoring pada Pipeline Penjualan UMKM Menggunakan Apache Airflow, Great Expectations, dan PostgreSQL\",\"deskripsi\":\"Kesalahan seperti transaksi duplikat, tanggal tidak valid, atau nilai penjualan kosong dapat membuat dashboard keputusan menjadi menyesatkan. Penelitian ini mengintegrasikan pemeriksaan kualitas data ke pipeline penjualan dan menyediakan ringkasan hasil validasi agar pemilik UMKM dapat mengetahui masalah data sebelum menggunakannya untuk mengambil keputusan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari praktik data quality, data validation, dan monitoring pipeline melalui Google Scholar; kelola referensi dengan Zotero dan petakan dimensi kualitas data menggunakan draw.io. Tahap 2: Persiapan Data (2 minggu) - Kumpulkan sampel data transaksi CSV/Excel, profilkan kelengkapan, keunikan, validitas, dan konsistensinya dengan Python, pandas, serta Jupyter Notebook; dokumentasikan aturan bisnis bersama pemilik UMKM. Tahap 3: Development (4 minggu) - Bangun pipeline dengan Apache Airflow, Python, dan PostgreSQL; implementasikan aturan validasi menggunakan Great Expectations, simpan hasil pemeriksaan, dan tampilkan status serta tren kualitas data melalui Metabase. Tahap 4: Testing (2 minggu) - Uji aturan dengan data valid dan data yang sengaja diberi anomali, lakukan unit testing dengan pytest, uji integrasi DAG, dan ukur precision/recall deteksi anomali berdasarkan label hasil verifikasi manual. Tahap 5: Dokumentasi (1 minggu) - Dokumentasikan aturan kualitas, konfigurasi ekspektasi, prosedur penanganan kegagalan, arsitektur, dan panduan pengguna dalam Markdown serta diagrams.net. Durasi keseluruhan direncanakan 4 bulan: 11 minggu tahapan inti ditambah waktu untuk memperoleh data, menyepakati aturan bisnis, melakukan uji coba bersama pengguna, dan menyempurnakan sistem.\",\"keywords\":[\"data quality monitoring\",\"data validation\",\"Apache Airflow\",\"Great Expectations\",\"sales data pipeline\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'data quality monitoring, data validation, Apache Airflow, Great Expectations, sales data pipeline' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=data quality monitoring+data validation+Apache Airflow+Great Expectations+sales data pipeline\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=data quality monitoring+data validation+Apache Airflow+Great Expectations+sales data pipeline\"}]},{\"judul\":\"Pengembangan Data Mart Penjualan dan Persediaan UMKM dengan PostgreSQL, Apache Airflow, dan Apache Superset\",\"deskripsi\":\"Data penjualan dan persediaan yang tidak terhubung menyulitkan UMKM memahami produk yang laku, stok yang berisiko habis, dan nilai persediaan. Penelitian ini mengintegrasikan kedua sumber ke dalam data mart berbasis PostgreSQL melalui pipeline Airflow dan menghasilkan dashboard Superset untuk analisis penjualan, perputaran stok, serta kebutuhan pengadaan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau literatur tentang data mart, pemodelan dimensional, analisis persediaan, dan business intelligence melalui Google Scholar; simpan referensi di Zotero dan buat rancangan awal dengan draw.io. Tahap 2: Persiapan Data (2 minggu) - Kumpulkan data penjualan dan stok dari CSV/Excel atau ekspor aplikasi kasir, profilkan struktur dan kualitasnya dengan Python, pandas, serta Jupyter Notebook; tetapkan definisi metrik bersama pengguna. Tahap 3: Development (4 minggu) - Rancang skema star schema di PostgreSQL, bangun proses ekstraksi dan transformasi dengan Python dan Apache Airflow, lalu buat dashboard Apache Superset untuk tren penjualan, stok menipis, dan perputaran persediaan. Tahap 4: Testing (2 minggu) - Jalankan unit testing transformasi dengan pytest, pengujian integrasi pipeline, rekonsiliasi hasil agregasi dengan laporan sumber, serta usability testing berbasis skenario dengan calon pengguna. Tahap 5: Dokumentasi (1 minggu) - Susun dokumentasi model data, definisi KPI, konfigurasi DAG, hasil pengujian, dan petunjuk menjalankan dashboard menggunakan Markdown dan diagrams.net. Durasi keseluruhan direncanakan 4 bulan: 11 minggu tahapan inti ditambah waktu untuk penyelarasan data, konfirmasi KPI, uji coba dashboard, revisi, dan penyusunan laporan akhir.\",\"keywords\":[\"sales and inventory analytics\",\"dimensional data modeling\",\"data mart\",\"Apache Airflow\",\"dashboard usability\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'sales and inventory analytics, dimensional data modeling, data mart, Apache Airflow, dashboard usability' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=sales and inventory analytics+dimensional data modeling+data mart+Apache Airflow+dashboard usability\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=sales and inventory analytics+dimensional data modeling+data mart+Apache Airflow+dashboard usability\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

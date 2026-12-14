@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:04:12+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 17,
+    "profile_id": "p07-mobile",
+    "repeat": 2,
+    "started_at": "2026-12-14T09:03:50+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Aplikasi Mobile. Minat: aplikasi pelacak kebiasaan belajar mahasiswa. Kompetensi: Flutter, Dart, Firebase."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 21279.7,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Pengembangan Aplikasi Pelacak Kebiasaan Belajar dengan Target Harian dan Teknik Pomodoro Menggunakan Flutter, Dart, dan Firebase\",\"deskripsi\":\"Mahasiswa sering kesulitan menjaga konsistensi belajar dan mengetahui apakah target belajar hariannya tercapai. Aplikasi ini menggabungkan pencatatan sesi belajar, target harian, dan timer Pomodoro, lalu menyimpan riwayat serta menampilkan ringkasan progres melalui Firebase. Output penelitian berupa aplikasi Android dan evaluasi fungsionalitas serta kemudahan penggunaannya.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Mengkaji paper tentang study habit tracking, Pomodoro, dan usability aplikasi pendidikan melalui Google Scholar, IEEE Xplore, dan ACM Digital Library; mengelola referensi dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - Menyusun kebutuhan fitur, skenario penggunaan, kuesioner, dan skema data sesi belajar; membuat prototipe alur dengan Figma dan menyiapkan formulir uji coba dengan Google Forms. Tahap 3: Development (4 minggu) - Membangun aplikasi dengan Flutter dan Dart; menggunakan Firebase Authentication untuk akun, Cloud Firestore untuk target dan riwayat belajar, serta Firebase Cloud Messaging untuk pengingat; mengelola kode dengan GitHub. Tahap 4: Testing (2 minggu) - Melakukan unit testing dengan flutter_test, integration testing dengan integration_test, pengujian fungsional berbasis skenario, serta usability testing pada mahasiswa dan analisis kuesioner dengan Google Sheets. Tahap 5: Dokumentasi (1 minggu) - Menyusun dokumentasi instalasi, panduan pengguna, hasil pengujian, dan laporan penelitian menggunakan Microsoft Word atau Google Docs. Durasi keseluruhan direncanakan 4 bulan, termasuk 5 minggu untuk konsultasi, revisi kebutuhan, uji coba tambahan, dan penyempurnaan aplikasi di luar tahapan inti.\",\"keywords\":[\"Study Habit Tracking\",\"Pomodoro Technique\",\"Mobile Learning\",\"Flutter\",\"Usability Testing\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Study Habit Tracking, Pomodoro Technique, Mobile Learning, Flutter, Usability Testing' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Study Habit Tracking+Pomodoro Technique+Mobile Learning+Flutter+Usability Testing\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Study Habit Tracking+Pomodoro Technique+Mobile Learning+Flutter+Usability Testing\"}]},{\"judul\":\"Pengembangan Aplikasi Pengingat Belajar Adaptif Berbasis Aturan dari Riwayat Aktivitas Menggunakan Flutter, Dart, dan Firebase\",\"deskripsi\":\"Pengingat belajar yang dikirim pada waktu yang tidak sesuai dengan rutinitas mahasiswa dapat diabaikan dan kurang efektif. Aplikasi ini mencatat waktu serta frekuensi belajar, lalu menerapkan aturan sederhana untuk menyarankan jadwal pengingat berdasarkan pola aktivitas pengguna. Output penelitian berupa aplikasi mobile dengan rekomendasi jadwal yang dapat dikonfigurasi dan hasil evaluasi ketepatan serta penerimaan pengingat.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Mengkaji penelitian tentang mobile learning reminders, notification timing, dan habit formation melalui Google Scholar, IEEE Xplore, dan ScienceDirect; mengelola paper dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - Merancang aturan rekomendasi, menyusun skenario aktivitas dan kuesioner, serta membuat skema data waktu belajar; menggunakan Google Forms untuk kebutuhan awal dan Python dengan pandas untuk memeriksa data uji coba anonim atau sintetis. Tahap 3: Development (4 minggu) - Mengembangkan antarmuka dengan Flutter dan Dart, menyimpan aktivitas serta preferensi di Firebase Cloud Firestore, mengelola akun dengan Firebase Authentication, dan mengirim notifikasi melalui Firebase Cloud Messaging; menerapkan aturan rekomendasi berbasis ambang frekuensi dan rentang waktu. Tahap 4: Testing (2 minggu) - Menjalankan unit testing aturan dengan flutter_test, integration testing dengan integration_test, pengujian notifikasi pada perangkat Android, dan usability testing; menghitung tingkat pengiriman tepat waktu serta respons pengguna menggunakan Python dan pandas. Tahap 5: Dokumentasi (1 minggu) - Mendokumentasikan aturan rekomendasi, rancangan basis data, prosedur pengujian, panduan aplikasi, dan laporan penelitian dengan diagram draw.io serta Microsoft Word atau Google Docs. Durasi keseluruhan direncanakan 4 bulan, termasuk 5 minggu untuk konsultasi, revisi aturan, uji coba tambahan, dan penyempurnaan aplikasi di luar tahapan inti.\",\"keywords\":[\"Adaptive Notifications\",\"Study Habits\",\"Mobile Learning\",\"Rule-Based Recommendation\",\"Notification Timing\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Adaptive Notifications, Study Habits, Mobile Learning, Rule-Based Recommendation, Notification Timing' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Adaptive Notifications+Study Habits+Mobile Learning+Rule-Based Recommendation+Notification Timing\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Adaptive Notifications+Study Habits+Mobile Learning+Rule-Based Recommendation+Notification Timing\"}]},{\"judul\":\"Pengembangan Aplikasi Gamifikasi Pelacak Konsistensi Belajar dengan Streak dan Lencana Menggunakan Flutter, Dart, dan Firebase\",\"deskripsi\":\"Mahasiswa dapat kehilangan motivasi ketika progres belajar tidak terlihat atau pencapaian rutinnya tidak mendapatkan umpan balik. Aplikasi ini mencatat kebiasaan belajar dan memberikan streak serta lencana berdasarkan aturan pencapaian yang transparan. Output penelitian berupa aplikasi pelacak progres dan gamifikasi, disertai evaluasi terhadap keterlibatan serta kemudahan penggunaan oleh mahasiswa.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Menelaah paper tentang gamification in education, streak mechanics, dan habit formation melalui Google Scholar, IEEE Xplore, dan ACM Digital Library; mengatur referensi menggunakan Zotero. Tahap 2: Persiapan Data (2 minggu) - Menetapkan indikator konsistensi, aturan streak dan lencana, skenario uji, serta pertanyaan kuesioner; membuat desain awal di Figma dan mengelola data kebutuhan responden melalui Google Forms. Tahap 3: Development (4 minggu) - Membangun aplikasi dengan Flutter dan Dart; menyimpan aktivitas, poin, streak, dan lencana di Firebase Cloud Firestore; menggunakan Firebase Authentication untuk akun dan Firebase Analytics untuk mencatat interaksi yang disetujui pengguna; menyimpan kode di GitHub. Tahap 4: Testing (2 minggu) - Melakukan unit testing perhitungan streak dengan flutter_test, integration testing dengan integration_test, pengujian fungsional berbasis kasus batas seperti hari tanpa aktivitas, serta usability testing; merangkum hasil kuesioner menggunakan Google Sheets atau Python dengan pandas. Tahap 5: Dokumentasi (1 minggu) - Menyusun spesifikasi aturan gamifikasi, panduan penggunaan, dokumentasi teknis, hasil pengujian, dan laporan penelitian menggunakan draw.io serta Microsoft Word atau Google Docs. Durasi keseluruhan direncanakan 4 bulan, termasuk 5 minggu untuk konsultasi, revisi mekanisme gamifikasi, uji coba tambahan, dan penyempurnaan aplikasi di luar tahapan inti.\",\"keywords\":[\"Educational Gamification\",\"Study Habit Tracking\",\"Streak Mechanics\",\"Student Engagement\",\"Mobile Application\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Educational Gamification, Study Habit Tracking, Streak Mechanics, Student Engagement, Mobile Application' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Educational Gamification+Study Habit Tracking+Streak Mechanics+Student Engagement+Mobile Application\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Educational Gamification+Study Habit Tracking+Streak Mechanics+Student Engagement+Mobile Application\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

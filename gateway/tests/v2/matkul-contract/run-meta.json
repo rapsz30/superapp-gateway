@@ -1,0 +1,63 @@
+{
+  "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+  "recorded_at": "2026-12-14T09:55:53+07:00",
+  "scope": "matkul-contract",
+  "llm_model": {
+    "judul": "gpt-6-luna",
+    "matkul": "gpt-6-luna",
+    "microcred": "gpt-6-luna"
+  },
+  "image_versions": {
+    "auth-verifier": {
+      "image": "superapp-auth-verifier",
+      "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+    },
+    "db": {
+      "image": "postgres:15.5",
+      "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+    },
+    "judul-api": {
+      "image": "superapp-judul-api",
+      "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+    },
+    "matkul": {
+      "image": "superapp-matkul",
+      "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+    },
+    "microcred-api": {
+      "image": "superapp-microcred-api",
+      "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+    },
+    "microcred-worker": {
+      "image": "superapp-microcred-worker",
+      "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+    },
+    "nginx": {
+      "image": "nginx:1.27-alpine",
+      "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+    },
+    "pocketbase": {
+      "image": "superapp-pocketbase",
+      "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+    },
+    "redis": {
+      "image": "redis:7.2",
+      "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+    }
+  },
+  "run_started_at": "2026-12-14T09:56:22+07:00",
+  "reps_per_profile": 5,
+  "pause_sec": 2.0,
+  "panduan_pdf_path": "docs/khs-panduan/Panduan Key-in Ganjil 26-27.docx (1).pdf",
+  "panduan_extract": {
+    "http_status": 200,
+    "latency_ms": 1591.49,
+    "pdf_file_bytes": 278494,
+    "extracted_chars": 15133,
+    "error": null
+  },
+  "run_finished_at": "2026-12-14T09:57:41+07:00",
+  "executed_trials": 5,
+  "aborted": false,
+  "abort_reason": null
+}

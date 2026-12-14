@@ -1,0 +1,379 @@
+﻿{
+    "metrics":  {
+                    "dropped_iterations":  {
+                                               "count":  293,
+                                               "rate":  6.865706629622286
+                                           },
+                    "main_status_other":  {
+                                              "count":  0,
+                                              "rate":  0
+                                          },
+                    "main_status_503":  {
+                                            "count":  0,
+                                            "rate":  0
+                                        },
+                    "main_status_200":  {
+                                            "rate":  63.431630875042764,
+                                            "count":  2707
+                                        },
+                    "data_received":  {
+                                          "count":  2883433,
+                                          "rate":  67565.88759102962
+                                      },
+                    "http_req_receiving":  {
+                                               "avg":  0.17700974062111774,
+                                               "min":  0.025861,
+                                               "med":  0.137363,
+                                               "max":  40.894783,
+                                               "p(50)":  0.137363,
+                                               "p(90)":  0.2353562,
+                                               "p(95)":  0.31190099999999976,
+                                               "p(99)":  0.5668044399999994
+                                           },
+                    "main_status_400":  {
+                                            "count":  0,
+                                            "rate":  0
+                                        },
+                    "http_reqs":  {
+                                      "count":  4025,
+                                      "rate":  94.3155944854256
+                                  },
+                    "main_status_401":  {
+                                            "count":  0,
+                                            "rate":  0
+                                        },
+                    "main_status_5xx":  {
+                                            "count":  0,
+                                            "rate":  0
+                                        },
+                    "http_req_duration{phase:main}":  {
+                                                          "med":  13.435197,
+                                                          "max":  2307.496779,
+                                                          "p(50)":  13.435197,
+                                                          "p(90)":  1283.1077694,
+                                                          "p(95)":  1737.4012922999955,
+                                                          "p(99)":  2263.48027844,
+                                                          "avg":  494.473725603251,
+                                                          "min":  5.785334,
+                                                          "thresholds":  {
+                                                                             "max\u003e=0":  false
+                                                                         }
+                                                      },
+                    "main_failed":  {
+                                        "passes":  0,
+                                        "fails":  2707,
+                                        "thresholds":  {
+                                                           "rate\u003c=0.20":  false
+                                                       },
+                                        "value":  0
+                                    },
+                    "http_req_waiting":  {
+                                             "med":  30.332283,
+                                             "max":  2307.290147,
+                                             "p(50)":  30.332283,
+                                             "p(90)":  1208.6630751999999,
+                                             "p(95)":  1369.5745347999998,
+                                             "p(99)":  2237.825098279998,
+                                             "avg":  344.9956084792548,
+                                             "min":  5.603168
+                                         },
+                    "main_timeouts":  {
+                                          "count":  0,
+                                          "rate":  0
+                                      },
+                    "http_req_tls_handshaking":  {
+                                                     "avg":  0,
+                                                     "min":  0,
+                                                     "med":  0,
+                                                     "max":  0,
+                                                     "p(50)":  0,
+                                                     "p(90)":  0,
+                                                     "p(95)":  0,
+                                                     "p(99)":  0
+                                                 },
+                    "http_req_failed":  {
+                                            "passes":  0,
+                                            "fails":  4025,
+                                            "value":  0
+                                        },
+                    "http_req_failed{phase:main}":  {
+                                                        "passes":  0,
+                                                        "fails":  2707,
+                                                        "thresholds":  {
+                                                                           "rate\u003c=1":  false
+                                                                       },
+                                                        "value":  0
+                                                    },
+                    "http_req_duration":  {
+                                              "med":  30.536407,
+                                              "max":  2307.496779,
+                                              "p(50)":  30.536407,
+                                              "p(90)":  1208.952903,
+                                              "p(95)":  1369.9140587999998,
+                                              "p(99)":  2238.7594325599985,
+                                              "avg":  345.22465609763987,
+                                              "min":  5.785334
+                                          },
+                    "http_req_sending":  {
+                                             "p(90)":  0.086813,
+                                             "p(95)":  0.0983393999999999,
+                                             "p(99)":  0.17310339999999913,
+                                             "avg":  0.052037877763975254,
+                                             "min":  0.007577,
+                                             "med":  0.044418,
+                                             "max":  3.165759,
+                                             "p(50)":  0.044418
+                                         },
+                    "data_sent":  {
+                                      "count":  1680237,
+                                      "rate":  39372.0624922753
+                                  },
+                    "http_req_duration{expected_response:true}":  {
+                                                                      "avg":  345.22465609763987,
+                                                                      "min":  5.785334,
+                                                                      "med":  30.536407,
+                                                                      "max":  2307.496779,
+                                                                      "p(50)":  30.536407,
+                                                                      "p(90)":  1208.952903,
+                                                                      "p(95)":  1369.9140587999998,
+                                                                      "p(99)":  2238.7594325599985
+                                                                  },
+                    "vus_max":  {
+                                    "value":  100,
+                                    "min":  50,
+                                    "max":  100
+                                },
+                    "http_req_connecting":  {
+                                                "p(99)":  0.42957987999999986,
+                                                "avg":  0.06079858881987576,
+                                                "min":  0,
+                                                "med":  0,
+                                                "max":  77.223233,
+                                                "p(50)":  0,
+                                                "p(90)":  0,
+                                                "p(95)":  0
+                                            },
+                    "http_req_blocked":  {
+                                             "med":  0.007937,
+                                             "max":  77.809328,
+                                             "p(50)":  0.007937,
+                                             "p(90)":  0.014176,
+                                             "p(95)":  0.020629599999999984,
+                                             "p(99)":  0.6537769599999984,
+                                             "avg":  0.08240497962732948,
+                                             "min":  0.002125
+                                         },
+                    "main_duration":  {
+                                          "max":  2307.496779,
+                                          "p(50)":  13.435197,
+                                          "p(90)":  1283.1077694,
+                                          "p(95)":  1737.4012922999955,
+                                          "p(99)":  2263.48027844,
+                                          "avg":  494.473725603251,
+                                          "min":  5.785334,
+                                          "med":  13.435197,
+                                          "thresholds":  {
+                                                             "max\u003e=0":  false
+                                                         }
+                                      },
+                    "iteration_duration":  {
+                                               "max":  2307.972284,
+                                               "p(50)":  30.780229,
+                                               "p(90)":  1209.5797969999999,
+                                               "p(95)":  1371.1205984999995,
+                                               "p(99)":  2245.8303728399983,
+                                               "avg":  345.6539947516778,
+                                               "min":  6.067097,
+                                               "med":  30.780229
+                                           },
+                    "main_reqs":  {
+                                      "rate":  63.431630875042764,
+                                      "count":  2707
+                                  },
+                    "main_status_413":  {
+                                            "count":  0,
+                                            "rate":  0
+                                        },
+                    "iterations":  {
+                                       "count":  4023,
+                                       "rate":  94.26872959375584
+                                   },
+                    "vus":  {
+                                "value":  59,
+                                "min":  0,
+                                "max":  100
+                            }
+                },
+    "root_group":  {
+                       "name":  "",
+                       "path":  "",
+                       "id":  "d41d8cd98f00b204e9800998ecf8427e",
+                       "groups":  {
+
+                                  },
+                       "checks":  {
+
+                                  }
+                   },
+    "metadata":  {
+                     "commit_hash":  "d4a75507a458e03dead881e24e321cdbb07601e8",
+                     "recorded_at":  "2026-12-12T16:27:30+07:00",
+                     "scope":  "s1b-gw-tracks-100rps-r1",
+                     "llm_model":  "judul=gpt-6-luna; matkul=gpt-6-luna; microcred=gpt-6-luna",
+                     "llm_called":  false,
+                     "docker_version":  "29.8.0",
+                     "image_versions":  {
+                                            "auth-verifier":  {
+                                                                  "container":  "superapp-auth-verifier-1",
+                                                                  "image":  "superapp-auth-verifier",
+                                                                  "image_id":  "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+                                                              },
+                                            "db":  {
+                                                       "container":  "superapp-db-1",
+                                                       "image":  "postgres:15.5",
+                                                       "image_id":  "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+                                                   },
+                                            "judul-api":  {
+                                                              "container":  "superapp-judul-api-1",
+                                                              "image":  "superapp-judul-api",
+                                                              "image_id":  "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+                                                          },
+                                            "matkul":  {
+                                                           "container":  "superapp-matkul-1",
+                                                           "image":  "superapp-matkul",
+                                                           "image_id":  "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+                                                       },
+                                            "microcred-api":  {
+                                                                  "container":  "superapp-microcred-api-1",
+                                                                  "image":  "superapp-microcred-api",
+                                                                  "image_id":  "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+                                                              },
+                                            "microcred-worker":  {
+                                                                     "container":  "superapp-microcred-worker-1",
+                                                                     "image":  "superapp-microcred-worker",
+                                                                     "image_id":  "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+                                                                 },
+                                            "nginx":  {
+                                                          "container":  "superapp-nginx-1",
+                                                          "image":  "nginx:1.27-alpine",
+                                                          "image_id":  "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+                                                      },
+                                            "pocketbase":  {
+                                                               "container":  "superapp-pocketbase-1",
+                                                               "image":  "superapp-pocketbase",
+                                                               "image_id":  "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+                                                           },
+                                            "redis":  {
+                                                          "container":  "superapp-redis-1",
+                                                          "image":  "redis:7.2",
+                                                          "image_id":  "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+                                                      },
+                                            "grafana/k6":  {
+                                                               "image":  "grafana/k6:latest",
+                                                               "image_id":  "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+                                                               "repo_digest":  "grafana/k6@sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e"
+                                                           }
+                                        }
+                 },
+    "not_calm":  false,
+    "calm_info":  {
+                      "not_calm":  false,
+                      "calm_before":  true,
+                      "calm_wait_sec":  21.3,
+                      "calm_last_total_cpu_pct":  4.25,
+                      "threshold_total_cpu_pct":  5,
+                      "consecutive_samples_required":  2,
+                      "max_wait_sec":  60,
+                      "post_calm_sleep_sec":  15
+                  },
+    "protocol":  {
+                     "scenario":  "s1b-gw-tracks-100rps",
+                     "target":  "b",
+                     "rate_rps":  100,
+                     "duration_sec":  30,
+                     "warmup_sec":  10,
+                     "repeat":  1,
+                     "rotation_index":  1,
+                     "rotation_order":  [
+                                            "s1a-healthz-100rps",
+                                            "s1b-gw-tracks-100rps",
+                                            "s1c-direct-tracks-100rps"
+                                        ],
+                     "started_at":  "2026-12-12T16:26:40+07:00",
+                     "ended_at":  "2026-12-12T16:27:26+07:00",
+                     "wall_sec":  45.82,
+                     "k6_exit_code":  0
+                 },
+    "host_monitor":  {
+                         "host_cpu_idle_before_pct":  23.03,
+                         "host_memory_before":  {
+                                                    "free_mem_kb":  733080,
+                                                    "free_mem_mib":  715.9,
+                                                    "total_mem_mib":  7883.2,
+                                                    "free_mem_pct":  9.08
+                                                },
+                         "host_memory_after":  {
+                                                   "free_mem_kb":  790164,
+                                                   "free_mem_mib":  771.6,
+                                                   "total_mem_mib":  7883.2,
+                                                   "free_mem_pct":  9.79
+                                               },
+                         "host_cpu_1s_summary":  {
+                                                     "samples_count":  38,
+                                                     "cpu_busy_mean_pct":  63.16,
+                                                     "cpu_busy_max_pct":  96.72,
+                                                     "cpu_idle_mean_pct":  36.19,
+                                                     "cpu_idle_min_pct":  3.03
+                                                 },
+                         "top_5_processes_by_cpu":  [
+                                                        {
+                                                            "pid":  18140,
+                                                            "name":  "powershell",
+                                                            "delta_cpu_sec":  7.094,
+                                                            "avg_cpu_host_pct":  1.94,
+                                                            "avg_cpu_1core_pct":  15.48,
+                                                            "mem_mb_after":  60,
+                                                            "started_during_run":  true
+                                                        },
+                                                        {
+                                                            "pid":  12860,
+                                                            "name":  "Code",
+                                                            "delta_cpu_sec":  6.672,
+                                                            "avg_cpu_host_pct":  1.82,
+                                                            "avg_cpu_1core_pct":  14.56,
+                                                            "mem_mb_after":  67.5,
+                                                            "started_during_run":  false
+                                                        },
+                                                        {
+                                                            "pid":  22348,
+                                                            "name":  "powershell",
+                                                            "delta_cpu_sec":  6.375,
+                                                            "avg_cpu_host_pct":  1.74,
+                                                            "avg_cpu_1core_pct":  13.91,
+                                                            "mem_mb_after":  60.8,
+                                                            "started_during_run":  true
+                                                        },
+                                                        {
+                                                            "pid":  7800,
+                                                            "name":  "Code",
+                                                            "delta_cpu_sec":  5.906,
+                                                            "avg_cpu_host_pct":  1.61,
+                                                            "avg_cpu_1core_pct":  12.89,
+                                                            "mem_mb_after":  276,
+                                                            "started_during_run":  false
+                                                        },
+                                                        {
+                                                            "pid":  7544,
+                                                            "name":  "com.docker.backend",
+                                                            "delta_cpu_sec":  3.531,
+                                                            "avg_cpu_host_pct":  0.96,
+                                                            "avg_cpu_1core_pct":  7.71,
+                                                            "mem_mb_after":  95.6,
+                                                            "started_during_run":  false
+                                                        }
+                                                    ],
+                         "host_monitor_file":  "s1b-gw-tracks-100rps-r1-host-monitor.json",
+                         "host_cpu_1s_csv":  "s1b-gw-tracks-100rps-r1-host-cpu.csv",
+                         "container_stats_csv":  "s1b-gw-tracks-100rps-r1-container-stats.csv"
+                     }
+}

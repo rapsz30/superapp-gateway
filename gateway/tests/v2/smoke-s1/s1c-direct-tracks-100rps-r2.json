@@ -1,0 +1,325 @@
+﻿{
+    "metrics":  {
+                    "iteration_duration":  {
+                                               "min":  3.761027,
+                                               "med":  8.694405,
+                                               "max":  2019.274766,
+                                               "p(50)":  8.694405,
+                                               "p(90)":  613.3592472000004,
+                                               "p(95)":  828.7977652500001,
+                                               "p(99)":  1383.7219499199982,
+                                               "avg":  162.70672826943877
+                                           },
+                    "vus_max":  {
+                                    "value":  92,
+                                    "min":  50,
+                                    "max":  92
+                                },
+                    "http_req_tls_handshaking":  {
+                                                     "p(50)":  0,
+                                                     "p(90)":  0,
+                                                     "p(95)":  0,
+                                                     "p(99)":  0,
+                                                     "avg":  0,
+                                                     "min":  0,
+                                                     "med":  0,
+                                                     "max":  0
+                                                 },
+                    "http_req_duration":  {
+                                              "p(99)":  1383.2109135199985,
+                                              "avg":  162.42563440743226,
+                                              "min":  3.512258,
+                                              "med":  8.3142195,
+                                              "max":  2018.971672,
+                                              "p(50)":  8.3142195,
+                                              "p(90)":  612.6290985999998,
+                                              "p(95)":  828.3014550999997
+                                          },
+                    "main_reqs":  {
+                                      "count":  2958,
+                                      "rate":  95.92111718470132
+                                  },
+                    "http_req_waiting":  {
+                                             "p(99)":  1377.6178406699996,
+                                             "avg":  158.77643234695915,
+                                             "min":  3.381115,
+                                             "med":  8.0543795,
+                                             "max":  2005.243652,
+                                             "p(50)":  8.0543795,
+                                             "p(90)":  593.7792572999999,
+                                             "p(95)":  813.8331664999996
+                                         },
+                    "http_req_blocked":  {
+                                             "med":  0.0087915,
+                                             "max":  89.405079,
+                                             "p(50)":  0.0087915,
+                                             "p(90)":  0.0126172,
+                                             "p(95)":  0.02284694999999993,
+                                             "p(99)":  0.5164638399999993,
+                                             "avg":  0.08279506114864871,
+                                             "min":  0.0028
+                                         },
+                    "main_status_5xx":  {
+                                            "count":  0,
+                                            "rate":  0
+                                        },
+                    "http_req_connecting":  {
+                                                "p(50)":  0,
+                                                "p(90)":  0,
+                                                "p(95)":  0,
+                                                "p(99)":  0.36335889999999954,
+                                                "avg":  0.06743298581081084,
+                                                "min":  0,
+                                                "med":  0,
+                                                "max":  89.286776
+                                            },
+                    "main_status_413":  {
+                                            "count":  0,
+                                            "rate":  0
+                                        },
+                    "vus":  {
+                                "min":  1,
+                                "max":  77,
+                                "value":  1
+                            },
+                    "iterations":  {
+                                       "count":  2958,
+                                       "rate":  95.92111718470132
+                                   },
+                    "http_req_sending":  {
+                                             "avg":  0.04955321554054047,
+                                             "min":  0.01013,
+                                             "med":  0.047952999999999996,
+                                             "max":  2.535918,
+                                             "p(50)":  0.047952999999999996,
+                                             "p(90)":  0.06466039999999999,
+                                             "p(95)":  0.07429349999999987,
+                                             "p(99)":  0.10955883999999977
+                                         },
+                    "main_timeouts":  {
+                                          "count":  0,
+                                          "rate":  0
+                                      },
+                    "main_status_other":  {
+                                              "count":  0,
+                                              "rate":  0
+                                          },
+                    "main_status_503":  {
+                                            "count":  0,
+                                            "rate":  0
+                                        },
+                    "main_status_400":  {
+                                            "count":  0,
+                                            "rate":  0
+                                        },
+                    "http_req_failed{phase:main}":  {
+                                                        "passes":  0,
+                                                        "fails":  2958,
+                                                        "thresholds":  {
+                                                                           "rate\u003c=1":  false
+                                                                       },
+                                                        "value":  0
+                                                    },
+                    "dropped_iterations":  {
+                                               "count":  43,
+                                               "rate":  1.3943908177627304
+                                           },
+                    "main_failed":  {
+                                        "passes":  0,
+                                        "fails":  2958,
+                                        "thresholds":  {
+                                                           "rate\u003c=0.20":  false
+                                                       },
+                                        "value":  0
+                                    },
+                    "http_req_duration{phase:main}":  {
+                                                          "p(90)":  613.0250838000004,
+                                                          "p(95)":  828.4385073000001,
+                                                          "p(99)":  1383.4197849599984,
+                                                          "avg":  162.25521984617964,
+                                                          "min":  3.512258,
+                                                          "med":  8.3098825,
+                                                          "max":  2018.971672,
+                                                          "p(50)":  8.3098825,
+                                                          "thresholds":  {
+                                                                             "max\u003e=0":  false
+                                                                         }
+                                                      },
+                    "data_received":  {
+                                          "count":  1541125,
+                                          "rate":  49975.129047083436
+                                      },
+                    "main_duration":  {
+                                          "max":  2018.971672,
+                                          "p(50)":  8.3098825,
+                                          "p(90)":  613.0250838000004,
+                                          "p(95)":  828.4385073000001,
+                                          "p(99)":  1383.4197849599984,
+                                          "avg":  162.25521984617964,
+                                          "min":  3.512258,
+                                          "med":  8.3098825,
+                                          "thresholds":  {
+                                                             "max\u003e=0":  false
+                                                         }
+                                      },
+                    "data_sent":  {
+                                      "count":  237201,
+                                      "rate":  7691.881310793893
+                                  },
+                    "main_status_401":  {
+                                            "rate":  0,
+                                            "count":  0
+                                        },
+                    "http_reqs":  {
+                                      "count":  2960,
+                                      "rate":  95.985972571574
+                                  },
+                    "main_status_200":  {
+                                            "count":  2958,
+                                            "rate":  95.92111718470132
+                                        },
+                    "http_req_failed":  {
+                                            "passes":  0,
+                                            "fails":  2960,
+                                            "value":  0
+                                        },
+                    "http_req_duration{expected_response:true}":  {
+                                                                      "max":  2018.971672,
+                                                                      "p(50)":  8.3142195,
+                                                                      "p(90)":  612.6290985999998,
+                                                                      "p(95)":  828.3014550999997,
+                                                                      "p(99)":  1383.2109135199985,
+                                                                      "avg":  162.42563440743226,
+                                                                      "min":  3.512258,
+                                                                      "med":  8.3142195
+                                                                  },
+                    "http_req_receiving":  {
+                                               "avg":  3.5996488449324358,
+                                               "min":  0.03568,
+                                               "med":  0.2604035,
+                                               "max":  476.558176,
+                                               "p(50)":  0.2604035,
+                                               "p(90)":  10.655674099999995,
+                                               "p(95)":  15.389936549999977,
+                                               "p(99)":  29.321421319999963
+                                           }
+                },
+    "root_group":  {
+                       "id":  "d41d8cd98f00b204e9800998ecf8427e",
+                       "groups":  {
+
+                                  },
+                       "checks":  {
+
+                                  },
+                       "name":  "",
+                       "path":  ""
+                   },
+    "metadata":  {
+                     "commit_hash":  "d4a75507a458e03dead881e24e321cdbb07601e8",
+                     "recorded_at":  "2026-12-12T16:00:00+07:00",
+                     "scope":  "s1c-direct-tracks-100rps-r2",
+                     "llm_model":  "judul=gpt-6-luna; matkul=gpt-6-luna; microcred=gpt-6-luna",
+                     "llm_called":  false,
+                     "docker_version":  "29.8.0",
+                     "image_versions":  {
+                                            "auth-verifier":  {
+                                                                  "container":  "superapp-auth-verifier-1",
+                                                                  "image":  "superapp-auth-verifier",
+                                                                  "image_id":  "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+                                                              },
+                                            "db":  {
+                                                       "container":  "superapp-db-1",
+                                                       "image":  "postgres:15.5",
+                                                       "image_id":  "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+                                                   },
+                                            "judul-api":  {
+                                                              "container":  "superapp-judul-api-1",
+                                                              "image":  "superapp-judul-api",
+                                                              "image_id":  "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+                                                          },
+                                            "matkul":  {
+                                                           "container":  "superapp-matkul-1",
+                                                           "image":  "superapp-matkul",
+                                                           "image_id":  "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+                                                       },
+                                            "microcred-api":  {
+                                                                  "container":  "superapp-microcred-api-1",
+                                                                  "image":  "superapp-microcred-api",
+                                                                  "image_id":  "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+                                                              },
+                                            "microcred-worker":  {
+                                                                     "container":  "superapp-microcred-worker-1",
+                                                                     "image":  "superapp-microcred-worker",
+                                                                     "image_id":  "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+                                                                 },
+                                            "nginx":  {
+                                                          "container":  "superapp-nginx-1",
+                                                          "image":  "nginx:1.27-alpine",
+                                                          "image_id":  "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+                                                      },
+                                            "pocketbase":  {
+                                                               "container":  "superapp-pocketbase-1",
+                                                               "image":  "superapp-pocketbase",
+                                                               "image_id":  "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+                                                           },
+                                            "redis":  {
+                                                          "container":  "superapp-redis-1",
+                                                          "image":  "redis:7.2",
+                                                          "image_id":  "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+                                                      },
+                                            "grafana/k6":  {
+                                                               "image":  "grafana/k6:latest",
+                                                               "image_id":  "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+                                                               "repo_digest":  "grafana/k6@sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e"
+                                                           }
+                                        }
+                 },
+    "protocol":  {
+                     "scenario":  "s1c-direct-tracks-100rps",
+                     "target":  "c",
+                     "rate_rps":  100,
+                     "duration_sec":  30,
+                     "warmup_sec":  0,
+                     "repeat":  2,
+                     "started_at":  "2026-12-12T15:59:24+07:00",
+                     "ended_at":  "2026-12-12T15:59:57+07:00",
+                     "k6_exit_code":  0
+                 },
+    "host_condition_before":  {
+                                  "recorded_at":  "2026-12-12T15:59:22+07:00",
+                                  "scenario":  "s1c-direct-tracks-100rps",
+                                  "repeat":  2,
+                                  "cpu_idle_pct":  75.46,
+                                  "free_mem_kb":  861944,
+                                  "free_mem_mib":  841.7,
+                                  "total_mem_mib":  7883.2,
+                                  "free_mem_pct":  10.68,
+                                  "top_processes":  [
+                                                        {
+                                                            "name":  "vmmemWSL",
+                                                            "mem_mb":  659.2
+                                                        },
+                                                        {
+                                                            "name":  "Memory Compression",
+                                                            "mem_mb":  428.4
+                                                        },
+                                                        {
+                                                            "name":  "chrome",
+                                                            "mem_mb":  274.4
+                                                        },
+                                                        {
+                                                            "name":  "Code",
+                                                            "mem_mb":  149.6
+                                                        },
+                                                        {
+                                                            "name":  "MsMpEng",
+                                                            "mem_mb":  118.6
+                                                        },
+                                                        {
+                                                            "name":  "com.docker.backend",
+                                                            "mem_mb":  114.5
+                                                        }
+                                                    ]
+                              }
+}

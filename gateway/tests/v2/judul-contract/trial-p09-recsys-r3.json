@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:08:40+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 29,
+    "profile_id": "p09-recsys",
+    "repeat": 3,
+    "started_at": "2026-12-14T09:08:14+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Sistem Rekomendasi. Minat: rekomendasi mata kuliah pilihan berdasarkan riwayat nilai. Kompetensi: Python, pandas, collaborative filtering."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 25939.8,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Sistem Rekomendasi Mata Kuliah Pilihan Berbasis Item-Based Collaborative Filtering dengan Cosine Similarity pada Python\",\"deskripsi\":\"Mahasiswa kesulitan memilih mata kuliah pilihan yang sesuai karena informasi rekomendasi belum memanfaatkan pola nilai mahasiswa sebelumnya. Sistem membentuk matriks mahasiswa–mata kuliah, menghitung kemiripan antar mata kuliah, lalu menghasilkan daftar rekomendasi Top-N beserta skor prediksi untuk setiap mahasiswa.\",\"metodologi\":\"Total durasi 18 minggu (±4,5 bulan), mencakup 11 minggu tahap utama dan 7 minggu kalender untuk persetujuan akses data, konsultasi, iterasi, serta revisi. Tahap 1: Literature Review (2 minggu) - kaji item-based collaborative filtering, cosine similarity, dan evaluasi rekomendasi; cari paper melalui Google Scholar dan Semantic Scholar, kelola referensi dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - anonimisasi ID mahasiswa, bentuk matriks nilai mahasiswa–mata kuliah, tangani nilai kosong dan mata kuliah yang belum pernah diambil; gunakan Python, pandas, Jupyter Notebook, dan SQLite. Tahap 3: Development (4 minggu) - implementasikan cosine similarity dan rekomendasi Top-N dengan Python, pandas, dan scikit-learn; buat prototipe antarmuka dengan Streamlit. Tahap 4: Testing (2 minggu) - lakukan evaluasi offline dengan temporal train-test split dan metrik Precision@K, Recall@K, NDCG@K, serta MAE; gunakan scikit-learn dan pytest. Tahap 5: Dokumentasi (1 minggu) - susun laporan, dokumentasi kode, panduan penggunaan, dan hasil eksperimen dengan Markdown, Jupyter Notebook, dan Git.\",\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'rekomendasi, mata, kuliah' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=rekomendasi+mata+kuliah\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=rekomendasi+mata+kuliah\"}]},{\"judul\":\"Sistem Rekomendasi Hybrid Mata Kuliah Pilihan Menggabungkan Collaborative Filtering dan Profil Mata Kuliah dengan Python\",\"deskripsi\":\"Collaborative filtering berbasis nilai dapat kurang efektif untuk mata kuliah yang memiliki sedikit data, sementara rekomendasi berbasis atribut saja kurang menangkap preferensi mahasiswa. Sistem menggabungkan skor collaborative filtering dengan atribut mata kuliah seperti bidang, prasyarat, dan tingkat kesulitan untuk menghasilkan rekomendasi Top-N yang lebih relevan.\",\"metodologi\":\"Total durasi 18 minggu (±4,5 bulan), mencakup 11 minggu tahap utama dan 7 minggu kalender untuk persetujuan akses data, konsultasi, iterasi, serta revisi. Tahap 1: Literature Review (2 minggu) - kaji hybrid recommender systems, content-based filtering, dan strategi penggabungan skor; telusuri Google Scholar dan Semantic Scholar, simpan referensi di Zotero. Tahap 2: Persiapan Data (2 minggu) - anonimisasi riwayat nilai, bersihkan data mata kuliah, dan susun fitur seperti rumpun, prasyarat, serta tingkat kesulitan; gunakan Python, pandas, Jupyter Notebook, dan SQLite. Tahap 3: Development (4 minggu) - bangun skor collaborative filtering dan content-based menggunakan cosine similarity, lalu gabungkan dengan weighted hybrid scoring; gunakan Python, pandas, scikit-learn, dan Streamlit. Tahap 4: Testing (2 minggu) - bandingkan model hybrid dengan baseline collaborative filtering melalui temporal train-test split; ukur Precision@K, Recall@K, NDCG@K, dan MAE dengan scikit-learn, serta uji fungsi menggunakan pytest. Tahap 5: Dokumentasi (1 minggu) - dokumentasikan rancangan, pemilihan bobot, hasil perbandingan, kode, dan panduan prototipe dengan Markdown, Jupyter Notebook, dan Git.\",\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'rekomendasi, hybrid, mata' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=rekomendasi+hybrid+mata\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=rekomendasi+hybrid+mata\"}]},{\"judul\":\"Prediksi Nilai dan Rekomendasi Mata Kuliah Pilihan Menggunakan Matrix Factorization SVD dengan Surprise\",\"deskripsi\":\"Riwayat nilai mahasiswa memiliki banyak sel kosong karena setiap mahasiswa hanya mengambil sebagian mata kuliah, sehingga perbandingan langsung sulit dilakukan. Penelitian menerapkan matrix factorization SVD untuk memprediksi nilai pada mata kuliah yang belum diambil dan menyusun rekomendasi berdasarkan prediksi tertinggi, dengan mengecualikan mata kuliah yang sudah ditempuh atau tidak memenuhi prasyarat.\",\"metodologi\":\"Total durasi 18 minggu (±4,5 bulan), mencakup 11 minggu tahap utama dan 7 minggu kalender untuk persetujuan akses data, konsultasi, iterasi, serta revisi. Tahap 1: Literature Review (2 minggu) - kaji matrix factorization, SVD, dan evaluasi prediksi nilai serta ranking rekomendasi; gunakan Google Scholar, Semantic Scholar, dan Zotero. Tahap 2: Persiapan Data (2 minggu) - anonimisasi data, ubah riwayat nilai ke format student-course-rating, periksa distribusi nilai, dan siapkan aturan pengecualian mata kuliah; gunakan Python, pandas, Jupyter Notebook, dan SQLite. Tahap 3: Development (4 minggu) - latih model SVD, lakukan pencarian parameter, prediksi nilai mata kuliah yang belum diambil, dan hasilkan rekomendasi Top-N; gunakan Python, scikit-surprise, pandas, dan Streamlit. Tahap 4: Testing (2 minggu) - lakukan temporal train-test split dan bandingkan dengan baseline rata-rata mahasiswa serta rata-rata mata kuliah; ukur RMSE, MAE, Precision@K, dan NDCG@K menggunakan scikit-surprise dan pytest. Tahap 5: Dokumentasi (1 minggu) - tulis laporan, dokumentasikan konfigurasi eksperimen, keterbatasan model, kode, dan panduan menjalankan sistem dengan Markdown, Jupyter Notebook, dan Git.\",\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'prediksi, nilai, rekomendasi' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=prediksi+nilai+rekomendasi\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=prediksi+nilai+rekomendasi\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

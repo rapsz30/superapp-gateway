@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:14:37+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 46,
+    "profile_id": "p06-data",
+    "repeat": 5,
+    "started_at": "2026-12-14T09:14:20+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Data Engineering. Minat: pipeline data penjualan UMKM untuk dashboard keputusan. Kompetensi: SQL, Python, Apache Airflow, visualisasi data."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 17123.4,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Rancang Bangun Pipeline ETL Batch Data Penjualan UMKM Menggunakan Apache Airflow, Python, PostgreSQL, dan Metabase\",\"deskripsi\":\"Data penjualan UMKM yang tersimpan dalam berkas CSV atau spreadsheet sering sulit digabungkan dan dianalisis secara konsisten. Penelitian ini membangun pipeline ETL terjadwal dan data warehouse untuk menghasilkan dashboard yang menyajikan tren penjualan, produk terlaris, dan kinerja penjualan per periode.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Menelaah penelitian tentang ETL, data warehouse, dan dashboard UMKM melalui Google Scholar serta IEEE Xplore; mengelola referensi dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Mengumpulkan data transaksi UMKM dalam CSV/XLSX, memetakan skema dan aturan bisnis, serta memeriksa data menggunakan Python, pandas, dan Jupyter Notebook.\\nTahap 3: Development (4 minggu) - Mengembangkan DAG ETL terjadwal dengan Apache Airflow dan Python; memuat data ke PostgreSQL dengan skema star (tabel fakta penjualan dan tabel dimensi); membuat metrik dan dashboard menggunakan Metabase.\\nTahap 4: Testing (2 minggu) - Melakukan unit testing transformasi dengan pytest, integration testing alur DAG, rekonsiliasi jumlah transaksi dan total penjualan dengan data sumber, serta usability testing dashboard bersama pemilik UMKM.\\nTahap 5: Dokumentasi (1 minggu) - Menyusun dokumentasi arsitektur, konfigurasi Airflow, kamus data, panduan penggunaan, dan laporan penelitian menggunakan Markdown dan Microsoft Word.\\nTahap 6: Pilot dan Revisi (6 minggu) - Menjalankan pipeline pada data operasional selama 4 minggu, mengumpulkan umpan balik pengguna, lalu memperbaiki pipeline dan dashboard selama 2 minggu; mencatat temuan dengan Git dan issue tracker. Total durasi: 17 minggu (sekitar 4 bulan).\",\"keywords\":[\"ETL pipeline\",\"SME sales analytics\",\"data warehouse\",\"Apache Airflow\",\"business intelligence dashboard\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'ETL pipeline, SME sales analytics, data warehouse, Apache Airflow, business intelligence dashboard' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=ETL pipeline+SME sales analytics+data warehouse+Apache Airflow+business intelligence dashboard\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=ETL pipeline+SME sales analytics+data warehouse+Apache Airflow+business intelligence dashboard\"}]},{\"judul\":\"Implementasi Validasi dan Pemantauan Kualitas Data Penjualan UMKM pada Pipeline Apache Airflow dengan Great Expectations\",\"deskripsi\":\"Kesalahan seperti transaksi duplikat, nilai kosong, dan format tanggal tidak konsisten dapat membuat dashboard penjualan menghasilkan informasi yang keliru. Penelitian ini menambahkan validasi kualitas data dan pemantauan hasil pipeline sehingga pemilik UMKM memperoleh dashboard dengan indikator penjualan serta ringkasan status kualitas data.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Menelaah penelitian tentang data quality, data observability, dan validasi pipeline melalui Google Scholar serta ACM Digital Library; mengelola referensi dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Mengumpulkan sampel data transaksi, mengidentifikasi aturan validasi bersama pemilik UMKM, dan membuat profil data menggunakan Python, pandas, dan Jupyter Notebook.\\nTahap 3: Development (4 minggu) - Membangun pipeline dengan Apache Airflow dan Python; menerapkan aturan seperti kelengkapan kolom, keunikan ID transaksi, rentang nilai harga, dan validitas tanggal menggunakan Great Expectations; menyimpan hasil validasi di PostgreSQL dan menampilkannya bersama metrik penjualan di Metabase.\\nTahap 4: Testing (2 minggu) - Menguji aturan dengan data valid dan data yang sengaja diberi anomali menggunakan pytest; melakukan integration testing DAG, mengukur precision dan recall deteksi anomali pada sampel berlabel, serta menguji keterbacaan dashboard dengan pengguna.\\nTahap 5: Dokumentasi (1 minggu) - Mendokumentasikan aturan kualitas, konfigurasi ekspektasi, prosedur penanganan kegagalan, panduan dashboard, dan hasil pengujian menggunakan Markdown dan Microsoft Word.\\nTahap 6: Pilot dan Revisi (6 minggu) - Menjalankan validasi pada data baru selama 4 minggu, meninjau false positive bersama pemilik UMKM, lalu menyempurnakan aturan dan dashboard selama 2 minggu; mengelola perubahan dengan Git. Total durasi: 17 minggu (sekitar 4 bulan).\",\"keywords\":[\"data quality\",\"data observability\",\"Great Expectations\",\"sales data validation\",\"Apache Airflow\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'data quality, data observability, Great Expectations, sales data validation, Apache Airflow' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=data quality+data observability+Great Expectations+sales data validation+Apache Airflow\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=data quality+data observability+Great Expectations+sales data validation+Apache Airflow\"}]},{\"judul\":\"Pipeline Integrasi dan Pemutakhiran Data Penjualan Multi-Sumber UMKM Menggunakan Apache Airflow, dbt, dan PostgreSQL\",\"deskripsi\":\"UMKM dapat mencatat penjualan melalui aplikasi kasir, marketplace, dan spreadsheet dengan struktur data yang berbeda, sehingga laporan gabungan sulit diperbarui dan dibandingkan. Penelitian ini mengintegrasikan sumber-sumber tersebut melalui proses pemuatan inkremental dan transformasi terstandar, lalu menyajikan dashboard lintas kanal untuk membandingkan omzet, jumlah transaksi, dan produk terlaris.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Menelaah penelitian tentang integrasi data multi-sumber, incremental loading, dan analitik penjualan melalui Google Scholar serta ScienceDirect; mengelola referensi dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Mengumpulkan ekspor CSV/XLSX dari minimal dua sumber penjualan, memetakan perbedaan kolom dan kode produk, serta membuat kamus pemetaan dengan Python, pandas, dan Jupyter Notebook.\\nTahap 3: Development (4 minggu) - Membuat DAG ekstraksi dan pemuatan inkremental menggunakan Apache Airflow dan Python; menyimpan data mentah dan terintegrasi di PostgreSQL; menerapkan transformasi, model data, dan pemeriksaan dependensi dengan dbt; menyajikan hasil analisis melalui Metabase.\\nTahap 4: Testing (2 minggu) - Melakukan unit testing transformasi dbt, integration testing DAG, pengujian idempotensi saat DAG dijalankan ulang, serta rekonsiliasi transaksi dan omzet per sumber; menguji dashboard bersama pemilik UMKM.\\nTahap 5: Dokumentasi (1 minggu) - Menyusun dokumentasi koneksi dan format sumber, pemetaan kolom, model dbt, jadwal Airflow, panduan dashboard, dan laporan penelitian menggunakan Markdown dan Microsoft Word.\\nTahap 6: Pilot dan Revisi (6 minggu) - Menjalankan integrasi pada data periode terbaru selama 4 minggu, mengevaluasi konsistensi dan ketepatan waktu pembaruan, lalu memperbaiki pemetaan serta dashboard selama 2 minggu; melacak kode dan perubahan skema dengan Git. Total durasi: 17 minggu (sekitar 4 bulan).\",\"keywords\":[\"multi-source data integration\",\"incremental data loading\",\"dbt\",\"SME sales analytics\",\"Apache Airflow\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'multi-source data integration, incremental data loading, dbt, SME sales analytics, Apache Airflow' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=multi-source data integration+incremental data loading+dbt+SME sales analytics+Apache Airflow\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=multi-source data integration+incremental data loading+dbt+SME sales analytics+Apache Airflow\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

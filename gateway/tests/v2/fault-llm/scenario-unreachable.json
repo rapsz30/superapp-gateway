@@ -1,0 +1,156 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T10:40:12+07:00",
+    "scope": "fault-llm",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "mock-llm": {
+        "image": "superapp-mock-llm",
+        "image_id": "sha256:b3c9f82db900e990e0276e2f14d6ec1658d100e2eb5b2e19b0354e030881b6f5"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T10:30:31+07:00"
+  },
+  "scenario": {
+    "id": "unreachable",
+    "desc": "Container mock-llm dihentikan (host tidak terjangkau)"
+  },
+  "services": {
+    "judul": {
+      "service": "judul",
+      "http_status": 500,
+      "latency_ms": 17383.79,
+      "error": null,
+      "readable_error": true,
+      "body_excerpt": "{\"detail\":\"Terjadi kesalahan internal : Connection error.\"}"
+    },
+    "matkul": {
+      "service": "matkul",
+      "http_status": 500,
+      "latency_ms": 17352.46,
+      "error": null,
+      "readable_error": true,
+      "body_excerpt": "{\"error\":\"Connection error.\"}"
+    },
+    "microcred": {
+      "service": "microcred",
+      "assessment_id": "9429daa4-6d49-4cc8-afe9-d7d6d29b2331",
+      "submit_http_status": 200,
+      "result_http_status": 200,
+      "final_status": "completed",
+      "latency_ms": 68580.96,
+      "degraded": true,
+      "rag_degraded": true,
+      "essay_score": 181.4359523809524,
+      "readable_error": null,
+      "body_excerpt": "{\"assessment_id\":\"9429daa4-6d49-4cc8-afe9-d7d6d29b2331\",\"status\":\"completed\",\"completed\":true,\"summary\":\"**Halo, Mahasiswa Uji Kontrak!** **Bagus!** Asesmen Anda untuk peran Backend Engineer menunjukkan fondasi yang solid. Skor keseluruhan: **621.4 poin**. Fokus Anda pada **gcp, elasticsearch, aws** akan membantu meningkatkan kemampuan Anda.\\n\\n**Rincian Skor & Wawasan**\\n\\n• **Teori:** 100.0 poin...<dipotong>"
+    }
+  },
+  "non_llm_probes": {
+    "healthz": {
+      "http_status": 200,
+      "latency_ms": 14.17,
+      "ok": true
+    },
+    "microcred_tracks": {
+      "http_status": 200,
+      "latency_ms": 609.08,
+      "ok": true
+    },
+    "microcred_health": {
+      "http_status": 200,
+      "latency_ms": 34.46,
+      "ok": true
+    },
+    "judul_root": {
+      "http_status": 200,
+      "latency_ms": 16722.3,
+      "ok": true
+    }
+  },
+  "recovery": {
+    "total_recovery_ms": 18186.64,
+    "judul": {
+      "recovered": true,
+      "recovery_ms": 1807.31,
+      "sample": {
+        "service": "judul",
+        "http_status": 200,
+        "latency_ms": 1806.38,
+        "error": null,
+        "readable_error": null,
+        "body_excerpt": "{\"rekomendasi\":[{\"judul\":\"Mock Judul Pemulihan Sistem Berbasis AI\",\"deskripsi\":\"Deskripsi mock untuk verifikasi pemulihan layanan judul.\",\"keywords\":[\"machine learning\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'machine learning' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=machine learning\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih...<dipotong>"
+      }
+    },
+    "matkul": {
+      "recovered": true,
+      "recovery_ms": 149.13,
+      "sample": {
+        "service": "matkul",
+        "http_status": 200,
+        "latency_ms": 147.93,
+        "error": null,
+        "readable_error": null,
+        "body_excerpt": "{\"semester_target\":3,\"ringkasan\":\"Mock ringkasan pemulihan layanan matkul.\",\"evaluasi_nilai\":[],\"rekomendasi_semester_depan\":[]}"
+      }
+    },
+    "microcred": {
+      "recovered": true,
+      "recovery_ms": 8838.21,
+      "sample": {
+        "service": "microcred",
+        "assessment_id": "8246deb8-6ad8-4d45-8b59-ac3e82a4ac85",
+        "submit_http_status": 200,
+        "result_http_status": 200,
+        "final_status": "completed",
+        "latency_ms": 6878.6,
+        "degraded": true,
+        "rag_degraded": true,
+        "essay_score": 240.0,
+        "readable_error": null,
+        "body_excerpt": "{\"assessment_id\":\"8246deb8-6ad8-4d45-8b59-ac3e82a4ac85\",\"status\":\"completed\",\"completed\":true,\"summary\":\"**Halo, Mahasiswa Uji Kontrak!** **Bagus!** Asesmen Anda untuk peran Backend Engineer menunjukkan fondasi yang solid. Skor keseluruhan: **680.0 poin**. Fokus Anda pada **gcp, elasticsearch, aws** akan membantu meningkatkan kemampuan Anda.\\n\\n**Rincian Skor & Wawasan**\\n\\n• **Teori:** 100.0 poin...<dipotong>"
+      }
+    }
+  }
+}

@@ -1,0 +1,496 @@
+﻿{
+    "metadata":  {
+                     "commit_hash":  "d4a75507a458e03dead881e24e321cdbb07601e8",
+                     "recorded_at":  "2026-12-12T16:45:42+07:00",
+                     "scope":  "s1-clean-summary",
+                     "llm_model":  "judul=gpt-6-luna; matkul=gpt-6-luna; microcred=gpt-6-luna",
+                     "llm_called":  false,
+                     "docker_version":  "29.8.0",
+                     "image_versions":  {
+                                            "auth-verifier":  {
+                                                                  "container":  "superapp-auth-verifier-1",
+                                                                  "image":  "superapp-auth-verifier",
+                                                                  "image_id":  "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+                                                              },
+                                            "db":  {
+                                                       "container":  "superapp-db-1",
+                                                       "image":  "postgres:15.5",
+                                                       "image_id":  "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+                                                   },
+                                            "judul-api":  {
+                                                              "container":  "superapp-judul-api-1",
+                                                              "image":  "superapp-judul-api",
+                                                              "image_id":  "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+                                                          },
+                                            "matkul":  {
+                                                           "container":  "superapp-matkul-1",
+                                                           "image":  "superapp-matkul",
+                                                           "image_id":  "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+                                                       },
+                                            "microcred-api":  {
+                                                                  "container":  "superapp-microcred-api-1",
+                                                                  "image":  "superapp-microcred-api",
+                                                                  "image_id":  "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+                                                              },
+                                            "microcred-worker":  {
+                                                                     "container":  "superapp-microcred-worker-1",
+                                                                     "image":  "superapp-microcred-worker",
+                                                                     "image_id":  "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+                                                                 },
+                                            "nginx":  {
+                                                          "container":  "superapp-nginx-1",
+                                                          "image":  "nginx:1.27-alpine",
+                                                          "image_id":  "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+                                                      },
+                                            "pocketbase":  {
+                                                               "container":  "superapp-pocketbase-1",
+                                                               "image":  "superapp-pocketbase",
+                                                               "image_id":  "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+                                                           },
+                                            "redis":  {
+                                                          "container":  "superapp-redis-1",
+                                                          "image":  "redis:7.2",
+                                                          "image_id":  "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+                                                      },
+                                            "grafana/k6":  {
+                                                               "image":  "grafana/k6:latest",
+                                                               "image_id":  "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+                                                               "repo_digest":  "grafana/k6@sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e"
+                                                           }
+                                        }
+                 },
+    "data_dir":  "D:\\File\\Kuliah\\Semester 6\\Penelitian Tugas Akhir\\SuperApp\\superapp-gateway\\gateway\\tests\\v2\\smoke-s1-clean",
+    "scenarios":  [
+                      {
+                          "scenario":  "s1a-healthz-100rps",
+                          "repeats":  5,
+                          "not_calm_count":  0,
+                          "p50_median_ms":  0.4,
+                          "p50_range_ms":  {
+                                               "min":  0.4,
+                                               "max":  0.75
+                                           },
+                          "p95_median_ms":  0.72,
+                          "p95_range_ms":  {
+                                               "min":  0.63,
+                                               "max":  1.67
+                                           },
+                          "runs":  [
+                                       {
+                                           "file":  "s1a-healthz-100rps-r1.json",
+                                           "scenario":  "s1a-healthz-100rps",
+                                           "repeat":  1,
+                                           "rotation_index":  0,
+                                           "rotation_order":  [
+                                                                  "s1a-healthz-100rps",
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  3001,
+                                           "p50_ms":  0.478,
+                                           "p95_ms":  0.7973,
+                                           "p99_ms":  1.0473,
+                                           "avg_ms":  0.5283,
+                                           "err_rate_pct":  0,
+                                           "dropped":  0
+                                       },
+                                       {
+                                           "file":  "s1a-healthz-100rps-r2.json",
+                                           "scenario":  "s1a-healthz-100rps",
+                                           "repeat":  2,
+                                           "rotation_index":  2,
+                                           "rotation_order":  [
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps",
+                                                                  "s1a-healthz-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  3001,
+                                           "p50_ms":  0.752,
+                                           "p95_ms":  1.667,
+                                           "p99_ms":  6.2536,
+                                           "avg_ms":  0.9935,
+                                           "err_rate_pct":  0,
+                                           "dropped":  0
+                                       },
+                                       {
+                                           "file":  "s1a-healthz-100rps-r3.json",
+                                           "scenario":  "s1a-healthz-100rps",
+                                           "repeat":  3,
+                                           "rotation_index":  1,
+                                           "rotation_order":  [
+                                                                  "s1c-direct-tracks-100rps",
+                                                                  "s1a-healthz-100rps",
+                                                                  "s1b-gw-tracks-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  3001,
+                                           "p50_ms":  0.4045,
+                                           "p95_ms":  0.6983,
+                                           "p99_ms":  0.8815,
+                                           "avg_ms":  0.4422,
+                                           "err_rate_pct":  0,
+                                           "dropped":  0
+                                       },
+                                       {
+                                           "file":  "s1a-healthz-100rps-r4.json",
+                                           "scenario":  "s1a-healthz-100rps",
+                                           "repeat":  4,
+                                           "rotation_index":  0,
+                                           "rotation_order":  [
+                                                                  "s1a-healthz-100rps",
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  3001,
+                                           "p50_ms":  0.3994,
+                                           "p95_ms":  0.6325,
+                                           "p99_ms":  0.8416,
+                                           "avg_ms":  0.4268,
+                                           "err_rate_pct":  0,
+                                           "dropped":  0
+                                       },
+                                       {
+                                           "file":  "s1a-healthz-100rps-r5.json",
+                                           "scenario":  "s1a-healthz-100rps",
+                                           "repeat":  5,
+                                           "rotation_index":  2,
+                                           "rotation_order":  [
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps",
+                                                                  "s1a-healthz-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  3001,
+                                           "p50_ms":  0.4008,
+                                           "p95_ms":  0.723,
+                                           "p99_ms":  0.8682,
+                                           "avg_ms":  0.4376,
+                                           "err_rate_pct":  0,
+                                           "dropped":  0
+                                       }
+                                   ]
+                      },
+                      {
+                          "scenario":  "s1b-gw-tracks-100rps",
+                          "repeats":  5,
+                          "not_calm_count":  0,
+                          "p50_median_ms":  7.49,
+                          "p50_range_ms":  {
+                                               "min":  6.56,
+                                               "max":  1142.59
+                                           },
+                          "p95_median_ms":  1609.58,
+                          "p95_range_ms":  {
+                                               "min":  452.61,
+                                               "max":  2695.21
+                                           },
+                          "runs":  [
+                                       {
+                                           "file":  "s1b-gw-tracks-100rps-r1.json",
+                                           "scenario":  "s1b-gw-tracks-100rps",
+                                           "repeat":  1,
+                                           "rotation_index":  1,
+                                           "rotation_order":  [
+                                                                  "s1a-healthz-100rps",
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  2707,
+                                           "p50_ms":  13.4352,
+                                           "p95_ms":  1737.4013,
+                                           "p99_ms":  2263.4803,
+                                           "avg_ms":  494.4737,
+                                           "err_rate_pct":  0,
+                                           "dropped":  293
+                                       },
+                                       {
+                                           "file":  "s1b-gw-tracks-100rps-r2.json",
+                                           "scenario":  "s1b-gw-tracks-100rps",
+                                           "repeat":  2,
+                                           "rotation_index":  0,
+                                           "rotation_order":  [
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps",
+                                                                  "s1a-healthz-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  2187,
+                                           "p50_ms":  1142.5895,
+                                           "p95_ms":  2695.2114,
+                                           "p99_ms":  3043.0285,
+                                           "avg_ms":  1302.1604,
+                                           "err_rate_pct":  0,
+                                           "dropped":  813
+                                       },
+                                       {
+                                           "file":  "s1b-gw-tracks-100rps-r3.json",
+                                           "scenario":  "s1b-gw-tracks-100rps",
+                                           "repeat":  3,
+                                           "rotation_index":  2,
+                                           "rotation_order":  [
+                                                                  "s1c-direct-tracks-100rps",
+                                                                  "s1a-healthz-100rps",
+                                                                  "s1b-gw-tracks-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  2738,
+                                           "p50_ms":  6.8122,
+                                           "p95_ms":  1609.5759,
+                                           "p99_ms":  2672.4231,
+                                           "avg_ms":  192.691,
+                                           "err_rate_pct":  0,
+                                           "dropped":  263
+                                       },
+                                       {
+                                           "file":  "s1b-gw-tracks-100rps-r4.json",
+                                           "scenario":  "s1b-gw-tracks-100rps",
+                                           "repeat":  4,
+                                           "rotation_index":  1,
+                                           "rotation_order":  [
+                                                                  "s1a-healthz-100rps",
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  2968,
+                                           "p50_ms":  6.5602,
+                                           "p95_ms":  713.5244,
+                                           "p99_ms":  872.2778,
+                                           "avg_ms":  102.6551,
+                                           "err_rate_pct":  0,
+                                           "dropped":  33
+                                       },
+                                       {
+                                           "file":  "s1b-gw-tracks-100rps-r5.json",
+                                           "scenario":  "s1b-gw-tracks-100rps",
+                                           "repeat":  5,
+                                           "rotation_index":  0,
+                                           "rotation_order":  [
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps",
+                                                                  "s1a-healthz-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  2962,
+                                           "p50_ms":  7.4939,
+                                           "p95_ms":  452.606,
+                                           "p99_ms":  962.5069,
+                                           "avg_ms":  66.3364,
+                                           "err_rate_pct":  0,
+                                           "dropped":  38
+                                       }
+                                   ]
+                      },
+                      {
+                          "scenario":  "s1c-direct-tracks-100rps",
+                          "repeats":  5,
+                          "not_calm_count":  0,
+                          "p50_median_ms":  667.92,
+                          "p50_range_ms":  {
+                                               "min":  4.69,
+                                               "max":  1838.85
+                                           },
+                          "p95_median_ms":  2375.18,
+                          "p95_range_ms":  {
+                                               "min":  12.04,
+                                               "max":  5523.69
+                                           },
+                          "runs":  [
+                                       {
+                                           "file":  "s1c-direct-tracks-100rps-r1.json",
+                                           "scenario":  "s1c-direct-tracks-100rps",
+                                           "repeat":  1,
+                                           "rotation_index":  2,
+                                           "rotation_order":  [
+                                                                  "s1a-healthz-100rps",
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  2435,
+                                           "p50_ms":  719.955,
+                                           "p95_ms":  2375.1837,
+                                           "p99_ms":  3984.6349,
+                                           "avg_ms":  942.1635,
+                                           "err_rate_pct":  0,
+                                           "dropped":  566
+                                       },
+                                       {
+                                           "file":  "s1c-direct-tracks-100rps-r2.json",
+                                           "scenario":  "s1c-direct-tracks-100rps",
+                                           "repeat":  2,
+                                           "rotation_index":  1,
+                                           "rotation_order":  [
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps",
+                                                                  "s1a-healthz-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  2434,
+                                           "p50_ms":  667.916,
+                                           "p95_ms":  2522.3898,
+                                           "p99_ms":  5532.7116,
+                                           "avg_ms":  877.3021,
+                                           "err_rate_pct":  0,
+                                           "dropped":  567
+                                       },
+                                       {
+                                           "file":  "s1c-direct-tracks-100rps-r3.json",
+                                           "scenario":  "s1c-direct-tracks-100rps",
+                                           "repeat":  3,
+                                           "rotation_index":  0,
+                                           "rotation_order":  [
+                                                                  "s1c-direct-tracks-100rps",
+                                                                  "s1a-healthz-100rps",
+                                                                  "s1b-gw-tracks-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  1390,
+                                           "p50_ms":  1838.8484,
+                                           "p95_ms":  5523.6946,
+                                           "p99_ms":  7024.8993,
+                                           "avg_ms":  2190.3542,
+                                           "err_rate_pct":  0,
+                                           "dropped":  1611
+                                       },
+                                       {
+                                           "file":  "s1c-direct-tracks-100rps-r4.json",
+                                           "scenario":  "s1c-direct-tracks-100rps",
+                                           "repeat":  4,
+                                           "rotation_index":  2,
+                                           "rotation_order":  [
+                                                                  "s1a-healthz-100rps",
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  3001,
+                                           "p50_ms":  4.7197,
+                                           "p95_ms":  12.0413,
+                                           "p99_ms":  27.6393,
+                                           "avg_ms":  5.8667,
+                                           "err_rate_pct":  0,
+                                           "dropped":  0
+                                       },
+                                       {
+                                           "file":  "s1c-direct-tracks-100rps-r5.json",
+                                           "scenario":  "s1c-direct-tracks-100rps",
+                                           "repeat":  5,
+                                           "rotation_index":  1,
+                                           "rotation_order":  [
+                                                                  "s1b-gw-tracks-100rps",
+                                                                  "s1c-direct-tracks-100rps",
+                                                                  "s1a-healthz-100rps"
+                                                              ],
+                                           "not_calm":  false,
+                                           "reqs":  2929,
+                                           "p50_ms":  4.6896,
+                                           "p95_ms":  617.3409,
+                                           "p99_ms":  1535.001,
+                                           "avg_ms":  83.9306,
+                                           "err_rate_pct":  0,
+                                           "dropped":  71
+                                       }
+                                   ]
+                      }
+                  ],
+    "paired_gateway_minus_direct":  {
+                                        "paired_repeats_count":  5,
+                                        "delta_p50_median_ms":  1.84,
+                                        "delta_p50_range_ms":  {
+                                                                   "min":  -1832.04,
+                                                                   "max":  474.67
+                                                               },
+                                        "delta_p95_median_ms":  -164.73,
+                                        "delta_p95_range_ms":  {
+                                                                   "min":  -3914.12,
+                                                                   "max":  701.48
+                                                               },
+                                        "per_repeat":  [
+                                                           {
+                                                               "repeat":  1,
+                                                               "rotation_order":  [
+                                                                                      "s1a-healthz-100rps",
+                                                                                      "s1b-gw-tracks-100rps",
+                                                                                      "s1c-direct-tracks-100rps"
+                                                                                  ],
+                                                               "gw_p50_ms":  13.44,
+                                                               "direct_p50_ms":  719.96,
+                                                               "delta_p50_ms":  -706.52,
+                                                               "gw_p95_ms":  1737.4,
+                                                               "direct_p95_ms":  2375.18,
+                                                               "delta_p95_ms":  -637.78,
+                                                               "gw_not_calm":  false,
+                                                               "direct_not_calm":  false
+                                                           },
+                                                           {
+                                                               "repeat":  2,
+                                                               "rotation_order":  [
+                                                                                      "s1b-gw-tracks-100rps",
+                                                                                      "s1c-direct-tracks-100rps",
+                                                                                      "s1a-healthz-100rps"
+                                                                                  ],
+                                                               "gw_p50_ms":  1142.59,
+                                                               "direct_p50_ms":  667.92,
+                                                               "delta_p50_ms":  474.67,
+                                                               "gw_p95_ms":  2695.21,
+                                                               "direct_p95_ms":  2522.39,
+                                                               "delta_p95_ms":  172.82,
+                                                               "gw_not_calm":  false,
+                                                               "direct_not_calm":  false
+                                                           },
+                                                           {
+                                                               "repeat":  3,
+                                                               "rotation_order":  [
+                                                                                      "s1c-direct-tracks-100rps",
+                                                                                      "s1a-healthz-100rps",
+                                                                                      "s1b-gw-tracks-100rps"
+                                                                                  ],
+                                                               "gw_p50_ms":  6.81,
+                                                               "direct_p50_ms":  1838.85,
+                                                               "delta_p50_ms":  -1832.04,
+                                                               "gw_p95_ms":  1609.58,
+                                                               "direct_p95_ms":  5523.69,
+                                                               "delta_p95_ms":  -3914.12,
+                                                               "gw_not_calm":  false,
+                                                               "direct_not_calm":  false
+                                                           },
+                                                           {
+                                                               "repeat":  4,
+                                                               "rotation_order":  [
+                                                                                      "s1a-healthz-100rps",
+                                                                                      "s1b-gw-tracks-100rps",
+                                                                                      "s1c-direct-tracks-100rps"
+                                                                                  ],
+                                                               "gw_p50_ms":  6.56,
+                                                               "direct_p50_ms":  4.72,
+                                                               "delta_p50_ms":  1.84,
+                                                               "gw_p95_ms":  713.52,
+                                                               "direct_p95_ms":  12.04,
+                                                               "delta_p95_ms":  701.48,
+                                                               "gw_not_calm":  false,
+                                                               "direct_not_calm":  false
+                                                           },
+                                                           {
+                                                               "repeat":  5,
+                                                               "rotation_order":  [
+                                                                                      "s1b-gw-tracks-100rps",
+                                                                                      "s1c-direct-tracks-100rps",
+                                                                                      "s1a-healthz-100rps"
+                                                                                  ],
+                                                               "gw_p50_ms":  7.49,
+                                                               "direct_p50_ms":  4.69,
+                                                               "delta_p50_ms":  2.8,
+                                                               "gw_p95_ms":  452.61,
+                                                               "direct_p95_ms":  617.34,
+                                                               "delta_p95_ms":  -164.73,
+                                                               "gw_not_calm":  false,
+                                                               "direct_not_calm":  false
+                                                           }
+                                                       ]
+                                    }
+}

@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:12:36+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 40,
+    "profile_id": "p10-short",
+    "repeat": 4,
+    "started_at": "2026-12-14T09:12:16+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Cloud Computing. Minat: optimasi biaya server. Kompetensi: dasar Docker."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 20091.2,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Prototipe Rekomendasi Right-Sizing CPU dan Memori Container Docker Berbasis Metrik Prometheus\",\"deskripsi\":\"Alokasi CPU dan memori container yang terlalu besar dapat meningkatkan biaya server, sedangkan alokasi terlalu kecil dapat menurunkan performa aplikasi. Penelitian ini mengembangkan alat yang menganalisis metrik penggunaan container dan merekomendasikan konfigurasi resource yang lebih efisien; output-nya berupa prototipe dan perbandingan biaya serta performa sebelum dan sesudah optimasi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian tentang container right-sizing, monitoring, dan optimasi biaya cloud melalui Google Scholar; kelola referensi dengan Zotero dan rangkum temuan di Google Sheets.\\nTahap 2: Persiapan Data (2 minggu) - Buat aplikasi uji sederhana dengan Python Flask, jalankan dalam Docker, lalu kumpulkan metrik CPU dan memori menggunakan Prometheus dan cAdvisor saat diberi beban dengan k6; simpan data dalam CSV.\\nTahap 3: Development (4 minggu) - Bangun skrip analisis dan rekomendasi konfigurasi resource menggunakan Python, pandas, dan Docker SDK; tampilkan hasil melalui dashboard Streamlit dan hitung estimasi biaya menggunakan harga instance cloud yang terdokumentasi.\\nTahap 4: Testing (2 minggu) - Bandingkan konfigurasi awal dengan rekomendasi menggunakan skenario beban k6; ukur biaya estimasi, latensi, throughput, dan penggunaan resource, lalu ulangi setiap skenario minimal tiga kali.\\nTahap 5: Dokumentasi (1 minggu) - Susun dokumentasi instalasi, konfigurasi, eksperimen, dan hasil menggunakan Markdown dan diagram draw.io; siapkan laporan serta materi presentasi.\\nDurasi tahapan inti 11 minggu; alokasikan 5 minggu tambahan untuk konsultasi, pengulangan eksperimen, revisi, dan persiapan seminar, sehingga total penelitian sekitar 4 bulan.\",\"keywords\":[\"Docker container right-sizing\",\"cloud cost optimization\",\"resource utilization monitoring\",\"Prometheus\",\"container performance\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Docker container right-sizing, cloud cost optimization, resource utilization monitoring, Prometheus, container performance' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Docker container right-sizing+cloud cost optimization+resource utilization monitoring+Prometheus+container performance\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Docker container right-sizing+cloud cost optimization+resource utilization monitoring+Prometheus+container performance\"}]},{\"judul\":\"Analisis Penghematan Biaya Server melalui Penjadwalan Stop-Start Instance AWS EC2 untuk Aplikasi Docker\",\"deskripsi\":\"Server pengembangan atau aplikasi dengan aktivitas berkala sering tetap berjalan saat tidak digunakan sehingga menimbulkan biaya yang tidak perlu. Penelitian ini membuat mekanisme penjadwalan stop-start instance EC2 berdasarkan jam operasional dan mengukur dampaknya; output-nya berupa prototipe otomasi serta analisis penghematan biaya dan waktu ketersediaan layanan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian tentang cloud scheduling, instance lifecycle, dan pengelolaan biaya AWS melalui Google Scholar; gunakan Zotero untuk referensi dan Google Sheets untuk membandingkan pendekatan.\\nTahap 2: Persiapan Data (2 minggu) - Tentukan skenario jam operasional dan beban uji; jalankan aplikasi web dalam Docker pada instance EC2, catat jadwal aktivitas, status instance, dan harga dari AWS Pricing Calculator, serta simpan log dalam CSV.\\nTahap 3: Development (4 minggu) - Implementasikan otomasi stop-start menggunakan Python, Boto3, AWS Lambda, dan Amazon EventBridge; tambahkan pemeriksaan status layanan melalui endpoint HTTP dan simpan log eksekusi di Amazon CloudWatch.\\nTahap 4: Testing (2 minggu) - Uji jadwal normal, perubahan jadwal, kegagalan start, dan pemulihan layanan; bandingkan biaya estimasi sebelum-sesudah, waktu layanan siap, serta tingkat keberhasilan eksekusi berdasarkan log CloudWatch.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan arsitektur, izin IAM minimum, langkah deployment, hasil pengujian, dan batasan biaya menggunakan Markdown dan diagram draw.io; siapkan laporan dan presentasi.\\nDurasi tahapan inti 11 minggu; alokasikan 5 minggu tambahan untuk konsultasi, pengulangan eksperimen, revisi, dan persiapan seminar, sehingga total penelitian sekitar 4 bulan.\",\"keywords\":[\"cloud instance scheduling\",\"AWS cost optimization\",\"server automation\",\"Docker deployment\",\"compute resource management\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'cloud instance scheduling, AWS cost optimization, server automation, Docker deployment, compute resource management' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=cloud instance scheduling+AWS cost optimization+server automation+Docker deployment+compute resource management\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=cloud instance scheduling+AWS cost optimization+server automation+Docker deployment+compute resource management\"}]},{\"judul\":\"Prototipe Autoscaling Replika Container Docker Berbasis Ambang CPU untuk Efisiensi Biaya Server\",\"deskripsi\":\"Jumlah replika aplikasi yang tetap dapat menyebabkan pemborosan biaya saat beban rendah atau penurunan performa saat beban meningkat. Penelitian ini mengembangkan pengendali ringan yang menambah atau mengurangi replika Docker berdasarkan ambang CPU; output-nya berupa prototipe autoscaling dan evaluasi trade-off antara biaya, latensi, dan keberhasilan permintaan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian tentang horizontal scaling, autoscaling berbasis metrik, dan trade-off biaya-performa melalui Google Scholar; susun matriks literatur di Google Sheets dan kelola sitasi dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Siapkan aplikasi uji Python Flask dalam Docker dan skenario beban bertahap; kumpulkan metrik CPU, jumlah replika, dan respons layanan menggunakan Prometheus, cAdvisor, dan k6.\\nTahap 3: Development (4 minggu) - Buat pengendali autoscaling menggunakan Python dan Docker SDK yang membaca metrik Prometheus lalu mengatur jumlah replika berdasarkan ambang CPU; jalankan prototipe pada satu instance cloud dan gunakan Docker Compose untuk konfigurasi layanan.\\nTahap 4: Testing (2 minggu) - Uji beberapa ambang CPU dan batas minimum-maksimum replika dengan beban k6; bandingkan dengan jumlah replika tetap berdasarkan estimasi biaya, latensi persentil ke-95, throughput, dan error rate.\\nTahap 5: Dokumentasi (1 minggu) - Susun dokumentasi instalasi, parameter scaling, arsitektur, skenario uji, dan hasil evaluasi menggunakan Markdown serta diagram draw.io; siapkan laporan dan materi presentasi.\\nDurasi tahapan inti 11 minggu; alokasikan 5 minggu tambahan untuk konsultasi, pengulangan eksperimen, revisi, dan persiapan seminar, sehingga total penelitian sekitar 4 bulan.\",\"keywords\":[\"container autoscaling\",\"CPU-based scaling\",\"cloud cost-performance trade-off\",\"Docker\",\"horizontal scaling\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'container autoscaling, CPU-based scaling, cloud cost-performance trade-off, Docker, horizontal scaling' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=container autoscaling+CPU-based scaling+cloud cost-performance trade-off+Docker+horizontal scaling\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=container autoscaling+CPU-based scaling+cloud cost-performance trade-off+Docker+horizontal scaling\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

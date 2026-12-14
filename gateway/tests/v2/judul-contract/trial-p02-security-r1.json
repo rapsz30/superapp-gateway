@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T08:58:10+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 2,
+    "profile_id": "p02-security",
+    "repeat": 1,
+    "started_at": "2026-12-14T08:57:47+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Keamanan Siber. Minat: deteksi serangan phishing dan malware pada email kampus. Kompetensi: Linux, jaringan komputer, Python, dasar machine learning."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 22874.6,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Deteksi Email Phishing Berbahasa Indonesia pada Email Kampus Menggunakan TF-IDF dan Support Vector Machine\",\"deskripsi\":\"Email phishing dapat menipu pengguna kampus melalui isi pesan yang menyerupai komunikasi resmi. Penelitian ini membangun model klasifikasi teks untuk membedakan email phishing dan email normal, lalu menghasilkan prototipe aplikasi yang menampilkan label prediksi dan kata-kata yang berpengaruh pada klasifikasi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - telaah paper tentang phishing email, klasifikasi teks, TF-IDF, dan SVM melalui Google Scholar serta IEEE Xplore; catat temuan dan celah penelitian menggunakan Zotero. Tahap 2: Persiapan Data (2 minggu) - kumpulkan dataset email publik seperti Enron dan dataset phishing yang dapat diakses, lalu minta izin jika memakai sampel kampus; hapus alamat, nama, dan informasi pribadi, lakukan pelabelan serta pembersihan teks memakai Python, pandas, dan BeautifulSoup. Tahap 3: Development (4 minggu) - ekstrak fitur TF-IDF dengan scikit-learn, latih dan bandingkan SVM dengan Logistic Regression, lalu buat prototipe unggah email menggunakan Streamlit; simpan kode dan eksperimen di Git. Tahap 4: Testing (2 minggu) - evaluasi dengan stratified train-test split dan cross-validation; ukur precision, recall, F1-score, confusion matrix, serta uji prototipe pada email baru yang telah dianonimkan. Tahap 5: Dokumentasi (1 minggu) - susun laporan, dokumentasikan proses dan konfigurasi dengan Jupyter Notebook serta Git, dan siapkan panduan penggunaan prototipe. Total rencana 4 bulan: 11 minggu tahap inti dan 5 minggu untuk konsultasi, revisi eksperimen, integrasi, serta penyempurnaan laporan.\",\"keywords\":[\"Phishing Email Detection\",\"Text Classification\",\"TF-IDF\",\"Support Vector Machine\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Phishing Email Detection, Text Classification, TF-IDF, Support Vector Machine' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Phishing Email Detection+Text Classification+TF-IDF+Support Vector Machine\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Phishing Email Detection+Text Classification+TF-IDF+Support Vector Machine\"}]},{\"judul\":\"Klasifikasi Risiko Malware pada Lampiran Email Menggunakan Fitur Statis, YARA, dan Random Forest\",\"deskripsi\":\"Lampiran email dapat menyebarkan malware, sementara pemeriksaan manual berisiko dan memakan waktu. Penelitian ini mengekstrak fitur statis dari berkas lampiran tanpa menjalankannya, menggabungkan aturan YARA dengan model klasifikasi, dan menghasilkan prototipe pemeriksa yang memberi label risiko beserta alasan deteksinya.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - telaah paper tentang malware static analysis, deteksi lampiran berbahaya, YARA, dan Random Forest melalui Google Scholar serta IEEE Xplore; kelola referensi dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - siapkan sampel benign dan malicious dari sumber publik tepercaya serta berkas uji yang diizinkan; catat hash, tipe, ukuran, dan label menggunakan Python, pandas, serta hashlib; lakukan seluruh pemeriksaan dalam lingkungan Linux terisolasi dan jangan mengeksekusi sampel. Tahap 3: Development (4 minggu) - ekstrak fitur PE dengan pefile, fitur dokumen Office dengan oletools, dan indikator PDF dengan pdfid; buat aturan YARA, latih Random Forest memakai scikit-learn, lalu bangun prototipe CLI atau Streamlit yang menggabungkan hasil aturan dan model. Tahap 4: Testing (2 minggu) - uji pada data holdout dan berkas benign yang beragam; ukur precision, recall, F1-score, false positive rate, waktu pemindaian, dan ketepatan deteksi aturan YARA; verifikasi bahwa proses tidak menjalankan berkas. Tahap 5: Dokumentasi (1 minggu) - dokumentasikan sumber data, fitur, batasan, prosedur isolasi, dan hasil pengujian dalam laporan serta README; siapkan demonstrasi dengan berkas aman. Total rencana 4 bulan: 11 minggu tahap inti dan 5 minggu untuk konsultasi, revisi eksperimen, integrasi, serta penyempurnaan laporan.\",\"keywords\":[\"Email Attachment Malware Detection\",\"Static Analysis\",\"YARA\",\"Random Forest\",\"Malware Classification\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Email Attachment Malware Detection, Static Analysis, YARA, Random Forest, Malware Classification' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Email Attachment Malware Detection+Static Analysis+YARA+Random Forest+Malware Classification\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Email Attachment Malware Detection+Static Analysis+YARA+Random Forest+Malware Classification\"}]},{\"judul\":\"Deteksi Email Spoofing pada Domain Kampus melalui Analisis Header SMTP dan Verifikasi SPF, DKIM, serta DMARC\",\"deskripsi\":\"Email spoofing dapat membuat pesan palsu tampak seolah-olah berasal dari dosen atau unit resmi kampus. Penelitian ini menganalisis header email dan hasil autentikasi SPF, DKIM, serta DMARC untuk mengidentifikasi pesan mencurigakan, lalu menghasilkan prototipe pemeriksa dan evaluasi akurasi deteksi tanpa mengirim serangan ke sistem nyata.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - pelajari paper tentang email spoofing, autentikasi email, SPF, DKIM, dan DMARC melalui Google Scholar serta ACM Digital Library; susun ringkasan dengan Zotero. Tahap 2: Persiapan Data (2 minggu) - kumpulkan header email yang telah dianonimkan dengan izin atau buat data uji dari simulasi terkontrol; labeli pesan berdasarkan hasil autentikasi dan asal pengiriman, lalu parsing header memakai Python dan email.parser; gunakan dnspython untuk pemeriksaan record DNS pada domain yang diizinkan. Tahap 3: Development (4 minggu) - ekstrak fitur seperti hasil SPF/DKIM/DMARC, Return-Path, From, Received, dan ketidaksesuaian domain; buat baseline berbasis aturan serta pembanding Random Forest dengan scikit-learn; sediakan prototipe analisis header berbasis Streamlit. Tahap 4: Testing (2 minggu) - uji pada data holdout dan skenario spoofing simulasi yang terisolasi; ukur precision, recall, F1-score, false positive rate, dan waktu analisis; pastikan tidak mengirim pesan uji kepada pengguna atau sistem kampus tanpa izin. Tahap 5: Dokumentasi (1 minggu) - tulis metode, kebijakan privasi, batasan data, hasil, dan panduan prototipe; simpan kode serta instruksi reproduksi di Git. Total rencana 4 bulan: 11 minggu tahap inti dan 5 minggu untuk konsultasi, revisi eksperimen, integrasi, serta penyempurnaan laporan.\",\"keywords\":[\"Email Spoofing Detection\",\"SPF DKIM DMARC\",\"Email Authentication\",\"SMTP Header Analysis\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Email Spoofing Detection, SPF DKIM DMARC, Email Authentication, SMTP Header Analysis' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Email Spoofing Detection+SPF DKIM DMARC+Email Authentication+SMTP Header Analysis\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Email Spoofing Detection+SPF DKIM DMARC+Email Authentication+SMTP Header Analysis\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

@@ -1,0 +1,140 @@
+﻿{
+    "metadata":  {
+                     "commit_hash":  "d4a75507a458e03dead881e24e321cdbb07601e8",
+                     "recorded_at":  "2026-12-12T15:52:42+07:00",
+                     "scope":  "stack-clean-rebuild",
+                     "llm_model":  "judul=gpt-6-luna; matkul=gpt-6-luna; microcred=gpt-6-luna",
+                     "llm_called":  false,
+                     "docker_version":  "29.8.0",
+                     "image_versions":  {
+                                            "auth-verifier":  {
+                                                                  "container":  "superapp-auth-verifier-1",
+                                                                  "image":  "superapp-auth-verifier",
+                                                                  "image_id":  "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+                                                              },
+                                            "db":  {
+                                                       "container":  "superapp-db-1",
+                                                       "image":  "postgres:15.5",
+                                                       "image_id":  "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+                                                   },
+                                            "judul-api":  {
+                                                              "container":  "superapp-judul-api-1",
+                                                              "image":  "superapp-judul-api",
+                                                              "image_id":  "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+                                                          },
+                                            "matkul":  {
+                                                           "container":  "superapp-matkul-1",
+                                                           "image":  "superapp-matkul",
+                                                           "image_id":  "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+                                                       },
+                                            "microcred-api":  {
+                                                                  "container":  "superapp-microcred-api-1",
+                                                                  "image":  "superapp-microcred-api",
+                                                                  "image_id":  "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+                                                              },
+                                            "microcred-worker":  {
+                                                                     "container":  "superapp-microcred-worker-1",
+                                                                     "image":  "superapp-microcred-worker",
+                                                                     "image_id":  "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+                                                                 },
+                                            "nginx":  {
+                                                          "container":  "superapp-nginx-1",
+                                                          "image":  "nginx:1.27-alpine",
+                                                          "image_id":  "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+                                                      },
+                                            "pocketbase":  {
+                                                               "container":  "superapp-pocketbase-1",
+                                                               "image":  "superapp-pocketbase",
+                                                               "image_id":  "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+                                                           },
+                                            "redis":  {
+                                                          "container":  "superapp-redis-1",
+                                                          "image":  "redis:7.2",
+                                                          "image_id":  "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+                                                      },
+                                            "grafana/k6":  {
+                                                               "image":  "grafana/k6:latest",
+                                                               "image_id":  "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+                                                               "repo_digest":  "grafana/k6@sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e"
+                                                           }
+                                        }
+                 },
+    "down_started_at":  "2026-12-12T15:51:32+07:00",
+    "down_ended_at":  "2026-12-12T15:51:38+07:00",
+    "down_exit_code":  0,
+    "up_started_at":  "2026-12-12T15:51:38+07:00",
+    "up_ended_at":  "2026-12-12T15:52:22+07:00",
+    "up_exit_code":  0,
+    "all_healthy":  true,
+    "unhealthy_notes":  {
+
+                        },
+    "up_output_tail":  {
+
+                       },
+    "containers":  [
+                       {
+                           "name":  "superapp-auth-verifier-1",
+                           "service":  "auth-verifier",
+                           "image":  "superapp-auth-verifier",
+                           "status":  "Up 35 seconds (healthy)",
+                           "image_id":  "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+                       },
+                       {
+                           "name":  "superapp-db-1",
+                           "service":  "db",
+                           "image":  "postgres:15.5",
+                           "status":  "Up 37 seconds (healthy)",
+                           "image_id":  "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+                       },
+                       {
+                           "name":  "superapp-judul-api-1",
+                           "service":  "judul-api",
+                           "image":  "superapp-judul-api",
+                           "status":  "Up 35 seconds (healthy)",
+                           "image_id":  "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+                       },
+                       {
+                           "name":  "superapp-matkul-1",
+                           "service":  "matkul",
+                           "image":  "superapp-matkul",
+                           "status":  "Up 25 seconds (healthy)",
+                           "image_id":  "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+                       },
+                       {
+                           "name":  "superapp-microcred-api-1",
+                           "service":  "microcred-api",
+                           "image":  "superapp-microcred-api",
+                           "status":  "Up 25 seconds (healthy)",
+                           "image_id":  "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+                       },
+                       {
+                           "name":  "superapp-microcred-worker-1",
+                           "service":  "microcred-worker",
+                           "image":  "superapp-microcred-worker",
+                           "status":  "Up 24 seconds",
+                           "image_id":  "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+                       },
+                       {
+                           "name":  "superapp-nginx-1",
+                           "service":  "nginx",
+                           "image":  "nginx:1.27-alpine",
+                           "status":  "Up 13 seconds (healthy)",
+                           "image_id":  "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+                       },
+                       {
+                           "name":  "superapp-pocketbase-1",
+                           "service":  "pocketbase",
+                           "image":  "superapp-pocketbase",
+                           "status":  "Up 36 seconds (healthy)",
+                           "image_id":  "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+                       },
+                       {
+                           "name":  "superapp-redis-1",
+                           "service":  "redis",
+                           "image":  "redis:7.2",
+                           "status":  "Up 36 seconds (healthy)",
+                           "image_id":  "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+                       }
+                   ]
+}

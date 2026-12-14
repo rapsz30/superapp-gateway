@@ -1,0 +1,21 @@
+suite,trial_id,reason
+smoke-s1 (s1b-gw-tracks),s1b-gw-tracks-100rps-r2,k6_p95_ms=554.489 (>2x min run)
+smoke-s1 (s1b-gw-tracks),s1b-gw-tracks-100rps-r3,k6_p95_ms=435.87 (>2x min run)
+smoke-s1 (s1c-direct-tracks),s1c-direct-tracks-100rps-r2,k6_p95_ms=828.439 (>2x min run)
+smoke-s1 (s1c-direct-tracks),s1c-direct-tracks-100rps-r3,k6_p95_ms=247.149 (>2x min run)
+smoke-s1-clean (s1a-healthz),s1a-healthz-100rps-r2,k6_p95_ms=1.667 > hi_fence=0.946
+smoke-s1-clean (s1c-direct-tracks),s1c-direct-tracks-100rps-r3,k6_p95_ms=5523.695 > hi_fence=5379.963
+microcred-contract,trial-c09-good,n_recommendations=1 (<5)
+microcred-contract,trial-c01-good,"submit_to_completed_ms=25438.0 (fence [10056.75, 16360.75])"
+microcred-contract,trial-c03-empty,"submit_to_completed_ms=5338.0 (fence [10056.75, 16360.75])"
+microcred-contract,trial-c07-empty,"submit_to_completed_ms=5123.0 (fence [10056.75, 16360.75])"
+microcred-contract,trial-c09-good,"submit_to_completed_ms=21844.0 (fence [10056.75, 16360.75])"
+microcred-contract,trial-c11-empty,"submit_to_completed_ms=5358.0 (fence [10056.75, 16360.75])"
+microcred-contract,trial-c15-empty,"submit_to_completed_ms=5893.0 (fence [10056.75, 16360.75])"
+microcred-contract,trial-c19-empty,"submit_to_completed_ms=5578.0 (fence [10056.75, 16360.75])"
+microcred-contract,trial-c23-empty,"submit_to_completed_ms=5359.0 (fence [10056.75, 16360.75])"
+microcred-contract,trial-c27-empty,"submit_to_completed_ms=6544.0 (fence [10056.75, 16360.75])"
+microcred-contract,trial-c29-good,"submit_to_completed_ms=17234.0 (fence [10056.75, 16360.75])"
+matkul-contract,trial-khs_fiktif_sem4_campuran-r05,n_baru=6 with placeholder kode
+fault-llm,timeout,microcred stayed submitted (>260s)
+fault-llm,timeout,judul_root blocked -> HTTP 504

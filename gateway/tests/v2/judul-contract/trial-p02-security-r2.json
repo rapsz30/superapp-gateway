@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:02:10+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 12,
+    "profile_id": "p02-security",
+    "repeat": 2,
+    "started_at": "2026-12-14T09:01:47+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Keamanan Siber. Minat: deteksi serangan phishing dan malware pada email kampus. Kompetensi: Linux, jaringan komputer, Python, dasar machine learning."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 23285.9,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Deteksi Email Phishing Kampus Berbasis TF-IDF, Logistic Regression, dan Analisis URL dengan Python\",\"deskripsi\":\"Email phishing sering meniru komunikasi kampus dan menyisipkan tautan berbahaya yang sulit dikenali secara manual. Penelitian ini mengembangkan prototipe yang menganalisis teks email, informasi pengirim, dan URL untuk mengklasifikasikan email sebagai phishing atau aman; keluarannya berupa model evaluasi dan aplikasi demo.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian klasifikasi phishing dan fitur email melalui Google Scholar serta IEEE Xplore; kelola referensi dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Kumpulkan dataset email publik seperti Enron dan dataset phishing yang tersedia, lalu bersihkan teks dan samarkan informasi pribadi menggunakan Python, pandas, dan re; ekstrak fitur URL dengan tldextract.\\nTahap 3: Development (4 minggu) - Bangun pipeline ekstraksi fitur teks menggunakan scikit-learn TF-IDF dan fitur URL/header; latih serta bandingkan Logistic Regression dan Random Forest; buat demo menggunakan Streamlit.\\nTahap 4: Testing (2 minggu) - Evaluasi dengan stratified train-test split dan validasi silang; ukur precision, recall, F1-score, PR-AUC, serta false positive rate menggunakan scikit-learn.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan sumber data, eksperimen, batasan, dan cara menjalankan aplikasi; gunakan Jupyter Notebook dan Git.\\nDurasi keseluruhan 4-6 bulan: 11 minggu untuk tahapan inti, ditambah waktu untuk persetujuan penggunaan data, iterasi bersama pembimbing, validasi tambahan, dan revisi laporan.\",\"keywords\":[\"phishing email detection\",\"email classification\",\"URL feature extraction\",\"TF-IDF\",\"machine learning\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'phishing email detection, email classification, URL feature extraction, TF-IDF, machine learning' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=phishing email detection+email classification+URL feature extraction+TF-IDF+machine learning\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=phishing email detection+email classification+URL feature extraction+TF-IDF+machine learning\"}]},{\"judul\":\"Klasifikasi Lampiran Malware pada Email Menggunakan Fitur Statis PE, YARA, dan Random Forest\",\"deskripsi\":\"Lampiran berformat executable dapat menjadi jalur penyebaran malware melalui email kampus. Penelitian ini membuat prototipe pemeriksaan statis yang menggabungkan fitur Portable Executable (PE), aturan YARA, dan klasifikasi machine learning tanpa menjalankan berkas; keluarannya berupa model, aturan deteksi, dan laporan evaluasi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau deteksi malware berbasis fitur statis dan pemindaian lampiran melalui Google Scholar serta IEEE Xplore; catat metode dan metrik di Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Gunakan fitur dari dataset publik EMBER dan berkas benign yang sumber serta lisensinya jelas; lakukan deduplikasi berdasarkan hash dan susun label dengan Python, pandas, dan hashlib. Jangan mengeksekusi sampel malware.\\nTahap 3: Development (4 minggu) - Ekstrak fitur PE menggunakan pefile, jalankan pemindaian tambahan dengan ClamAV dan YARA, lalu latih Random Forest menggunakan scikit-learn; kemas pemeriksaan berkas dalam prototipe CLI Python.\\nTahap 4: Testing (2 minggu) - Uji pada holdout set yang tidak digunakan saat pelatihan; ukur precision, recall, F1-score, false negative rate, dan waktu pemindaian; lakukan uji fungsional di VM Linux terisolasi tanpa mengeksekusi sampel.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan pipeline, prosedur penanganan aman, hasil, dan keterbatasan cakupan format berkas; gunakan Git dan Jupyter Notebook.\\nDurasi keseluruhan 4-6 bulan: 11 minggu untuk tahapan inti, ditambah waktu untuk kurasi dan verifikasi dataset, iterasi eksperimen, validasi pembimbing, serta revisi laporan.\",\"keywords\":[\"malware detection\",\"static malware analysis\",\"Portable Executable\",\"YARA rules\",\"email attachment security\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'malware detection, static malware analysis, Portable Executable, YARA rules, email attachment security' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=malware detection+static malware analysis+Portable Executable+YARA rules+email attachment security\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=malware detection+static malware analysis+Portable Executable+YARA rules+email attachment security\"}]},{\"judul\":\"Prototipe Skor Risiko Email Kampus dengan Fusi Deteksi Phishing dan Malware Berbasis Python\",\"deskripsi\":\"Pemeriksaan email yang hanya berfokus pada isi pesan dapat melewatkan ancaman pada tautan atau lampiran, sedangkan pemeriksaan lampiran saja dapat melewatkan upaya phishing. Penelitian ini mengintegrasikan modul analisis teks dan URL dengan pemindai statis lampiran untuk menghasilkan skor risiko serta alasan deteksi; keluarannya berupa prototipe dashboard untuk pengujian, bukan layanan produksi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau pendekatan email threat scoring, phishing detection, dan pemindaian lampiran melalui Google Scholar serta IEEE Xplore; susun matriks perbandingan dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Siapkan data email publik yang telah dibersihkan serta fitur malware statis dari dataset publik; buat skenario uji terkontrol untuk menghubungkan hasil tiap modul tanpa mengklaim pasangan data yang tidak tersedia; gunakan Python, pandas, dan hashlib.\\nTahap 3: Development (4 minggu) - Integrasikan model phishing scikit-learn berbasis TF-IDF, pemeriksaan URL dengan tldextract, dan pemeriksaan lampiran menggunakan pefile, YARA, serta ClamAV; gabungkan hasil menjadi skor berbobot dan tampilkan melalui Streamlit.\\nTahap 4: Testing (2 minggu) - Uji tiap modul dan integrasi dengan kasus benign serta kasus uji terkontrol; ukur precision, recall, F1-score per modul, waktu pemrosesan, dan konsistensi skor; lakukan pengujian fungsional dengan pytest.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan rancangan integrasi, konfigurasi bobot, hasil pengujian, dan batasan prototipe; sertakan panduan penggunaan serta kode di Git.\\nDurasi keseluruhan 4-6 bulan: 11 minggu untuk tahapan inti, ditambah waktu untuk penyusunan skenario, iterasi integrasi, validasi hasil bersama pembimbing, dan revisi laporan.\",\"keywords\":[\"email threat scoring\",\"phishing detection\",\"malware attachment detection\",\"security analytics\",\"email security\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'email threat scoring, phishing detection, malware attachment detection, security analytics, email security' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=email threat scoring+phishing detection+malware attachment detection+security analytics+email security\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=email threat scoring+phishing detection+malware attachment detection+security analytics+email security\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

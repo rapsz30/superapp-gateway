@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:08:12+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 28,
+    "profile_id": "p08-game",
+    "repeat": 3,
+    "started_at": "2026-12-14T09:07:52+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Game Development. Minat: game edukasi pengenalan aksara daerah untuk anak. Kompetensi: Unity, C#, desain antarmuka."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 19656.1,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Rancang Bangun Game Edukasi Menulis Aksara Jawa Berbasis Unity dan C# dengan Umpan Balik Ketepatan Goresan\",\"deskripsi\":\"Anak sering kesulitan mengingat bentuk dan urutan goresan aksara Jawa melalui media belajar yang pasif. Game mobile ini menyediakan latihan menelusuri aksara dengan umpan balik berdasarkan kedekatan goresan terhadap pola panduan; outputnya adalah aplikasi Android dan hasil evaluasi fungsi serta pengalaman pengguna.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - telaah penelitian game edukasi, pembelajaran aksara, dan evaluasi usability melalui Google Scholar; kelola referensi dengan Zotero dan susun matriks literatur di Google Sheets.\\nTahap 2: Persiapan Data (2 minggu) - pilih 10–15 aksara dasar dari sumber tepercaya, siapkan pola dan urutan goresan, lalu validasi materi bersama guru atau pemerhati aksara; olah gambar dengan Inkscape dan dokumentasikan validasi di Google Sheets.\\nTahap 3: Development (4 minggu) - bangun game Android menggunakan Unity, C#, Unity UI, dan LineRenderer; buat mekanisme tracing, pemeriksaan kedekatan goresan berbasis jarak, umpan balik visual/audio, serta penyimpanan progres sederhana dengan PlayerPrefs.\\nTahap 4: Testing (2 minggu) - lakukan pengujian fungsi dengan Unity Test Framework dan uji kompatibilitas pada beberapa perangkat Android; uji usability terbatas dengan anak didampingi, gunakan lembar observasi dan kuesioner sederhana untuk masukan.\\nTahap 5: Dokumentasi (1 minggu) - susun laporan, dokumentasi desain, panduan penggunaan, dan catatan hasil pengujian menggunakan Microsoft Word serta diagram UML di draw.io.\\nTahap 6: Pilot, iterasi, dan finalisasi (7 minggu) - jalankan pilot terbatas di sekolah atau lingkungan belajar, perbaiki kendala berdasarkan observasi dan masukan guru, ulangi uji fungsi/usability, lalu siapkan build final dan evaluasi akhir. Total durasi: 18 minggu (sekitar 4 bulan).\",\"keywords\":[\"educational game\",\"Javanese script learning\",\"handwriting tracing\",\"mobile learning\",\"usability testing\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'educational game, Javanese script learning, handwriting tracing, mobile learning, usability testing' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=educational game+Javanese script learning+handwriting tracing+mobile learning+usability testing\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=educational game+Javanese script learning+handwriting tracing+mobile learning+usability testing\"}]},{\"judul\":\"Pengembangan Game Petualangan Kuis Aksara Sunda untuk Anak Menggunakan Unity, C#, dan SQLite\",\"deskripsi\":\"Latihan mengenali aksara Sunda dapat terasa monoton dan kurang memberi konteks penggunaan bagi anak. Game petualangan ini menyajikan misi berbasis pengenalan bentuk, pasangan bunyi, dan kuis bertingkat, dengan progres pemain yang disimpan secara lokal; outputnya adalah prototipe Android yang diuji dari sisi fungsi dan kemudahan penggunaan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - kaji game-based learning untuk anak, desain kuis bertingkat, dan materi aksara Sunda melalui Google Scholar; kelola sitasi dengan Zotero dan rangkum temuan di Notion.\\nTahap 2: Persiapan Data (2 minggu) - kurasi 20–30 aksara, pasangan bunyi, contoh soal, serta ilustrasi misi dari sumber yang dapat dipertanggungjawabkan; validasi soal dengan guru atau ahli bahasa, lalu susun bank soal di Google Sheets dan aset visual di Figma.\\nTahap 3: Development (4 minggu) - implementasikan game di Unity menggunakan C#; bangun peta misi, kuis pilihan ganda, sistem skor dan tingkat kesulitan, serta penyimpanan progres lokal menggunakan SQLite dengan plugin SQLite yang kompatibel dengan Unity.\\nTahap 4: Testing (2 minggu) - uji alur misi, validasi jawaban, dan penyimpanan data menggunakan Unity Test Framework serta pemeriksaan database dengan DB Browser for SQLite; lanjutkan uji usability terbatas dengan observasi dan kuesioner singkat.\\nTahap 5: Dokumentasi (1 minggu) - dokumentasikan kebutuhan, rancangan antarmuka, skema SQLite, hasil pengujian, serta panduan instalasi dengan Microsoft Word dan draw.io.\\nTahap 6: Pilot, iterasi, dan finalisasi (7 minggu) - lakukan pilot terbatas, tinjau apakah instruksi dan tingkat kesulitan dipahami anak, revisi soal atau navigasi berdasarkan masukan, lalu lakukan regresi dan siapkan build final. Total durasi: 18 minggu (sekitar 4 bulan).\",\"keywords\":[\"Sundanese script\",\"game-based learning\",\"educational adventure game\",\"adaptive quiz\",\"child-computer interaction\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Sundanese script, game-based learning, educational adventure game, adaptive quiz, child-computer interaction' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Sundanese script+game-based learning+educational adventure game+adaptive quiz+child-computer interaction\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Sundanese script+game-based learning+educational adventure game+adaptive quiz+child-computer interaction\"}]},{\"judul\":\"Rancang Bangun Game Kartu Memori Aksara Lontara dengan Tingkat Kesulitan Adaptif Berbasis Aturan Menggunakan Unity dan C#\",\"deskripsi\":\"Anak dapat kesulitan menghafal hubungan antara bentuk aksara Lontara dan bunyinya jika latihan tidak bervariasi atau tidak menyesuaikan kemampuan. Game kartu memori ini memasangkan aksara dengan bunyi dan mengatur tingkat kesulitan berdasarkan akurasi serta waktu bermain; outputnya adalah aplikasi Android beserta evaluasi fungsi dan penerimaan pengguna.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - telaah metode memory game, gamifikasi, dan adaptasi kesulitan berbasis aturan untuk pembelajaran anak melalui Google Scholar; gunakan Zotero untuk referensi dan Google Sheets untuk matriks kajian.\\nTahap 2: Persiapan Data (2 minggu) - kurasi 15–20 aksara Lontara beserta bunyi dan contoh pasangan kartu dari sumber tepercaya; minta peninjauan guru atau pemerhati bahasa, lalu siapkan kartu digital dengan Figma dan daftar konten di Google Sheets.\\nTahap 3: Development (4 minggu) - buat aplikasi Android dengan Unity dan C#; implementasikan mekanik membalik dan mencocokkan kartu, timer, skor, serta aturan adaptif sederhana yang menambah jumlah pasangan setelah beberapa ronde berhasil atau menguranginya setelah kesalahan berulang.\\nTahap 4: Testing (2 minggu) - verifikasi mekanik kartu dan aturan adaptif menggunakan Unity Test Framework; lakukan uji perangkat Android, lalu uji usability terbatas dengan observasi dan kuesioner singkat kepada anak serta pendamping.\\nTahap 5: Dokumentasi (1 minggu) - susun laporan, diagram alur aturan adaptif, dokumentasi aset, panduan penggunaan, dan hasil uji menggunakan Microsoft Word serta draw.io.\\nTahap 6: Pilot, iterasi, dan finalisasi (7 minggu) - lakukan pilot terbatas untuk mengamati kesesuaian tingkat kesulitan dan durasi permainan, revisi aturan berdasarkan temuan, jalankan pengujian ulang, serta siapkan aplikasi final. Total durasi: 18 minggu (sekitar 4 bulan).\",\"keywords\":[\"Lontara script\",\"memory matching game\",\"adaptive difficulty\",\"educational game design\",\"mobile learning\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Lontara script, memory matching game, adaptive difficulty, educational game design, mobile learning' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Lontara script+memory matching game+adaptive difficulty+educational game design+mobile learning\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Lontara script+memory matching game+adaptive difficulty+educational game design+mobile learning\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

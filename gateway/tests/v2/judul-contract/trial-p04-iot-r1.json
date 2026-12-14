@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T08:58:51+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 4,
+    "profile_id": "p04-iot",
+    "repeat": 1,
+    "started_at": "2026-12-14T08:58:33+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Internet of Things. Minat: pemantauan kualitas udara dalam ruangan dengan sensor murah. Kompetensi: Arduino, ESP32, C++, MQTT."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 17583.6,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Rancang Bangun Sistem Pemantauan PM2.5 dan Suhu-Kelembapan Ruangan Berbasis ESP32, PMS5003, dan MQTT\",\"deskripsi\":\"Pemantauan partikulat di dalam ruangan sering terkendala biaya alat ukur komersial dan kurangnya pencatatan data berkelanjutan. Penelitian ini membangun node ESP32 dengan sensor PMS5003 dan sensor suhu-kelembapan, lalu mengirimkan data melalui MQTT ke dashboard; keluarannya berupa prototipe pemantauan, data historis, dan evaluasi pembacaan sensor terhadap alat pembanding.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau penelitian sensor PM murah, karakteristik PMS5003, dan arsitektur MQTT menggunakan Google Scholar, IEEE Xplore, Zotero, serta datasheet sensor.\\nTahap 2: Persiapan Data (2 minggu) - Rakit ESP32, PMS5003, dan sensor BME280; lakukan uji baca awal dan kumpulkan data bersamaan dengan alat PM2.5 pembanding di beberapa kondisi ruangan. Gunakan Arduino IDE, serial monitor, dan spreadsheet LibreOffice untuk pencatatan.\\nTahap 3: Development (4 minggu) - Implementasikan pembacaan sensor dan pengiriman MQTT menggunakan C++ di Arduino IDE serta PubSubClient; simpan data dengan Mosquitto dan InfluxDB, lalu buat dashboard Grafana untuk grafik waktu nyata dan historis.\\nTahap 4: Testing (2 minggu) - Uji fungsionalitas sensor, kestabilan koneksi dan pengiriman MQTT, serta kehilangan paket; bandingkan hasil terhadap alat pembanding menggunakan MAE dan RMSE yang dihitung dengan Python, pandas, dan scikit-learn.\\nTahap 5: Dokumentasi (1 minggu) - Susun laporan, diagram rangkaian, panduan instalasi, dan dokumentasi kode menggunakan draw.io, Git, dan Microsoft Word atau LibreOffice Writer. Durasi kerja inti 11 minggu; total kalender ditargetkan 4 bulan dengan waktu tambahan untuk pengadaan komponen, penjadwalan pengukuran, konsultasi, dan revisi.\",\"keywords\":[\"Low-cost particulate matter sensors\",\"Indoor air quality monitoring\",\"ESP32 IoT\",\"MQTT data acquisition\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Low-cost particulate matter sensors, Indoor air quality monitoring, ESP32 IoT, MQTT data acquisition' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Low-cost particulate matter sensors+Indoor air quality monitoring+ESP32 IoT+MQTT data acquisition\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Low-cost particulate matter sensors+Indoor air quality monitoring+ESP32 IoT+MQTT data acquisition\"}]},{\"judul\":\"Sistem Pemantauan CO2 dan Rekomendasi Ventilasi Ruangan Menggunakan ESP32, MH-Z19B, dan MQTT\",\"deskripsi\":\"Kadar CO2 yang meningkat dapat menjadi indikator bahwa ventilasi ruangan perlu diperhatikan, tetapi pengukuran berkelanjutan tidak selalu tersedia. Penelitian ini mengembangkan pemantau CO2, suhu, dan kelembapan dengan ESP32 serta MH-Z19B, disertai notifikasi ketika ambang yang ditentukan terlampaui; keluarannya berupa prototipe, dashboard, dan evaluasi aturan rekomendasi ventilasi, bukan diagnosis kesehatan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari pemantauan CO2 dalam ruangan, batas dan interpretasi pengukuran, serta desain notifikasi IoT melalui Google Scholar, IEEE Xplore, Zotero, dan datasheet MH-Z19B.\\nTahap 2: Persiapan Data (2 minggu) - Rakit ESP32, MH-Z19B, dan BME280; periksa respons sensor pada beberapa kondisi ruangan dan catat CO2, suhu, kelembapan, waktu, serta kondisi ventilasi. Gunakan Arduino IDE, serial monitor, dan CSV yang dikelola dengan Python serta pandas.\\nTahap 3: Development (4 minggu) - Buat firmware C++ untuk membaca sensor dan menerbitkan data melalui MQTT menggunakan PubSubClient; gunakan Mosquitto, Node-RED, dan InfluxDB untuk mengolah aliran data, menyimpan riwayat, menampilkan dashboard, dan mengirim notifikasi berdasarkan ambang yang dapat dikonfigurasi.\\nTahap 4: Testing (2 minggu) - Lakukan uji fungsional sensor, uji koneksi MQTT, dan uji notifikasi pada skenario perubahan ventilasi; ukur latensi notifikasi dan kelengkapan data, lalu analisis variasi pembacaan menggunakan Python, pandas, dan matplotlib.\\nTahap 5: Dokumentasi (1 minggu) - Buat dokumentasi rangkaian, konfigurasi broker, prosedur kalibrasi awal, hasil pengujian, dan panduan penggunaan menggunakan draw.io, Git, dan Microsoft Word atau LibreOffice Writer. Durasi kerja inti 11 minggu; total kalender ditargetkan 4 bulan termasuk pengadaan, akses lokasi uji, konsultasi, pengulangan pengukuran, dan revisi.\",\"keywords\":[\"Indoor carbon dioxide monitoring\",\"Ventilation recommendation\",\"MH-Z19B sensor\",\"MQTT notification system\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Indoor carbon dioxide monitoring, Ventilation recommendation, MH-Z19B sensor, MQTT notification system' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Indoor carbon dioxide monitoring+Ventilation recommendation+MH-Z19B sensor+MQTT notification system\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Indoor carbon dioxide monitoring+Ventilation recommendation+MH-Z19B sensor+MQTT notification system\"}]},{\"judul\":\"Prediksi Tren PM2.5 Dalam Ruangan Berbasis Data Sensor PMS5003 pada ESP32 dan MQTT\",\"deskripsi\":\"Pembacaan kualitas udara secara langsung menunjukkan kondisi saat ini, tetapi belum memberi gambaran tren jangka pendek untuk membantu pengguna mengantisipasi kenaikan partikulat. Penelitian ini mengumpulkan data PMS5003 melalui ESP32 dan MQTT, kemudian membangun serta mengevaluasi model prediksi sederhana; keluarannya berupa dataset, model analisis di Python, dan dashboard yang menampilkan nilai aktual serta prediksi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau studi prediksi kualitas udara, faktor yang memengaruhi PM2.5 dalam ruangan, dan metode regresi deret waktu sederhana menggunakan Google Scholar, IEEE Xplore, Zotero, dan dokumentasi scikit-learn.\\nTahap 2: Persiapan Data (2 minggu) - Rakit ESP32 dan PMS5003, kumpulkan data PM2.5 bertimestamp di beberapa sesi dan kondisi ruangan, lalu periksa data hilang, pencilan, serta konsistensi interval. Gunakan Arduino IDE, Mosquitto, Python, pandas, dan Jupyter Notebook; simpan data sebagai CSV.\\nTahap 3: Development (4 minggu) - Buat pengiriman data sensor menggunakan C++ dan PubSubClient; simpan data pada InfluxDB. Olah data dan bandingkan model baseline (nilai terakhir), regresi linear, dan Random Forest menggunakan Python, pandas, dan scikit-learn; tampilkan data aktual dan prediksi pada Grafana.\\nTahap 4: Testing (2 minggu) - Pisahkan data berdasarkan urutan waktu agar data masa depan tidak bocor ke pelatihan; evaluasi MAE, RMSE, dan kestabilan hasil pada beberapa sesi pengukuran. Uji pula kelengkapan aliran MQTT dan pembaruan dashboard menggunakan Python, scikit-learn, dan Mosquitto.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan rancangan perangkat, proses pengumpulan data, pembagian data, parameter model, hasil evaluasi, dan batasan prediksi menggunakan Jupyter Notebook, Git, draw.io, dan Microsoft Word atau LibreOffice Writer. Durasi kerja inti 11 minggu; total kalender ditargetkan 5 bulan, termasuk pengumpulan data tambahan, validasi di lokasi berbeda, konsultasi, dan revisi.\",\"keywords\":[\"Indoor PM2.5 prediction\",\"Low-cost air quality sensors\",\"Time series forecasting\",\"Random Forest regression\",\"ESP32 MQTT\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Indoor PM2.5 prediction, Low-cost air quality sensors, Time series forecasting, Random Forest regression, ESP32 MQTT' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Indoor PM2.5 prediction+Low-cost air quality sensors+Time series forecasting+Random Forest regression+ESP32 MQTT\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Indoor PM2.5 prediction+Low-cost air quality sensors+Time series forecasting+Random Forest regression+ESP32 MQTT\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

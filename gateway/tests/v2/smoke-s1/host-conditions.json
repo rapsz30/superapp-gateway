@@ -1,0 +1,388 @@
+﻿{
+    "metadata":  {
+                     "commit_hash":  "d4a75507a458e03dead881e24e321cdbb07601e8",
+                     "recorded_at":  "2026-12-12T16:00:42+07:00",
+                     "scope":  "s1-host-conditions",
+                     "llm_model":  "judul=gpt-6-luna; matkul=gpt-6-luna; microcred=gpt-6-luna",
+                     "llm_called":  false,
+                     "docker_version":  "29.8.0",
+                     "image_versions":  {
+                                            "auth-verifier":  {
+                                                                  "container":  "superapp-auth-verifier-1",
+                                                                  "image":  "superapp-auth-verifier",
+                                                                  "image_id":  "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+                                                              },
+                                            "db":  {
+                                                       "container":  "superapp-db-1",
+                                                       "image":  "postgres:15.5",
+                                                       "image_id":  "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+                                                   },
+                                            "judul-api":  {
+                                                              "container":  "superapp-judul-api-1",
+                                                              "image":  "superapp-judul-api",
+                                                              "image_id":  "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+                                                          },
+                                            "matkul":  {
+                                                           "container":  "superapp-matkul-1",
+                                                           "image":  "superapp-matkul",
+                                                           "image_id":  "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+                                                       },
+                                            "microcred-api":  {
+                                                                  "container":  "superapp-microcred-api-1",
+                                                                  "image":  "superapp-microcred-api",
+                                                                  "image_id":  "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+                                                              },
+                                            "microcred-worker":  {
+                                                                     "container":  "superapp-microcred-worker-1",
+                                                                     "image":  "superapp-microcred-worker",
+                                                                     "image_id":  "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+                                                                 },
+                                            "nginx":  {
+                                                          "container":  "superapp-nginx-1",
+                                                          "image":  "nginx:1.27-alpine",
+                                                          "image_id":  "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+                                                      },
+                                            "pocketbase":  {
+                                                               "container":  "superapp-pocketbase-1",
+                                                               "image":  "superapp-pocketbase",
+                                                               "image_id":  "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+                                                           },
+                                            "redis":  {
+                                                          "container":  "superapp-redis-1",
+                                                          "image":  "redis:7.2",
+                                                          "image_id":  "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+                                                      },
+                                            "grafana/k6":  {
+                                                               "image":  "grafana/k6:latest",
+                                                               "image_id":  "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+                                                               "repo_digest":  "grafana/k6@sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e"
+                                                           }
+                                        }
+                 },
+    "snapshots":  [
+                      {
+                          "recorded_at":  "2026-12-12T15:54:03+07:00",
+                          "scenario":  "s1a-healthz-100rps",
+                          "repeat":  1,
+                          "cpu_idle_pct":  14.5,
+                          "free_mem_kb":  512908,
+                          "free_mem_mib":  500.9,
+                          "total_mem_mib":  7883.2,
+                          "free_mem_pct":  6.35,
+                          "top_processes":  [
+                                                {
+                                                    "name":  "Memory Compression",
+                                                    "mem_mb":  512.9
+                                                },
+                                                {
+                                                    "name":  "vmmemWSL",
+                                                    "mem_mb":  496.3
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  271
+                                                },
+                                                {
+                                                    "name":  "WindowsTerminal",
+                                                    "mem_mb":  248.7
+                                                },
+                                                {
+                                                    "name":  "MsMpEng",
+                                                    "mem_mb":  177.7
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  168.1
+                                                }
+                                            ]
+                      },
+                      {
+                          "recorded_at":  "2026-12-12T15:54:58+07:00",
+                          "scenario":  "s1a-healthz-100rps",
+                          "repeat":  2,
+                          "cpu_idle_pct":  48.29,
+                          "free_mem_kb":  802044,
+                          "free_mem_mib":  783.2,
+                          "total_mem_mib":  7883.2,
+                          "free_mem_pct":  9.94,
+                          "top_processes":  [
+                                                {
+                                                    "name":  "vmmemWSL",
+                                                    "mem_mb":  474.8
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  310.7
+                                                },
+                                                {
+                                                    "name":  "Memory Compression",
+                                                    "mem_mb":  245.8
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  163.7
+                                                },
+                                                {
+                                                    "name":  "MsMpEng",
+                                                    "mem_mb":  144.8
+                                                },
+                                                {
+                                                    "name":  "chrome",
+                                                    "mem_mb":  137.8
+                                                }
+                                            ]
+                      },
+                      {
+                          "recorded_at":  "2026-12-12T15:55:37+07:00",
+                          "scenario":  "s1a-healthz-100rps",
+                          "repeat":  3,
+                          "cpu_idle_pct":  30.76,
+                          "free_mem_kb":  714776,
+                          "free_mem_mib":  698,
+                          "total_mem_mib":  7883.2,
+                          "free_mem_pct":  8.85,
+                          "top_processes":  [
+                                                {
+                                                    "name":  "vmmemWSL",
+                                                    "mem_mb":  536.3
+                                                },
+                                                {
+                                                    "name":  "chrome",
+                                                    "mem_mb":  278.1
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  277.1
+                                                },
+                                                {
+                                                    "name":  "Memory Compression",
+                                                    "mem_mb":  272.8
+                                                },
+                                                {
+                                                    "name":  "MsMpEng",
+                                                    "mem_mb":  132.1
+                                                },
+                                                {
+                                                    "name":  "com.docker.backend",
+                                                    "mem_mb":  105.2
+                                                }
+                                            ]
+                      },
+                      {
+                          "recorded_at":  "2026-12-12T15:56:17+07:00",
+                          "scenario":  "s1b-gw-tracks-100rps",
+                          "repeat":  1,
+                          "cpu_idle_pct":  17.65,
+                          "free_mem_kb":  767636,
+                          "free_mem_mib":  749.6,
+                          "total_mem_mib":  7883.2,
+                          "free_mem_pct":  9.51,
+                          "top_processes":  [
+                                                {
+                                                    "name":  "vmmemWSL",
+                                                    "mem_mb":  488.7
+                                                },
+                                                {
+                                                    "name":  "Memory Compression",
+                                                    "mem_mb":  252.3
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  245.1
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  154.6
+                                                },
+                                                {
+                                                    "name":  "MsMpEng",
+                                                    "mem_mb":  152.7
+                                                },
+                                                {
+                                                    "name":  "WindowsTerminal",
+                                                    "mem_mb":  152.3
+                                                }
+                                            ]
+                      },
+                      {
+                          "recorded_at":  "2026-12-12T15:57:09+07:00",
+                          "scenario":  "s1b-gw-tracks-100rps",
+                          "repeat":  2,
+                          "cpu_idle_pct":  43.13,
+                          "free_mem_kb":  777380,
+                          "free_mem_mib":  759.2,
+                          "total_mem_mib":  7883.2,
+                          "free_mem_pct":  9.63,
+                          "top_processes":  [
+                                                {
+                                                    "name":  "vmmemWSL",
+                                                    "mem_mb":  582.5
+                                                },
+                                                {
+                                                    "name":  "Memory Compression",
+                                                    "mem_mb":  526.1
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  261.7
+                                                },
+                                                {
+                                                    "name":  "MsMpEng",
+                                                    "mem_mb":  131.5
+                                                },
+                                                {
+                                                    "name":  "com.docker.backend",
+                                                    "mem_mb":  117.9
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  90
+                                                }
+                                            ]
+                      },
+                      {
+                          "recorded_at":  "2026-12-12T15:57:51+07:00",
+                          "scenario":  "s1b-gw-tracks-100rps",
+                          "repeat":  3,
+                          "cpu_idle_pct":  87.55,
+                          "free_mem_kb":  848200,
+                          "free_mem_mib":  828.3,
+                          "total_mem_mib":  7883.2,
+                          "free_mem_pct":  10.51,
+                          "top_processes":  [
+                                                {
+                                                    "name":  "vmmemWSL",
+                                                    "mem_mb":  628.7
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  265.5
+                                                },
+                                                {
+                                                    "name":  "Memory Compression",
+                                                    "mem_mb":  212.8
+                                                },
+                                                {
+                                                    "name":  "MsMpEng",
+                                                    "mem_mb":  160.4
+                                                },
+                                                {
+                                                    "name":  "agy",
+                                                    "mem_mb":  122
+                                                },
+                                                {
+                                                    "name":  "com.docker.backend",
+                                                    "mem_mb":  109.2
+                                                }
+                                            ]
+                      },
+                      {
+                          "recorded_at":  "2026-12-12T15:58:30+07:00",
+                          "scenario":  "s1c-direct-tracks-100rps",
+                          "repeat":  1,
+                          "cpu_idle_pct":  32.74,
+                          "free_mem_kb":  827968,
+                          "free_mem_mib":  808.6,
+                          "total_mem_mib":  7883.2,
+                          "free_mem_pct":  10.26,
+                          "top_processes":  [
+                                                {
+                                                    "name":  "vmmemWSL",
+                                                    "mem_mb":  565.2
+                                                },
+                                                {
+                                                    "name":  "Memory Compression",
+                                                    "mem_mb":  374.8
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  272
+                                                },
+                                                {
+                                                    "name":  "chrome",
+                                                    "mem_mb":  160.4
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  154.7
+                                                },
+                                                {
+                                                    "name":  "MsMpEng",
+                                                    "mem_mb":  132.1
+                                                }
+                                            ]
+                      },
+                      {
+                          "recorded_at":  "2026-12-12T15:59:22+07:00",
+                          "scenario":  "s1c-direct-tracks-100rps",
+                          "repeat":  2,
+                          "cpu_idle_pct":  75.46,
+                          "free_mem_kb":  861944,
+                          "free_mem_mib":  841.7,
+                          "total_mem_mib":  7883.2,
+                          "free_mem_pct":  10.68,
+                          "top_processes":  [
+                                                {
+                                                    "name":  "vmmemWSL",
+                                                    "mem_mb":  659.2
+                                                },
+                                                {
+                                                    "name":  "Memory Compression",
+                                                    "mem_mb":  428.4
+                                                },
+                                                {
+                                                    "name":  "chrome",
+                                                    "mem_mb":  274.4
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  149.6
+                                                },
+                                                {
+                                                    "name":  "MsMpEng",
+                                                    "mem_mb":  118.6
+                                                },
+                                                {
+                                                    "name":  "com.docker.backend",
+                                                    "mem_mb":  114.5
+                                                }
+                                            ]
+                      },
+                      {
+                          "recorded_at":  "2026-12-12T16:00:02+07:00",
+                          "scenario":  "s1c-direct-tracks-100rps",
+                          "repeat":  3,
+                          "cpu_idle_pct":  52.87,
+                          "free_mem_kb":  786872,
+                          "free_mem_mib":  768.4,
+                          "total_mem_mib":  7883.2,
+                          "free_mem_pct":  9.75,
+                          "top_processes":  [
+                                                {
+                                                    "name":  "vmmemWSL",
+                                                    "mem_mb":  572.6
+                                                },
+                                                {
+                                                    "name":  "Code",
+                                                    "mem_mb":  275.5
+                                                },
+                                                {
+                                                    "name":  "Memory Compression",
+                                                    "mem_mb":  261.8
+                                                },
+                                                {
+                                                    "name":  "chrome",
+                                                    "mem_mb":  164.8
+                                                },
+                                                {
+                                                    "name":  "MsMpEng",
+                                                    "mem_mb":  127.4
+                                                },
+                                                {
+                                                    "name":  "agy",
+                                                    "mem_mb":  125.3
+                                                }
+                                            ]
+                      }
+                  ]
+}

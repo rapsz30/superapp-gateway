@@ -1,0 +1,530 @@
+﻿{
+    "metadata":  {
+                     "commit_hash":  "d4a75507a458e03dead881e24e321cdbb07601e8",
+                     "recorded_at":  "2026-12-12T16:00:43+07:00",
+                     "scope":  "s1-summary-medians",
+                     "llm_model":  "judul=gpt-6-luna; matkul=gpt-6-luna; microcred=gpt-6-luna",
+                     "llm_called":  false,
+                     "docker_version":  "29.8.0",
+                     "image_versions":  {
+                                            "auth-verifier":  {
+                                                                  "container":  "superapp-auth-verifier-1",
+                                                                  "image":  "superapp-auth-verifier",
+                                                                  "image_id":  "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+                                                              },
+                                            "db":  {
+                                                       "container":  "superapp-db-1",
+                                                       "image":  "postgres:15.5",
+                                                       "image_id":  "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+                                                   },
+                                            "judul-api":  {
+                                                              "container":  "superapp-judul-api-1",
+                                                              "image":  "superapp-judul-api",
+                                                              "image_id":  "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+                                                          },
+                                            "matkul":  {
+                                                           "container":  "superapp-matkul-1",
+                                                           "image":  "superapp-matkul",
+                                                           "image_id":  "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+                                                       },
+                                            "microcred-api":  {
+                                                                  "container":  "superapp-microcred-api-1",
+                                                                  "image":  "superapp-microcred-api",
+                                                                  "image_id":  "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+                                                              },
+                                            "microcred-worker":  {
+                                                                     "container":  "superapp-microcred-worker-1",
+                                                                     "image":  "superapp-microcred-worker",
+                                                                     "image_id":  "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+                                                                 },
+                                            "nginx":  {
+                                                          "container":  "superapp-nginx-1",
+                                                          "image":  "nginx:1.27-alpine",
+                                                          "image_id":  "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+                                                      },
+                                            "pocketbase":  {
+                                                               "container":  "superapp-pocketbase-1",
+                                                               "image":  "superapp-pocketbase",
+                                                               "image_id":  "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+                                                           },
+                                            "redis":  {
+                                                          "container":  "superapp-redis-1",
+                                                          "image":  "redis:7.2",
+                                                          "image_id":  "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+                                                      },
+                                            "grafana/k6":  {
+                                                               "image":  "grafana/k6:latest",
+                                                               "image_id":  "sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e",
+                                                               "repo_digest":  "grafana/k6@sha256:3e4186aea62e11a45560bfc51e19eeafe82fc07ce069c78aff44b7ff893d9a5e"
+                                                           }
+                                        }
+                 },
+    "v1_reference_file":  "gateway/tests/perf/out-backup-20261030/summary-medians.json",
+    "gateway_overhead":  {
+                             "v2_gw_minus_direct_p50_ms":  4.12,
+                             "v2_gw_minus_direct_p95_ms":  188.72,
+                             "v1_gw_minus_direct_p50_ms":  null,
+                             "v1_gw_minus_direct_p95_ms":  null
+                         },
+    "scenarios":  [
+                      {
+                          "scenario":  "s1a-healthz-100rps",
+                          "group":  "S1",
+                          "repeats":  3,
+                          "aborted":  false,
+                          "abort_reason":  "",
+                          "p50_ms":  0.48,
+                          "p50_range_ms":  {
+                                               "min":  0.48,
+                                               "max":  0.49
+                                           },
+                          "p95_ms":  0.65,
+                          "p95_range_ms":  {
+                                               "min":  0.64,
+                                               "max":  0.75
+                                           },
+                          "p99_ms":  1.04,
+                          "p99_range_ms":  {
+                                               "min":  1,
+                                               "max":  1.35
+                                           },
+                          "avg_ms":  0.53,
+                          "reqs":  3001,
+                          "throughput_rps":  100.03,
+                          "error_rate_pct":  0,
+                          "dropped_iterations":  0,
+                          "vus_max":  50,
+                          "insufficient_vus_warning":  false,
+                          "timeouts":  0,
+                          "status_200":  3001,
+                          "container_peaks":  {
+                                                  "unruffled_germain":  {
+                                                                            "peak_cpu_pct":  344.05,
+                                                                            "peak_mem_mib":  67
+                                                                        },
+                                                  "superapp-nginx-1":  {
+                                                                           "peak_cpu_pct":  70.11,
+                                                                           "peak_mem_mib":  8
+                                                                       },
+                                                  "superapp-microcred-worker-1":  {
+                                                                                      "peak_cpu_pct":  0.48,
+                                                                                      "peak_mem_mib":  56.7
+                                                                                  },
+                                                  "superapp-microcred-api-1":  {
+                                                                                   "peak_cpu_pct":  78.37,
+                                                                                   "peak_mem_mib":  88.6
+                                                                               },
+                                                  "superapp-matkul-1":  {
+                                                                            "peak_cpu_pct":  23.91,
+                                                                            "peak_mem_mib":  175.8
+                                                                        },
+                                                  "superapp-db-1":  {
+                                                                        "peak_cpu_pct":  10.97,
+                                                                        "peak_mem_mib":  27.9
+                                                                    },
+                                                  "superapp-pocketbase-1":  {
+                                                                                "peak_cpu_pct":  7.54,
+                                                                                "peak_mem_mib":  11.3
+                                                                            },
+                                                  "superapp-redis-1":  {
+                                                                           "peak_cpu_pct":  3.47,
+                                                                           "peak_mem_mib":  8.3
+                                                                       },
+                                                  "superapp-judul-api-1":  {
+                                                                               "peak_cpu_pct":  47.63,
+                                                                               "peak_mem_mib":  86
+                                                                           },
+                                                  "superapp-auth-verifier-1":  {
+                                                                                   "peak_cpu_pct":  87.42,
+                                                                                   "peak_mem_mib":  44.8
+                                                                               },
+                                                  "busy_shannon":  {
+                                                                       "peak_cpu_pct":  14.57,
+                                                                       "peak_mem_mib":  33
+                                                                   },
+                                                  "jolly_cohen":  {
+                                                                      "peak_cpu_pct":  14.24,
+                                                                      "peak_mem_mib":  31.2
+                                                                  }
+                                              },
+                          "v1_comparison":  null,
+                          "runs":  [
+                                       {
+                                           "repeat":  1,
+                                           "warmup_sec":  10,
+                                           "reqs":  3001,
+                                           "rps":  100.03333333333333,
+                                           "p50_ms":  0.485636,
+                                           "p95_ms":  0.645532,
+                                           "p99_ms":  1.348513,
+                                           "avg_ms":  0.53501281739420237,
+                                           "err_rate_pct":  0,
+                                           "dropped_iterations":  0,
+                                           "vus_max":  50,
+                                           "insufficient_vus_warning":  false,
+                                           "timeouts":  0,
+                                           "status_200":  3001,
+                                           "status_400":  0,
+                                           "status_401":  0,
+                                           "status_413":  0,
+                                           "status_503":  0,
+                                           "status_5xx":  0,
+                                           "host_cpu_idle_pct":  14.5,
+                                           "host_free_mem_mib":  500.9
+                                       },
+                                       {
+                                           "repeat":  2,
+                                           "warmup_sec":  0,
+                                           "reqs":  3000,
+                                           "rps":  100,
+                                           "p50_ms":  0.4758525,
+                                           "p95_ms":  0.64358269999999984,
+                                           "p99_ms":  1.0410190299999915,
+                                           "avg_ms":  0.51431015166666616,
+                                           "err_rate_pct":  0,
+                                           "dropped_iterations":  0,
+                                           "vus_max":  50,
+                                           "insufficient_vus_warning":  false,
+                                           "timeouts":  0,
+                                           "status_200":  3000,
+                                           "status_400":  0,
+                                           "status_401":  0,
+                                           "status_413":  0,
+                                           "status_503":  0,
+                                           "status_5xx":  0,
+                                           "host_cpu_idle_pct":  48.29,
+                                           "host_free_mem_mib":  783.2
+                                       },
+                                       {
+                                           "repeat":  3,
+                                           "warmup_sec":  0,
+                                           "reqs":  3001,
+                                           "rps":  100.03333333333333,
+                                           "p50_ms":  0.475522,
+                                           "p95_ms":  0.748485,
+                                           "p99_ms":  0.999747,
+                                           "avg_ms":  0.52565958147284331,
+                                           "err_rate_pct":  0,
+                                           "dropped_iterations":  0,
+                                           "vus_max":  50,
+                                           "insufficient_vus_warning":  false,
+                                           "timeouts":  0,
+                                           "status_200":  3001,
+                                           "status_400":  0,
+                                           "status_401":  0,
+                                           "status_413":  0,
+                                           "status_503":  0,
+                                           "status_5xx":  0,
+                                           "host_cpu_idle_pct":  30.76,
+                                           "host_free_mem_mib":  698
+                                       }
+                                   ]
+                      },
+                      {
+                          "scenario":  "s1b-gw-tracks-100rps",
+                          "group":  "S1",
+                          "repeats":  3,
+                          "aborted":  false,
+                          "abort_reason":  "",
+                          "p50_ms":  10.01,
+                          "p50_range_ms":  {
+                                               "min":  8.65,
+                                               "max":  11.24
+                                           },
+                          "p95_ms":  435.87,
+                          "p95_range_ms":  {
+                                               "min":  93.95,
+                                               "max":  554.49
+                                           },
+                          "p99_ms":  518.52,
+                          "p99_range_ms":  {
+                                               "min":  511.28,
+                                               "max":  770.76
+                                           },
+                          "avg_ms":  85.71,
+                          "reqs":  2993,
+                          "throughput_rps":  99.77,
+                          "error_rate_pct":  0,
+                          "dropped_iterations":  7,
+                          "vus_max":  57,
+                          "insufficient_vus_warning":  false,
+                          "timeouts":  0,
+                          "status_200":  2993,
+                          "container_peaks":  {
+                                                  "quirky_antonelli":  {
+                                                                           "peak_cpu_pct":  18.69,
+                                                                           "peak_mem_mib":  35.1
+                                                                       },
+                                                  "superapp-nginx-1":  {
+                                                                           "peak_cpu_pct":  12.8,
+                                                                           "peak_mem_mib":  9.5
+                                                                       },
+                                                  "superapp-microcred-worker-1":  {
+                                                                                      "peak_cpu_pct":  0.23,
+                                                                                      "peak_mem_mib":  56.7
+                                                                                  },
+                                                  "superapp-microcred-api-1":  {
+                                                                                   "peak_cpu_pct":  143.15,
+                                                                                   "peak_mem_mib":  98.9
+                                                                               },
+                                                  "superapp-matkul-1":  {
+                                                                            "peak_cpu_pct":  22.78,
+                                                                            "peak_mem_mib":  176.4
+                                                                        },
+                                                  "superapp-db-1":  {
+                                                                        "peak_cpu_pct":  21.86,
+                                                                        "peak_mem_mib":  49.1
+                                                                    },
+                                                  "superapp-pocketbase-1":  {
+                                                                                "peak_cpu_pct":  3.51,
+                                                                                "peak_mem_mib":  14.1
+                                                                            },
+                                                  "superapp-redis-1":  {
+                                                                           "peak_cpu_pct":  1.89,
+                                                                           "peak_mem_mib":  8.6
+                                                                       },
+                                                  "superapp-judul-api-1":  {
+                                                                               "peak_cpu_pct":  44.99,
+                                                                               "peak_mem_mib":  85.7
+                                                                           },
+                                                  "superapp-auth-verifier-1":  {
+                                                                                   "peak_cpu_pct":  70.56,
+                                                                                   "peak_mem_mib":  46.1
+                                                                               },
+                                                  "sweet_darwin":  {
+                                                                       "peak_cpu_pct":  18.23,
+                                                                       "peak_mem_mib":  41.3
+                                                                   },
+                                                  "festive_kapitsa":  {
+                                                                          "peak_cpu_pct":  17.13,
+                                                                          "peak_mem_mib":  35
+                                                                      }
+                                              },
+                          "v1_comparison":  null,
+                          "runs":  [
+                                       {
+                                           "repeat":  1,
+                                           "warmup_sec":  10,
+                                           "reqs":  2993,
+                                           "rps":  99.766666666666666,
+                                           "p50_ms":  8.646571,
+                                           "p95_ms":  93.946414800000113,
+                                           "p99_ms":  511.27750471999985,
+                                           "avg_ms":  26.827423726695574,
+                                           "err_rate_pct":  0,
+                                           "dropped_iterations":  7,
+                                           "vus_max":  57,
+                                           "insufficient_vus_warning":  false,
+                                           "timeouts":  0,
+                                           "status_200":  2993,
+                                           "status_400":  0,
+                                           "status_401":  0,
+                                           "status_413":  0,
+                                           "status_503":  0,
+                                           "status_5xx":  0,
+                                           "host_cpu_idle_pct":  17.65,
+                                           "host_free_mem_mib":  749.6
+                                       },
+                                       {
+                                           "repeat":  2,
+                                           "warmup_sec":  0,
+                                           "reqs":  2977,
+                                           "rps":  99.233333333333334,
+                                           "p50_ms":  10.009935,
+                                           "p95_ms":  554.48887639999975,
+                                           "p99_ms":  770.75664567999979,
+                                           "avg_ms":  85.707869091031384,
+                                           "err_rate_pct":  0,
+                                           "dropped_iterations":  24,
+                                           "vus_max":  74,
+                                           "insufficient_vus_warning":  false,
+                                           "timeouts":  0,
+                                           "status_200":  2977,
+                                           "status_400":  0,
+                                           "status_401":  0,
+                                           "status_413":  0,
+                                           "status_503":  0,
+                                           "status_5xx":  0,
+                                           "host_cpu_idle_pct":  43.13,
+                                           "host_free_mem_mib":  759.2
+                                       },
+                                       {
+                                           "repeat":  3,
+                                           "warmup_sec":  0,
+                                           "reqs":  2996,
+                                           "rps":  99.86666666666666,
+                                           "p50_ms":  11.23606,
+                                           "p95_ms":  435.87027675,
+                                           "p99_ms":  518.5194542000005,
+                                           "avg_ms":  94.67819479672896,
+                                           "err_rate_pct":  0,
+                                           "dropped_iterations":  5,
+                                           "vus_max":  55,
+                                           "insufficient_vus_warning":  false,
+                                           "timeouts":  0,
+                                           "status_200":  2996,
+                                           "status_400":  0,
+                                           "status_401":  0,
+                                           "status_413":  0,
+                                           "status_503":  0,
+                                           "status_5xx":  0,
+                                           "host_cpu_idle_pct":  87.55,
+                                           "host_free_mem_mib":  828.3
+                                       }
+                                   ]
+                      },
+                      {
+                          "scenario":  "s1c-direct-tracks-100rps",
+                          "group":  "S1",
+                          "repeats":  3,
+                          "aborted":  false,
+                          "abort_reason":  "",
+                          "p50_ms":  5.89,
+                          "p50_range_ms":  {
+                                               "min":  5.77,
+                                               "max":  8.31
+                                           },
+                          "p95_ms":  247.15,
+                          "p95_range_ms":  {
+                                               "min":  97.54,
+                                               "max":  828.44
+                                           },
+                          "p99_ms":  749.84,
+                          "p99_range_ms":  {
+                                               "min":  685.81,
+                                               "max":  1383.42
+                                           },
+                          "avg_ms":  36.28,
+                          "reqs":  2981,
+                          "throughput_rps":  99.37,
+                          "error_rate_pct":  0,
+                          "dropped_iterations":  20,
+                          "vus_max":  69,
+                          "insufficient_vus_warning":  false,
+                          "timeouts":  0,
+                          "status_200":  2981,
+                          "container_peaks":  {
+                                                  "superapp-nginx-1":  {
+                                                                           "peak_cpu_pct":  4.1,
+                                                                           "peak_mem_mib":  8
+                                                                       },
+                                                  "superapp-microcred-worker-1":  {
+                                                                                      "peak_cpu_pct":  0.26,
+                                                                                      "peak_mem_mib":  56.8
+                                                                                  },
+                                                  "superapp-microcred-api-1":  {
+                                                                                   "peak_cpu_pct":  108,
+                                                                                   "peak_mem_mib":  101.8
+                                                                               },
+                                                  "superapp-matkul-1":  {
+                                                                            "peak_cpu_pct":  25.91,
+                                                                            "peak_mem_mib":  176.7
+                                                                        },
+                                                  "superapp-db-1":  {
+                                                                        "peak_cpu_pct":  21.31,
+                                                                        "peak_mem_mib":  54.9
+                                                                    },
+                                                  "superapp-pocketbase-1":  {
+                                                                                "peak_cpu_pct":  2.87,
+                                                                                "peak_mem_mib":  14
+                                                                            },
+                                                  "superapp-redis-1":  {
+                                                                           "peak_cpu_pct":  4.5,
+                                                                           "peak_mem_mib":  8.9
+                                                                       },
+                                                  "superapp-judul-api-1":  {
+                                                                               "peak_cpu_pct":  3.75,
+                                                                               "peak_mem_mib":  76.9
+                                                                           },
+                                                  "superapp-auth-verifier-1":  {
+                                                                                   "peak_cpu_pct":  47.66,
+                                                                                   "peak_mem_mib":  44.8
+                                                                               },
+                                                  "objective_murdock":  {
+                                                                            "peak_cpu_pct":  20.86,
+                                                                            "peak_mem_mib":  36.8
+                                                                        },
+                                                  "youthful_ardinghelli":  {
+                                                                               "peak_cpu_pct":  22.24,
+                                                                               "peak_mem_mib":  47.9
+                                                                           },
+                                                  "sharp_lehmann":  {
+                                                                        "peak_cpu_pct":  15.57,
+                                                                        "peak_mem_mib":  37.1
+                                                                    }
+                                              },
+                          "v1_comparison":  null,
+                          "runs":  [
+                                       {
+                                           "repeat":  1,
+                                           "warmup_sec":  10,
+                                           "reqs":  2981,
+                                           "rps":  99.36666666666666,
+                                           "p50_ms":  5.771087,
+                                           "p95_ms":  97.538757,
+                                           "p99_ms":  749.83843959999808,
+                                           "avg_ms":  29.092821643408232,
+                                           "err_rate_pct":  0,
+                                           "dropped_iterations":  20,
+                                           "vus_max":  69,
+                                           "insufficient_vus_warning":  false,
+                                           "timeouts":  0,
+                                           "status_200":  2981,
+                                           "status_400":  0,
+                                           "status_401":  0,
+                                           "status_413":  0,
+                                           "status_503":  0,
+                                           "status_5xx":  0,
+                                           "host_cpu_idle_pct":  32.74,
+                                           "host_free_mem_mib":  808.6
+                                       },
+                                       {
+                                           "repeat":  2,
+                                           "warmup_sec":  0,
+                                           "reqs":  2958,
+                                           "rps":  98.6,
+                                           "p50_ms":  8.3098825,
+                                           "p95_ms":  828.43850730000008,
+                                           "p99_ms":  1383.4197849599984,
+                                           "avg_ms":  162.25521984617964,
+                                           "err_rate_pct":  0,
+                                           "dropped_iterations":  43,
+                                           "vus_max":  92,
+                                           "insufficient_vus_warning":  false,
+                                           "timeouts":  0,
+                                           "status_200":  2958,
+                                           "status_400":  0,
+                                           "status_401":  0,
+                                           "status_413":  0,
+                                           "status_503":  0,
+                                           "status_5xx":  0,
+                                           "host_cpu_idle_pct":  75.46,
+                                           "host_free_mem_mib":  841.7
+                                       },
+                                       {
+                                           "repeat":  3,
+                                           "warmup_sec":  0,
+                                           "reqs":  2983,
+                                           "rps":  99.433333333333337,
+                                           "p50_ms":  5.890296,
+                                           "p95_ms":  247.14914110000032,
+                                           "p99_ms":  685.81050287999949,
+                                           "avg_ms":  36.280757196781742,
+                                           "err_rate_pct":  0,
+                                           "dropped_iterations":  17,
+                                           "vus_max":  67,
+                                           "insufficient_vus_warning":  false,
+                                           "timeouts":  0,
+                                           "status_200":  2983,
+                                           "status_400":  0,
+                                           "status_401":  0,
+                                           "status_413":  0,
+                                           "status_503":  0,
+                                           "status_5xx":  0,
+                                           "host_cpu_idle_pct":  52.87,
+                                           "host_free_mem_mib":  768.4
+                                       }
+                                   ]
+                      }
+                  ]
+}

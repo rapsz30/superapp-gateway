@@ -1,0 +1,540 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:29:55+07:00",
+    "scope": "microcred-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T09:25:37+07:00",
+    "run_started_utc": "2026-12-14T02:25:37Z",
+    "planned_cycles": 30,
+    "pause_sec": 2.0,
+    "poll_timeout_sec": 120.0
+  },
+  "cycle": {
+    "sequence": 16,
+    "pattern_id": "irrelevant",
+    "started_at": "2026-12-14T09:29:40+07:00",
+    "since_utc": "2026-12-14T02:29:40Z",
+    "assessment_id": "a9504d73-40d6-4cee-82d0-d63e410a3ffb"
+  },
+  "http": {
+    "register_login_ok": true,
+    "start_status": 200,
+    "submit_status": 200,
+    "result_status": 200
+  },
+  "status_response": {
+    "assessment_id": "a9504d73-40d6-4cee-82d0-d63e410a3ffb",
+    "status": "completed",
+    "submitted_at": "2026-12-14T02:29:52.271217+00:00",
+    "completed_at": "2026-12-14T02:29:52.271247+00:00",
+    "degraded": true,
+    "overall_progress": 100.0,
+    "stages": [
+      {
+        "name": "rule_score",
+        "status": "completed",
+        "percentage": 100.0
+      },
+      {
+        "name": "gpt",
+        "status": "completed",
+        "percentage": 100.0
+      },
+      {
+        "name": "rag",
+        "status": "completed",
+        "percentage": 100.0
+      },
+      {
+        "name": "fusion",
+        "status": "completed",
+        "percentage": 100.0
+      }
+    ],
+    "jobs": [
+      {
+        "job_type": "rag",
+        "status": "completed",
+        "attempts": 1,
+        "max_attempts": 3,
+        "started_at": "2026-12-14T02:29:48.637552+00:00",
+        "completed_at": "2026-12-14T02:29:52.198972+00:00",
+        "error": null,
+        "progress_percentage": 100.0,
+        "progress_step": "Completed"
+      },
+      {
+        "job_type": "fusion",
+        "status": "completed",
+        "attempts": 1,
+        "max_attempts": 3,
+        "started_at": "2026-12-14T02:29:52.237753+00:00",
+        "completed_at": "2026-12-14T02:29:52.271247+00:00",
+        "error": null,
+        "progress_percentage": 0.0,
+        "progress_step": "Queued"
+      },
+      {
+        "job_type": "gpt",
+        "status": "completed",
+        "attempts": 1,
+        "max_attempts": 3,
+        "started_at": "2026-12-14T02:29:41.395072+00:00",
+        "completed_at": "2026-12-14T02:29:48.626555+00:00",
+        "error": null,
+        "progress_percentage": 100.0,
+        "progress_step": "Completed"
+      }
+    ],
+    "webhook_url": null
+  },
+  "result_response": {
+    "assessment_id": "a9504d73-40d6-4cee-82d0-d63e410a3ffb",
+    "status": "completed",
+    "completed": true,
+    "summary": "**Halo, Mahasiswa Uji Kontrak!** **Terima kasih telah menyelesaikan asesmen Backend Engineer.** Skor keseluruhan: **388.2 poin**. Keinginan Anda mempelajari **terraform, mongodb, gcp** adalah langkah awal yang baik!\n\n**Rincian Skor & Wawasan**\n\n• **Teori:** 0.0 poin\n  Dasar teori Anda masih perlu diperkuat. Mulailah dengan kursus yang ramah bagi pemula dan mencakup konsep-konsep dasar, kemudian tingkatkan kemampuan melalui latihan praktik. Jangan terburu-buru, karena menguasai dasar adalah kunci keberhasilan jangka panjang.\n\n• **Kualitas Esai:** 48.2 poin\n  Masih ada ruang untuk meningkatkan kemampuan Anda menjelaskan konsep teknis. Jawaban esai Anda menunjukkan celah pemahaman pada **rate-limiting, api, auth-implementation, http-authz, database-indexing, idempotency, microservice**, dan **http-methods**. Fokuslah mempelajari topik-topik tersebut, menyusun pemikiran secara logis, dan menjelaskan alasan di balik keputusan teknis. Membaca blog teknis dan dokumentasi dapat membantu.\n\n• **Kesesuaian Profil:** 340.0 poin\n  Dengan skor profil **340.0 poin**, Anda memiliki pengalaman yang signifikan di bidang Backend Engineer. Perjalanan coding dan portofolio proyek Anda menunjukkan fondasi praktis yang solid. Anda tertarik mempelajari **terraform**, **mongodb**, dan **gcp**. Dari **pengalaman proyek Q7** Anda, Anda melaporkan **3 proyek** pada **proyek pribadi** dan **proyek kampus/bootcamp**. Preferensi belajar Anda: durasi apa pun, kursus gratis maupun berbayar. **Penilaian Kesiapan:** Untuk target Anda **terraform, mongodb, gcp**, Skor Anda saat ini **388.2 / 1000.0 poin**, sehingga Anda belum siap. Ambang kesiapan minimum: **773.0 / 1000.0 poin**.\nRincian ambang batas: basis **700.0 poin** + kompleksitas **+33.0 poin** + kesenjangan prasyarat **+60.0 poin** - bonus pengalaman **20.0 poin** = ambang batas akhir **773.0 poin**.\n\n**Prioritas Tindakan:** Kerjakan **Fondasi Wajib** lebih dulu agar transisi ke topik lanjutan lebih aman dan efektif.\n\nKeputusan ini menggabungkan performa **teori**, **esai**, dan **profil** Anda. **Rekomendasi:** Selesaikan **Fondasi Wajib** terlebih dahulu, lalu lanjutkan ke **Jalur Target**.\n\n\n**Personalized Learning Path**\n\nRecommendations are ranked using your **theoretical**, **essay**, and **profile** results, then filtered by your **payment** and **content duration** preferences.\n\nTarget Path is aspirational. Complete Mandatory Foundation first to reduce learning failure risk. Mandatory Foundation includes one Target Bridge course for alignment. Mandatory Target Bridge was selected after relaxing duration/payment filters to avoid sparse results. Target Path was broadened by relaxing duration/payment filters while preserving target-topic relevance. Some target technologies are not available in the current course catalog: terraform, gcp.\n\nTarget coverage in current recommendations: **1/3 keywords (33.0%)**.\nUnavailable in current catalog: terraform, gcp.\n\nYour current score is **388.2 / 1000.0 poin**, below the minimum readiness threshold (**773.0 / 1000.0 poin**). Prioritize **Mandatory Foundation** first, then continue to **Target Path** once your fundamentals are stronger.\nRincian ambang batas: basis **700.0 poin** + kompleksitas **+33.0 poin** + kesenjangan prasyarat **+60.0 poin** - bonus pengalaman **20.0 poin** = ambang batas akhir **773.0 poin**.\n\n**Mandatory Foundation (Top 5)**\n\n1. **The Web Developer Bootcamp**\n   • Recommendation reason: Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 121,584 students • 27445 reviews • Beginner-friendly\n   • Difficulty level: All Levels\n   • Match score: 0.41/1.0 (Somewhat Relevant)\n\n2. **The Complete Web Developer Course 2.0**\n   • Recommendation reason: Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 114,512 students • 22412 reviews • Beginner-friendly\n   • Difficulty level: All Levels\n   • Match score: 0.41/1.0 (Somewhat Relevant)\n\n3. **Learn and Understand NodeJS**\n   • Recommendation reason: Mandatory Foundation • Role-aligned fallback recommendation • Covers: java, node • 58,208 students • 11123 reviews • Beginner-friendly\n   • Difficulty level: All Levels\n   • Match score: 0.41/1.0 (Somewhat Relevant)\n\n4. **Build Your First Website in 1 Week with HTML5 and CSS3**\n   • Recommendation reason: Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 120,291 students • 5924 reviews • Beginner-friendly\n   • Difficulty level: Beginner Level\n   • Match score: 0.40/1.0 (Somewhat Relevant)\n\n5. **Build a Real Time web app in node.js , Angular.js, mongoDB**\n   • Recommendation reason: Mandatory Foundation • Target Bridge • Matches your interest in: mongodb • Beginner level • 4.0h duration\n   • Preference match: Matches interest: mongodb\n   • Difficulty level: All Levels\n   • Match score: 0.31/1.0 (Somewhat Relevant)\n\n**Target Path (Top 5)**\n\n1. **MongooseJS Essentials - Learn MongoDB for Node.js**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • Free course • 0.7h duration • 21,682 students\n   • Preference match: Matches interest: mongodb\n   • Difficulty level: Beginner Level\n   • Match score: 0.47/1.0 (Somewhat Relevant)\n\n2. **The Complete Developers Guide to MongoDB**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • 13.5h duration • 10,945 students\n   • Preference match: Matches interest: mongodb\n   • Difficulty level: All Levels\n   • Match score: 0.44/1.0 (Somewhat Relevant)\n\n3. **Beginner API development in Node, Express, ES6, & MongoDB**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • 18.5h duration\n   • Preference match: Matches interest: mongodb\n   • Difficulty level: Beginner Level\n   • Match score: 0.40/1.0 (Somewhat Relevant)\n\n4. **Projects in MongoDB - Learn MongoDB Building Projects**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • 12.0h duration\n   • Preference match: Matches interest: mongodb\n   • Difficulty level: All Levels\n   • Match score: 0.33/1.0 (Somewhat Relevant)\n\n5. **Build an Amazon clone: Nodejs + MongoDB + Stripe Payment**\n   • Recommendation reason: Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • 8.5h duration\n   • Preference match: Matches interest: mongodb\n   • Difficulty level: All Levels\n   • Match score: 0.32/1.0 (Somewhat Relevant)\n\n\n_Note: Some recommendations may be limited due to temporary service constraints._",
+    "overall_score": 388.25,
+    "score_breakdown": {
+      "theoretical": {
+        "score": 0.0,
+        "max": 300.0,
+        "percentage": 0.0
+      },
+      "profile": {
+        "score": 340.0,
+        "max": 400.0,
+        "percentage": 85.0
+      },
+      "essay": {
+        "score": 48.25,
+        "max": 300.0,
+        "percentage": 16.1
+      },
+      "overall": {
+        "score": 388.25,
+        "max": 1000.0,
+        "percentage": 38.8
+      }
+    },
+    "recommendations": [
+      {
+        "rank": 1,
+        "course_id": "625204",
+        "course_title": "The Web Developer Bootcamp",
+        "course_url": "https://www.udemy.com/the-web-developer-bootcamp/",
+        "relevance_score": 0.415,
+        "match_reason": "Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 121,584 students • 27445 reviews • Beginner-friendly",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "is_paid": true,
+          "num_subscribers": 121584,
+          "num_reviews": 27445,
+          "tech_tags": [
+            "html",
+            "javascript"
+          ],
+          "enriched_tags": [
+            "html",
+            "javascript"
+          ],
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 2,
+        "course_id": "764164",
+        "course_title": "The Complete Web Developer Course 2.0",
+        "course_url": "https://www.udemy.com/the-complete-web-developer-course-2/",
+        "relevance_score": 0.415,
+        "match_reason": "Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 114,512 students • 22412 reviews • Beginner-friendly",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "is_paid": true,
+          "num_subscribers": 114512,
+          "num_reviews": 22412,
+          "tech_tags": [
+            "html",
+            "javascript"
+          ],
+          "enriched_tags": [
+            "html",
+            "javascript"
+          ],
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 3,
+        "course_id": "461160",
+        "course_title": "Learn and Understand NodeJS",
+        "course_url": "https://www.udemy.com/understand-nodejs/",
+        "relevance_score": 0.407,
+        "match_reason": "Mandatory Foundation • Role-aligned fallback recommendation • Covers: java, node • 58,208 students • 11123 reviews • Beginner-friendly",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "is_paid": true,
+          "num_subscribers": 58208,
+          "num_reviews": 11123,
+          "tech_tags": [
+            "javascript"
+          ],
+          "enriched_tags": [
+            "javascript"
+          ],
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 4,
+        "course_id": "173548",
+        "course_title": "Build Your First Website in 1 Week with HTML5 and CSS3",
+        "course_url": "https://www.udemy.com/build-your-first-website-in-1-week/",
+        "relevance_score": 0.4,
+        "match_reason": "Mandatory Foundation • Role-aligned fallback recommendation • Covers: java • 120,291 students • 5924 reviews • Beginner-friendly",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "Beginner Level",
+          "is_paid": false,
+          "num_subscribers": 120291,
+          "num_reviews": 5924,
+          "tech_tags": [
+            "html",
+            "javascript"
+          ],
+          "enriched_tags": [
+            "html",
+            "javascript"
+          ],
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 5,
+        "course_id": "409618",
+        "course_title": "Build a Real Time web app in node.js , Angular.js, mongoDB",
+        "course_url": "https://www.udemy.com/realtime-meanstack/",
+        "relevance_score": 0.309,
+        "match_reason": "Mandatory Foundation • Target Bridge • Matches your interest in: mongodb • Beginner level • 4.0h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 4.0,
+          "is_paid": true,
+          "price": 20.0,
+          "subscribers": 3299,
+          "num_reviews": 166,
+          "enriched_tags": [
+            "angular",
+            "javascript",
+            "mongodb"
+          ],
+          "tech_tags": [
+            "angular",
+            "javascript",
+            "mongodb"
+          ],
+          "target_bridge": true,
+          "learning_path": "mandatory_foundation",
+          "learning_path_label": "Mandatory Foundation"
+        }
+      },
+      {
+        "rank": 6,
+        "course_id": "756914",
+        "course_title": "MongooseJS Essentials - Learn MongoDB for Node.js",
+        "course_url": "https://www.udemy.com/mongoosejs-essentials/",
+        "relevance_score": 0.471,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • Free course • 0.7h duration • 21,682 students",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "Beginner Level",
+          "duration_hours": 0.7333333333333333,
+          "is_paid": false,
+          "price": 0.0,
+          "subscribers": 21682,
+          "num_reviews": 1106,
+          "enriched_tags": [
+            "javascript",
+            "mongodb"
+          ],
+          "tech_tags": [
+            "javascript",
+            "mongodb"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      },
+      {
+        "rank": 7,
+        "course_id": "1000574",
+        "course_title": "The Complete Developers Guide to MongoDB",
+        "course_url": "https://www.udemy.com/the-complete-developers-guide-to-mongodb/",
+        "relevance_score": 0.442,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • 13.5h duration • 10,945 students",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 13.5,
+          "is_paid": true,
+          "price": 150.0,
+          "subscribers": 10945,
+          "num_reviews": 1286,
+          "enriched_tags": [
+            "mongodb"
+          ],
+          "tech_tags": [
+            "mongodb"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      },
+      {
+        "rank": 8,
+        "course_id": "1009254",
+        "course_title": "Beginner API development in Node, Express, ES6, & MongoDB",
+        "course_url": "https://www.udemy.com/api-development/",
+        "relevance_score": 0.404,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • 18.5h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "Beginner Level",
+          "duration_hours": 18.5,
+          "is_paid": true,
+          "price": 165.0,
+          "subscribers": 7057,
+          "num_reviews": 655,
+          "enriched_tags": [
+            "api",
+            "javascript",
+            "mongodb"
+          ],
+          "tech_tags": [
+            "api",
+            "javascript",
+            "mongodb"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      },
+      {
+        "rank": 9,
+        "course_id": "621022",
+        "course_title": "Projects in MongoDB - Learn MongoDB Building Projects",
+        "course_url": "https://www.udemy.com/projects-in-mongodb/",
+        "relevance_score": 0.325,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • 12.0h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 12.0,
+          "is_paid": true,
+          "price": 50.0,
+          "subscribers": 4628,
+          "num_reviews": 247,
+          "enriched_tags": [
+            "mongodb"
+          ],
+          "tech_tags": [
+            "mongodb"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      },
+      {
+        "rank": 10,
+        "course_id": "713098",
+        "course_title": "Build an Amazon clone: Nodejs + MongoDB + Stripe Payment",
+        "course_url": "https://www.udemy.com/build-an-amazon-clone-nodejs-stripe-elasticsearch/",
+        "relevance_score": 0.315,
+        "match_reason": "Target Path (Aspirational) • Matches your interest in: mongodb • Beginner level • 8.5h duration",
+        "metadata": {
+          "subject": "Web Development",
+          "level": "All Levels",
+          "duration_hours": 8.5,
+          "is_paid": true,
+          "price": 20.0,
+          "subscribers": 2164,
+          "num_reviews": 290,
+          "enriched_tags": [
+            "javascript",
+            "mongodb"
+          ],
+          "tech_tags": [
+            "javascript",
+            "mongodb"
+          ],
+          "learning_path": "target_path",
+          "learning_path_label": "Target Path (Aspirational)"
+        }
+      }
+    ],
+    "rag_traces": {
+      "match_count": 10,
+      "degraded": true,
+      "error": null,
+      "readiness": {
+        "role_slug": "backend-engineer",
+        "readiness_tier": "foundation",
+        "difficulty_pref": "beginner",
+        "targeting_advanced": true,
+        "has_target_preferences": true,
+        "advanced_eligible": false,
+        "force_foundation": true,
+        "foundation_priority": true,
+        "advanced_threshold_pct": 77.3,
+        "advanced_kkm": 77.3,
+        "base_advanced_threshold_pct": 70.0,
+        "admin_base_advanced_threshold_pct": 70.0,
+        "threshold_adjustments": {
+          "target_base_adjustment": 0.0,
+          "complexity": 3.3,
+          "prerequisite_gap": 6.0,
+          "experience_bonus": 2.0,
+          "final": 77.3
+        },
+        "target_complexity": "advanced",
+        "target_complexity_counts": {
+          "advanced": 2,
+          "intermediate": 0,
+          "foundation": 0,
+          "unknown": 1
+        },
+        "overall_score": 388.2,
+        "overall_max": 1000.0,
+        "overall_pct": 38.8,
+        "theoretical_pct": 0.0,
+        "profile_pct": 85.0,
+        "essay_pct": 16.1,
+        "has_essay_scores": true,
+        "target_keywords": [
+          "terraform",
+          "mongodb",
+          "gcp"
+        ],
+        "reason": "Your target technologies are advanced, and your current score is below the minimum readiness threshold. Recommendations are focused on fundamentals first.",
+        "learning_paths": {
+          "mode": "two-path",
+          "mandatory_foundation_count": 5,
+          "mandatory_bridge_count": 1,
+          "mandatory_target_overlap_count": 1,
+          "target_path_count": 5,
+          "mandatory_foundation_query": "programming fundamentals python api rest database sql programming fundamentals python api rate-limiting auth-implementation http-authz database-indexing idempotency nasi putih bawang python java node api database",
+          "target_path_query": "programming fundamentals python api rest database sql programming fundamentals python api terraform mongodb gcp rate-limiting auth-implementation http-authz database-indexing idempotency nasi putih bawang python java",
+          "target_path_fallback_used": true,
+          "note": "Target Path is aspirational. Complete Mandatory Foundation first to reduce learning failure risk. Mandatory Foundation includes one Target Bridge course for alignment. Mandatory Target Bridge was selected after relaxing duration/payment filters to avoid sparse results. Target Path was broadened by relaxing duration/payment filters while preserving target-topic relevance. Some target technologies are not available in the current course catalog: terraform, gcp."
+        },
+        "target_coverage": {
+          "target_keywords": [
+            "terraform",
+            "mongodb",
+            "gcp"
+          ],
+          "covered_keywords": [
+            "mongodb"
+          ],
+          "missing_keywords": [
+            "terraform",
+            "gcp"
+          ],
+          "catalog_covered_keywords": [
+            "mongodb"
+          ],
+          "catalog_missing_keywords": [
+            "terraform",
+            "gcp"
+          ],
+          "covered_count": 1,
+          "target_count": 3,
+          "coverage_percentage": 33.0,
+          "coverage_ratio": 0.33,
+          "catalog_coverage_ratio": 0.33,
+          "note": "Some target technologies are not available in the current course catalog: terraform, gcp."
+        }
+      }
+    },
+    "degraded": true,
+    "processing_duration_ms": 40,
+    "completed_at": "2026-12-14T02:29:52.271217+00:00",
+    "message": null
+  },
+  "evaluation": {
+    "final_status": "completed",
+    "submit_to_completed_sec": 12.849,
+    "server_processing_duration_ms": 40,
+    "n_recommendations": 10,
+    "recs_5_to_10": true,
+    "degraded": true,
+    "essay_scoring_failed_or_fallback": false,
+    "essay_failed_and_not_degraded": false,
+    "essay_diagnostics": {
+      "essay_scoring_failed_or_fallback": false,
+      "failed_jobs": [],
+      "score_breakdown_fallback": false,
+      "log_markers": [],
+      "api_log_lines_for_assessment": [],
+      "worker_log_lines_for_assessment": []
+    },
+    "summary_headings": {
+      "theory": true,
+      "essay": true,
+      "profile": true,
+      "readiness": true,
+      "all_4_headings_present": true
+    },
+    "error_message": null
+  }
+}

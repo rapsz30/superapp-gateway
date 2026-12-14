@@ -1,0 +1,7 @@
+scenario,judul_status,judul_ms,judul_readable,matkul_status,matkul_ms,matkul_readable,microcred_status,microcred_ms,microcred_degraded,microcred_essay_score,healthz_status,tracks_status,recovery_total_ms,judul_recovered,matkul_recovered,microcred_recovered
+timeout,504,60125.11,True,504,120094.61,True,submitted,261492.14,False,,200,200,70954.63,False,True,True
+http_429,500,58831.21,True,500,1338.2,True,completed,16329.38,True,181.4359523809524,200,200,10421.13,True,True,True
+http_500,500,1303.05,True,500,1367.81,True,completed,17160.3,True,181.4359523809524,200,200,9303.76,True,True,True
+invalid_json,400,25.27,True,500,40.34,True,completed,6158.78,True,0.0,200,200,11641.98,True,True,True
+empty,400,66.68,True,500,92.04,True,completed,7593.41,True,0.0,200,200,9724.75,True,True,True
+unreachable,500,17383.79,True,500,17352.46,True,completed,68580.96,True,181.4359523809524,200,200,18186.64,True,True,True

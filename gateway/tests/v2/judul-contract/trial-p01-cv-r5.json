@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:12:59+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 41,
+    "profile_id": "p01-cv",
+    "repeat": 5,
+    "started_at": "2026-12-14T09:12:38+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Computer Vision. Minat: deteksi kantuk pengemudi secara real-time. Kompetensi: Python, OpenCV, dasar deep learning."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 21341.4,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Deteksi Kantuk Pengemudi Real-Time Menggunakan MediaPipe Face Mesh, Eye Aspect Ratio, dan PERCLOS\",\"deskripsi\":\"Kedipan atau mata tertutup sesaat dapat memicu alarm keliru, sementara sistem yang hanya menganalisis satu frame sulit mengenali kantuk yang berlangsung terus-menerus. Sistem ini menghitung Eye Aspect Ratio dan PERCLOS dari landmark wajah untuk mendeteksi penutupan mata berkepanjangan, lalu menampilkan status pengemudi dan membunyikan alarm secara real-time.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Telusuri paper tentang drowsiness detection, Eye Aspect Ratio, dan PERCLOS melalui Google Scholar; kelola referensi dengan Zotero dan catat kebutuhan sistem.\\nTahap 2: Persiapan Data (2 minggu) - Rekam video sukarelawan dengan persetujuan pada kondisi mata terbuka, berkedip, dan tertutup; anotasi interval kondisi menggunakan CVAT, lalu susun skrip ekstraksi frame dengan Python dan OpenCV.\\nTahap 3: Development (4 minggu) - Ekstrak landmark wajah menggunakan MediaPipe Face Mesh, hitung EAR dan PERCLOS dengan NumPy, serta buat deteksi temporal, alarm, dan tampilan video menggunakan OpenCV.\\nTahap 4: Testing (2 minggu) - Uji pada video yang tidak digunakan saat pengembangan dan beberapa variasi pencahayaan; ukur precision, recall, F1-score, false alarm rate, dan FPS menggunakan scikit-learn serta skrip Python.\\nTahap tambahan untuk memenuhi durasi 4 bulan (5 minggu) - Lakukan pilot test pada webcam/laptop, evaluasi variasi posisi kamera dan pencahayaan, lalu iterasikan ambang deteksi dan stabilitas alarm.\\nTahap 5: Dokumentasi (1 minggu) - Susun laporan, diagram alur, panduan instalasi, dan dokumentasi kode menggunakan Markdown serta Microsoft Word atau LaTeX.\\nTotal rencana: 16 minggu.\",\"keywords\":[\"Driver Drowsiness Detection\",\"Eye Aspect Ratio\",\"PERCLOS\",\"MediaPipe Face Mesh\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Driver Drowsiness Detection, Eye Aspect Ratio, PERCLOS, MediaPipe Face Mesh' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Driver Drowsiness Detection+Eye Aspect Ratio+PERCLOS+MediaPipe Face Mesh\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Driver Drowsiness Detection+Eye Aspect Ratio+PERCLOS+MediaPipe Face Mesh\"}]},{\"judul\":\"Deteksi Mata Tertutup Pengemudi Real-Time dengan Transfer Learning MobileNetV2 dan Analisis PERCLOS\",\"deskripsi\":\"Deteksi kantuk berbasis landmark dapat terganggu ketika wajah miring, sebagian tertutup, atau landmark tidak terdeteksi dengan baik. Penelitian ini mengklasifikasikan citra mata sebagai terbuka atau tertutup menggunakan MobileNetV2, kemudian menggabungkan hasil antar-frame untuk menghitung PERCLOS dan memicu peringatan kantuk.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari paper tentang eye-state classification, transfer learning, dan drowsiness detection; cari referensi melalui Google Scholar dan kelola dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Unduh dan seleksi citra mata dari MRL Eye Dataset, lengkapi dengan rekaman webcam berizin, lalu atur label mata terbuka/tertutup dan pemisahan data menggunakan Python, OpenCV, dan scikit-learn.\\nTahap 3: Development (4 minggu) - Deteksi area mata menggunakan MediaPipe Face Mesh atau OpenCV, latih MobileNetV2 dengan TensorFlow/Keras dan augmentasi terkontrol, lalu implementasikan PERCLOS, alarm, dan antarmuka video menggunakan OpenCV.\\nTahap 4: Testing (2 minggu) - Evaluasi model pada data uji terpisah dan video webcam; ukur confusion matrix, precision, recall, F1-score, FPS, serta latensi menggunakan scikit-learn dan time.perf_counter.\\nTahap tambahan untuk memenuhi durasi 4 bulan (5 minggu) - Uji pilot pada variasi jarak, kacamata, pencahayaan, dan posisi kamera; lakukan analisis kesalahan serta penyetelan ambang PERCLOS.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan proses pelabelan, konfigurasi pelatihan, hasil evaluasi, kebutuhan perangkat, dan cara menjalankan aplikasi menggunakan Markdown serta Microsoft Word atau LaTeX.\\nTotal rencana: 16 minggu.\",\"keywords\":[\"Eye State Classification\",\"MobileNetV2\",\"Transfer Learning\",\"Driver Drowsiness Detection\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Eye State Classification, MobileNetV2, Transfer Learning, Driver Drowsiness Detection' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Eye State Classification+MobileNetV2+Transfer Learning+Driver Drowsiness Detection\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Eye State Classification+MobileNetV2+Transfer Learning+Driver Drowsiness Detection\"}]},{\"judul\":\"Klasifikasi Kantuk Pengemudi Berbasis Urutan Video Menggunakan MobileNetV2 dan LSTM secara Real-Time\",\"deskripsi\":\"Kantuk sering terlihat sebagai pola yang berkembang sepanjang waktu, misalnya mata tertutup berulang atau menguap, sehingga klasifikasi satu gambar saja dapat melewatkan konteks tersebut. Sistem ini menggunakan MobileNetV2 untuk mengambil fitur tiap frame dan LSTM untuk mengklasifikasikan urutan video sebagai waspada atau mengantuk, kemudian menampilkan prediksi dan peringatan secara real-time.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari paper tentang CNN-LSTM, video-based drowsiness detection, dan temporal modeling melalui Google Scholar; susun ringkasan dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Gunakan video berlabel dari NTHU-DDD jika akses dan ketentuan penggunaannya memungkinkan, serta rekam data tambahan dengan persetujuan; anotasi kondisi waspada/mengantuk dan bentuk klip berurutan menggunakan Python, OpenCV, dan pandas.\\nTahap 3: Development (4 minggu) - Ambil fitur frame dengan MobileNetV2 pretrained, latih LSTM untuk klasifikasi urutan menggunakan TensorFlow/Keras, dan bangun inferensi webcam serta tampilan status dengan OpenCV.\\nTahap 4: Testing (2 minggu) - Uji pada subjek atau sesi rekaman yang tidak masuk data latih; ukur precision, recall, F1-score per kelas, confusion matrix, FPS, dan latensi menggunakan scikit-learn serta skrip Python.\\nTahap tambahan untuk memenuhi durasi 4 bulan (5 minggu) - Jalankan pilot test pada webcam, tinjau prediksi per klip dan kesalahan antar-subjek, lalu iterasikan panjang urutan, sampling frame, dan konfigurasi model.\\nTahap 5: Dokumentasi (1 minggu) - Susun laporan, deskripsi dataset dan pembagian data, parameter model, hasil pengujian, serta panduan reproduksi eksperimen menggunakan Markdown dan Microsoft Word atau LaTeX.\\nTotal rencana: 16 minggu.\",\"keywords\":[\"CNN-LSTM\",\"Video-Based Drowsiness Detection\",\"Temporal Modeling\",\"MobileNetV2\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'CNN-LSTM, Video-Based Drowsiness Detection, Temporal Modeling, MobileNetV2' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=CNN-LSTM+Video-Based Drowsiness Detection+Temporal Modeling+MobileNetV2\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=CNN-LSTM+Video-Based Drowsiness Detection+Temporal Modeling+MobileNetV2\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

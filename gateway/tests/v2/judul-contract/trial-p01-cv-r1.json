@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T08:57:45+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 1,
+    "profile_id": "p01-cv",
+    "repeat": 1,
+    "started_at": "2026-12-14T08:57:16+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Computer Vision. Minat: deteksi kantuk pengemudi secara real-time. Kompetensi: Python, OpenCV, dasar deep learning."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 28754.1,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Deteksi Kantuk Pengemudi Real-Time Menggunakan Eye Aspect Ratio dan MediaPipe Face Mesh\",\"deskripsi\":\"Pengemudi yang mengalami kantuk dapat menunjukkan mata tertutup dalam durasi tertentu, tetapi kedipan normal tidak seharusnya memicu peringatan. Sistem menggunakan MediaPipe Face Mesh dan Eye Aspect Ratio (EAR) untuk mendeteksi mata tertutup secara real-time, lalu mengeluarkan alarm ketika durasinya melewati ambang yang ditentukan. Output penelitian berupa prototipe aplikasi webcam dan evaluasi akurasi deteksi serta kecepatan pemrosesan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - telaah paper tentang EAR, facial landmark, dan deteksi kantuk; catat metode serta metrik evaluasi menggunakan Google Scholar, Zotero, dan Python untuk merangkum hasil.\\nTahap 2: Persiapan Data (2 minggu) - kumpulkan video dari dataset publik seperti YawDD dan rekaman sukarela dengan persetujuan; anotasi kondisi mata dan uji variasi pencahayaan menggunakan CVAT, OpenCV, dan pandas.\\nTahap 3: Development (4 minggu) - deteksi landmark wajah dengan MediaPipe Face Mesh, hitung EAR dan durasi mata tertutup menggunakan Python dan OpenCV, lalu buat alarm suara serta antarmuka sederhana dengan Tkinter.\\nTahap 4: Testing (2 minggu) - uji pada video yang tidak digunakan saat pengembangan; hitung precision, recall, F1-score, false alarm, dan FPS menggunakan scikit-learn serta modul time.\\nTahap 5: Dokumentasi (1 minggu) - susun laporan, panduan instalasi, diagram sistem, dan dokumentasi kode menggunakan Markdown dan Git.\\nJadwal total: 4 bulan; 11 minggu untuk tahapan utama dan 5 minggu untuk uji coba awal, perbaikan ambang, pengulangan eksperimen, serta revisi laporan.\",\"keywords\":[\"driver drowsiness detection\",\"Eye Aspect Ratio\",\"MediaPipe Face Mesh\",\"real-time fatigue monitoring\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'driver drowsiness detection, Eye Aspect Ratio, MediaPipe Face Mesh, real-time fatigue monitoring' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=driver drowsiness detection+Eye Aspect Ratio+MediaPipe Face Mesh+real-time fatigue monitoring\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=driver drowsiness detection+Eye Aspect Ratio+MediaPipe Face Mesh+real-time fatigue monitoring\"}]},{\"judul\":\"Klasifikasi Kondisi Mata untuk Deteksi Kantuk Real-Time Menggunakan MobileNetV2 dan OpenCV\",\"deskripsi\":\"Deteksi berbasis ambang geometris dapat kurang stabil ketika wajah berubah posisi atau pencahayaan tidak merata. Penelitian ini mengembangkan model MobileNetV2 ringan untuk mengklasifikasikan mata terbuka dan tertutup, kemudian menggabungkan hasil klasifikasi berurutan untuk menentukan kondisi kantuk. Output berupa aplikasi webcam dengan alarm dan laporan kinerja model serta kecepatan inferensi.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - kaji paper klasifikasi kondisi mata, transfer learning, dan deteksi kantuk; bandingkan dataset serta metrik menggunakan Google Scholar, Zotero, dan spreadsheet.\\nTahap 2: Persiapan Data (2 minggu) - siapkan citra mata terbuka dan tertutup dari dataset publik yang lisensinya sesuai, seperti MRL Eye Dataset; bersihkan label, bagi data train/validation/test, dan lakukan augmentasi dengan Python, OpenCV, dan TensorFlow.\\nTahap 3: Development (4 minggu) - latih MobileNetV2 dengan transfer learning menggunakan TensorFlow/Keras; deteksi dan potong area mata dengan OpenCV, lalu integrasikan prediksi berurutan dan alarm ke aplikasi webcam Python.\\nTahap 4: Testing (2 minggu) - evaluasi confusion matrix, precision, recall, F1-score, dan FPS; bandingkan hasil pada variasi pencahayaan serta posisi wajah menggunakan scikit-learn dan OpenCV.\\nTahap 5: Dokumentasi (1 minggu) - dokumentasikan arsitektur, konfigurasi eksperimen, hasil, dan cara menjalankan prototipe menggunakan Jupyter Notebook, Markdown, dan Git.\\nJadwal total: 4 bulan; 11 minggu untuk tahapan utama dan 5 minggu untuk uji coba awal, penyempurnaan dataset/model, eksperimen tambahan, serta revisi laporan.\",\"keywords\":[\"eye state classification\",\"MobileNetV2\",\"transfer learning\",\"driver drowsiness detection\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'eye state classification, MobileNetV2, transfer learning, driver drowsiness detection' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=eye state classification+MobileNetV2+transfer learning+driver drowsiness detection\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=eye state classification+MobileNetV2+transfer learning+driver drowsiness detection\"}]},{\"judul\":\"Deteksi Kantuk Pengemudi Berbasis Fusi EAR dan Estimasi Pose Kepala Menggunakan MediaPipe\",\"deskripsi\":\"Indikator mata tertutup saja dapat menghasilkan alarm keliru, misalnya saat pengemudi berkedip atau menunduk sesaat. Sistem ini menggabungkan EAR dengan perubahan pose kepala untuk mendeteksi pola kantuk secara temporal, menggunakan aturan fusi yang dapat diuji dan disesuaikan. Output berupa prototipe real-time serta analisis apakah kombinasi indikator meningkatkan kinerja dibandingkan penggunaan EAR saja.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - telaah penelitian tentang EAR, head pose estimation, dan fusi fitur untuk pemantauan pengemudi; susun variabel dan metrik evaluasi dengan Google Scholar, Zotero, dan diagrams.net.\\nTahap 2: Persiapan Data (2 minggu) - pilih video dari YawDD atau NTHU-DDD sesuai akses dan lisensi, anotasi kondisi kantuk serta perubahan pose kepala, dan siapkan klip uji menggunakan CVAT, OpenCV, dan pandas.\\nTahap 3: Development (4 minggu) - ekstrak landmark wajah dan hitung EAR serta pose kepala menggunakan MediaPipe Face Mesh, NumPy, dan OpenCV; implementasikan aturan fusi berbasis durasi dan ambang, kemudian buat alarm real-time dengan Python.\\nTahap 4: Testing (2 minggu) - bandingkan sistem fusi dengan baseline EAR saja menggunakan precision, recall, F1-score, false alarm per menit, dan FPS; lakukan pengujian pada variasi sudut kamera dan pencahayaan menggunakan scikit-learn dan modul time.\\nTahap 5: Dokumentasi (1 minggu) - dokumentasikan proses anotasi, aturan fusi, hasil perbandingan, keterbatasan, dan instruksi prototipe menggunakan Markdown dan Git.\\nJadwal total: 4 bulan; 11 minggu untuk tahapan utama dan 5 minggu untuk uji coba awal, penyetelan aturan fusi, pengulangan pengujian, serta revisi laporan.\",\"keywords\":[\"driver drowsiness detection\",\"head pose estimation\",\"feature fusion\",\"facial landmarks\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'driver drowsiness detection, head pose estimation, feature fusion, facial landmarks' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=driver drowsiness detection+head pose estimation+feature fusion+facial landmarks\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=driver drowsiness detection+head pose estimation+feature fusion+facial landmarks\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}

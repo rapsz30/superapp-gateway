@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "commit_hash": "d4a75507a458e03dead881e24e321cdbb07601e8",
+    "recorded_at": "2026-12-14T09:14:18+07:00",
+    "scope": "judul-contract",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    },
+    "run_started_at": "2026-12-14T08:57:14+07:00",
+    "planned_trials": 50,
+    "pause_sec": 2.0,
+    "token_usage_note": "endpoint judul tidak mengembalikan penggunaan token; tidak tersedia"
+  },
+  "trial": {
+    "sequence": 45,
+    "profile_id": "p05-nlp",
+    "repeat": 5,
+    "started_at": "2026-12-14T09:14:00+07:00",
+    "token_refreshed_before": false
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/judul-recommender/get-recommendations",
+    "body": {
+      "interests": "Bidang: Pemrosesan Bahasa Alami. Minat: analisis sentimen ulasan aplikasi berbahasa Indonesia. Kompetensi: Python, scikit-learn, dasar transformer."
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 17767.6,
+    "network_error": null,
+    "raw_body": "{\"rekomendasi\":[{\"judul\":\"Perbandingan TF-IDF-SVM dan Fine-Tuning IndoBERT untuk Analisis Sentimen Ulasan Aplikasi Berbahasa Indonesia\",\"deskripsi\":\"Ulasan aplikasi berbahasa Indonesia memuat variasi kosakata dan konteks yang dapat menyulitkan klasifikasi sentimen. Penelitian membandingkan baseline TF-IDF dengan SVM dan model IndoBERT yang di-fine-tune; keluarannya berupa evaluasi kinerja kedua pendekatan serta model klasifikasi sentimen.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau paper analisis sentimen ulasan aplikasi, SVM, dan IndoBERT melalui Google Scholar dan Semantic Scholar; kelola referensi dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Ambil ulasan berbahasa Indonesia dari satu aplikasi atau dataset publik; deduplikasi dan anonimisasi dengan Python, pandas, dan google-play-scraper bila diperlukan. Susun pedoman label positif, negatif, dan netral; anotasi dengan Label Studio dan ukur kesepakatan anotator menggunakan Cohen’s kappa.\\nTahap 3: Development (4 minggu) - Buat baseline TF-IDF dan SVM menggunakan scikit-learn, lalu fine-tune IndoBERT menggunakan Hugging Face Transformers dan PyTorch. Gunakan pembagian data train/validasi/test yang stratified dan simpan konfigurasi eksperimen.\\nTahap 4: Testing (2 minggu) - Uji pada test set terpisah; hitung accuracy, precision, recall, macro-F1, dan confusion matrix dengan scikit-learn. Bandingkan hasil menggunakan beberapa random seed dan tinjau kesalahan klasifikasi.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan sumber dan skema data, eksperimen, hasil, serta batasan penelitian; siapkan notebook Python dan README agar eksperimen dapat direproduksi.\\nJadwal keseluruhan: 4–5 bulan, termasuk waktu untuk penyusunan proposal, konsultasi, revisi, dan persiapan sidang di luar 11 minggu tahapan inti.\",\"keywords\":[\"Indonesian sentiment analysis\",\"IndoBERT\",\"TF-IDF SVM\",\"mobile app reviews\",\"text classification\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Indonesian sentiment analysis, IndoBERT, TF-IDF SVM, mobile app reviews, text classification' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Indonesian sentiment analysis+IndoBERT+TF-IDF SVM+mobile app reviews+text classification\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Indonesian sentiment analysis+IndoBERT+TF-IDF SVM+mobile app reviews+text classification\"}]},{\"judul\":\"Pengaruh Normalisasi Bahasa Gaul dan Emoji terhadap Kinerja IndoBERT pada Analisis Sentimen Ulasan Aplikasi Indonesia\",\"deskripsi\":\"Ulasan aplikasi sering menggunakan singkatan, kata tidak baku, dan emoji yang dapat membawa informasi sentimen. Penelitian menguji beberapa strategi normalisasi dan membandingkan hasilnya pada IndoBERT; keluarannya berupa rekomendasi prapemrosesan dan model yang sesuai untuk teks ulasan informal.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Pelajari paper tentang normalisasi teks informal Indonesia, emoji, dan analisis sentimen menggunakan Google Scholar serta Semantic Scholar; catat strategi prapemrosesan di Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Kumpulkan atau pilih dataset ulasan aplikasi berlabel; bersihkan duplikasi dan data kosong dengan Python dan pandas. Buat variasi data mentah, normalisasi singkatan dengan kamus yang disusun dari korpus, serta beberapa perlakuan emoji; lakukan anotasi atau pemeriksaan label dengan Label Studio.\\nTahap 3: Development (4 minggu) - Implementasikan pipeline prapemrosesan dengan Python, regex, dan pandas. Fine-tune model IndoBERT untuk tiap variasi data menggunakan Hugging Face Transformers dan PyTorch dengan pembagian train/validasi/test yang sama.\\nTahap 4: Testing (2 minggu) - Bandingkan accuracy, macro-F1, precision, dan recall pada test set dengan scikit-learn; gunakan beberapa random seed dan analisis kesalahan berdasarkan singkatan serta emoji. Pastikan perbandingan dilakukan pada pembagian data dan konfigurasi model yang konsisten.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan aturan normalisasi, konfigurasi eksperimen, hasil, dan contoh kasus; siapkan notebook Python, kamus normalisasi, serta README.\\nJadwal keseluruhan: 4–5 bulan, termasuk waktu untuk penyusunan proposal, konsultasi, revisi, dan persiapan sidang di luar 11 minggu tahapan inti.\",\"keywords\":[\"Indonesian text normalization\",\"informal language\",\"emoji sentiment analysis\",\"IndoBERT\",\"mobile app reviews\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'Indonesian text normalization, informal language, emoji sentiment analysis, IndoBERT, mobile app reviews' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=Indonesian text normalization+informal language+emoji sentiment analysis+IndoBERT+mobile app reviews\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=Indonesian text normalization+informal language+emoji sentiment analysis+IndoBERT+mobile app reviews\"}]},{\"judul\":\"Evaluasi Penanganan Ketidakseimbangan Kelas pada Analisis Sentimen Ulasan Aplikasi Berbahasa Indonesia menggunakan SVM dan IndoBERT\",\"deskripsi\":\"Dataset ulasan aplikasi dapat memiliki jumlah ulasan positif yang jauh lebih banyak daripada ulasan negatif atau netral sehingga model cenderung mengabaikan kelas minoritas. Penelitian membandingkan strategi pembobotan kelas dan oversampling pada SVM serta IndoBERT; keluarannya berupa evaluasi performa per kelas dan rekomendasi strategi penanganan ketidakseimbangan.\",\"metodologi\":\"Tahap 1: Literature Review (2 minggu) - Tinjau paper tentang class imbalance, analisis sentimen, dan evaluasi klasifikasi melalui Google Scholar dan Semantic Scholar; kelola referensi dengan Zotero.\\nTahap 2: Persiapan Data (2 minggu) - Pilih atau kumpulkan ulasan aplikasi berlabel positif, negatif, dan netral; periksa distribusi kelas, duplikasi, dan kualitas label dengan Python, pandas, serta Label Studio. Pisahkan train, validasi, dan test secara stratified; terapkan oversampling hanya pada data train untuk mencegah kebocoran data.\\nTahap 3: Development (4 minggu) - Bangun baseline TF-IDF-SVM dengan scikit-learn, lalu uji class_weight dan oversampling pada train set. Fine-tune IndoBERT dengan Hugging Face Transformers dan PyTorch, termasuk opsi pembobotan loss; catat konfigurasi tiap eksperimen.\\nTahap 4: Testing (2 minggu) - Evaluasi model pada test set yang tidak diubah menggunakan macro-F1, per-class precision/recall, balanced accuracy, dan confusion matrix dari scikit-learn. Bandingkan strategi pada beberapa random seed dan periksa perubahan kinerja kelas minoritas.\\nTahap 5: Dokumentasi (1 minggu) - Dokumentasikan distribusi kelas, metode eksperimen, hasil, keterbatasan, dan rekomendasi; siapkan notebook Python serta README untuk reproduksi.\\nJadwal keseluruhan: 4–5 bulan, termasuk waktu untuk penyusunan proposal, konsultasi, revisi, dan persiapan sidang di luar 11 minggu tahapan inti.\",\"keywords\":[\"class imbalance\",\"Indonesian sentiment analysis\",\"mobile app reviews\",\"IndoBERT\",\"macro-F1\"],\"referensi\":[{\"sitasi\":\"Silakan cari paper terkait 'class imbalance, Indonesian sentiment analysis, mobile app reviews, IndoBERT, macro-F1' secara manual di Google Scholar.\",\"link\":\"https://scholar.google.com/scholar?q=class imbalance+Indonesian sentiment analysis+mobile app reviews+IndoBERT+macro-F1\"},{\"sitasi\":\"Atau gunakan Semantic Scholar untuk pencarian lebih spesifik.\",\"link\":\"https://www.semanticscholar.org/search?q=class imbalance+Indonesian sentiment analysis+mobile app reviews+IndoBERT+macro-F1\"}]}]}"
+  },
+  "evaluation": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_titles": 3,
+    "exactly_3_titles": true,
+    "has_references": true,
+    "n_references": 6,
+    "n_fallback_references": 6,
+    "is_5xx": false,
+    "error_message": null
+  }
+}
