@@ -1,0 +1,107 @@
+{
+  "repo": "rapsz30/superapp-gateway",
+  "total_runs": 13,
+  "success_count": 0,
+  "failure_count": 13,
+  "success_rate": 0.0,
+  "total_duration_sec": {
+    "median": 203.0,
+    "min": 134.0,
+    "max": 308.0
+  },
+  "jobs_summary": {
+    "Validate Compose, NGINX & Workflows": {
+      "count": 13,
+      "success": 13,
+      "failure": 0,
+      "skipped": 0,
+      "median_sec": 11.0,
+      "min_sec": 7.0,
+      "max_sec": 30.0,
+      "failed_steps_seen": []
+    },
+    "Unit Tests (Micro-cred)": {
+      "count": 13,
+      "success": 13,
+      "failure": 0,
+      "skipped": 0,
+      "median_sec": 62.0,
+      "min_sec": 48.0,
+      "max_sec": 72.0,
+      "failed_steps_seen": []
+    },
+    "Build Service Images (microcred-api, ./services/microcred, ./services/microcred/infra/docker/Dock...": {
+      "count": 13,
+      "success": 13,
+      "failure": 0,
+      "skipped": 0,
+      "median_sec": 21.0,
+      "min_sec": 11.0,
+      "max_sec": 111.0,
+      "failed_steps_seen": []
+    },
+    "Build Service Images (pocketbase, ./infra/pocketbase, ./infra/pocketbase/Dockerfile)": {
+      "count": 13,
+      "success": 13,
+      "failure": 0,
+      "skipped": 0,
+      "median_sec": 15.0,
+      "min_sec": 11.0,
+      "max_sec": 26.0,
+      "failed_steps_seen": []
+    },
+    "Build Service Images (judul-api, ./services/judul, ./services/judul/Dockerfile)": {
+      "count": 13,
+      "success": 13,
+      "failure": 0,
+      "skipped": 0,
+      "median_sec": 19.0,
+      "min_sec": 13.0,
+      "max_sec": 79.0,
+      "failed_steps_seen": []
+    },
+    "Build Service Images (matkul, ./services/matkul, ./services/matkul/Dockerfile, NEXT_PUBLIC_POCKET...": {
+      "count": 13,
+      "success": 13,
+      "failure": 0,
+      "skipped": 0,
+      "median_sec": 19.0,
+      "min_sec": 11.0,
+      "max_sec": 126.0,
+      "failed_steps_seen": []
+    },
+    "Build Service Images (microcred-worker, ./services/microcred, ./services/microcred/infra/docker/D...": {
+      "count": 13,
+      "success": 13,
+      "failure": 0,
+      "skipped": 0,
+      "median_sec": 21.0,
+      "min_sec": 16.0,
+      "max_sec": 108.0,
+      "failed_steps_seen": []
+    },
+    "Build Service Images (auth-verifier, ./gateway/auth, ./gateway/auth/Dockerfile)": {
+      "count": 13,
+      "success": 13,
+      "failure": 0,
+      "skipped": 0,
+      "median_sec": 18.0,
+      "min_sec": 11.0,
+      "max_sec": 37.0,
+      "failed_steps_seen": []
+    },
+    "Gateway Integration Smoke Test": {
+      "count": 13,
+      "success": 0,
+      "failure": 13,
+      "skipped": 0,
+      "median_sec": 135.0,
+      "min_sec": 95.0,
+      "max_sec": 204.0,
+      "failed_steps_seen": [
+        "Run gateway smoke test",
+        "Start stack in gateway-only mode"
+      ]
+    }
+  }
+}

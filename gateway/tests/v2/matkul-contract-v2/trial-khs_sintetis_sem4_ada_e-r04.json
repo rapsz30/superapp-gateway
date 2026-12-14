@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "commit_hash": "b0ccd415c1443c21e504c1ac28e958838c0f1713",
+    "recorded_at": "2026-12-14T14:25:49+07:00",
+    "scope": "matkul",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    }
+  },
+  "trial": {
+    "profile_id": "khs_sintetis_sem4_ada_e",
+    "category": "ada nilai E",
+    "repetition": 4,
+    "started_at": "2026-12-14T14:29:51+07:00",
+    "endpoint": "/api/matkul-recommender/rekomendasi",
+    "request_body_bytes": 17743,
+    "panduan_pdf_bytes": 278494
+  },
+  "response": {
+    "http_status": 200,
+    "latency_ms": 9239.06,
+    "token_usage": null,
+    "error_message": null,
+    "body": {
+      "semester_target": 6,
+      "ringkasan": "Total 80 SKS, 20 mata kuliah, dengan IPK 2.45. Dua mata kuliah berstatus Tidak Lulus perlu ditindaklanjuti sesuai penandaan sistem. Rekomendasi mata kuliah baru di bawah ini mengacu pada mata kuliah yang tercantum dalam panduan dan belum ada pada KHS; pastikan penawaran serta urutan pengambilannya untuk Semester 6 dikonsultasikan dengan DPA.",
+      "evaluasi_nilai": [
+        {
+          "kode": "SIF203",
+          "nama": "Algoritme dan Struktur Data",
+          "nilai": "E",
+          "mutu": "Sangat Kurang",
+          "status_lulus": "Tidak Lulus",
+          "lulus": false,
+          "saran": "Nilai E berstatus Tidak Lulus. Mata kuliah ini sudah ditandai sistem untuk diulang; fokuskan persiapan pada penguasaan konsep algoritme dan struktur data, serta konsultasikan strategi belajar dan pengulangannya dengan DPA."
+        },
+        {
+          "kode": "SIF402",
+          "nama": "Sistem Cerdas dan Pendukung Keputusan",
+          "nilai": "E",
+          "mutu": "Sangat Kurang",
+          "status_lulus": "Tidak Lulus",
+          "lulus": false,
+          "saran": "Nilai E berstatus Tidak Lulus. Mata kuliah ini sudah ditandai sistem untuk diulang; tinjau kembali materi sistem cerdas dan metode pendukung keputusan, lalu konsultasikan pengulangannya dengan DPA."
+        }
+      ],
+      "rekomendasi_semester_depan": [
+        {
+          "kode": "SIF203",
+          "nama": "Algoritme dan Struktur Data",
+          "sks": 5,
+          "alasan": "Nilai E (Tidak Lulus) — wajib diulang sesuai panduan akademik.",
+          "jenis": "ulang"
+        },
+        {
+          "kode": "SIF402",
+          "nama": "Sistem Cerdas dan Pendukung Keputusan",
+          "sks": 4,
+          "alasan": "Nilai E (Tidak Lulus) — wajib diulang sesuai panduan akademik.",
+          "jenis": "ulang"
+        }
+      ]
+    }
+  },
+  "evaluation_v2": {
+    "schema_valid": true,
+    "schema_errors": [],
+    "n_recommendations": 2,
+    "n_ulang": 2,
+    "n_baru": 0,
+    "empty_recommendations": false,
+    "empty_new_recommendations": true,
+    "inv_a_no_full_lulus_in_all": true,
+    "inv_a_strict_no_lulus_in_all": true,
+    "inv_a_no_passed_in_baru": true,
+    "inv_b_no_repeat_in_baru": true,
+    "inv_c_no_empty_kode": true,
+    "inv_d_evaluasi_matches_uii_grade": true,
+    "inv_e_in_panduan": "skipped_no_codes_in_panduan",
+    "all_invariants_pass": true,
+    "diagnostics": {
+      "viol_a_full": [],
+      "viol_a_strict": [],
+      "viol_a_baru": [],
+      "viol_b_baru": [],
+      "viol_d": []
+    },
+    "n_placeholder_kode_all": 0,
+    "n_placeholder_kode_baru": 0,
+    "has_placeholder_kode": false,
+    "has_placeholder_kode_baru": false,
+    "placeholder_kode_values": [],
+    "inv_a_prime_no_passed_name_in_baru": true,
+    "inv_a_prime_strict_lulus_only": true,
+    "inv_e_prime_baru_in_panduan": true,
+    "inv_e_prime_baru_in_panduan_concrete": true,
+    "inv_e_prime_all_in_panduan": false,
+    "n_baru_in_panduan": 0,
+    "n_baru_unmatched": 0,
+    "diagnostics_v2": {
+      "viol_a_prime": [],
+      "viol_a_prime_strict": [],
+      "unmatched_baru_names": [],
+      "unmatched_baru_concrete_names": [],
+      "unmatched_all_names": [
+        "Algoritme dan Struktur Data",
+        "Sistem Cerdas dan Pendukung Keputusan"
+      ],
+      "n_baru_evaluated": 0
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "commit_hash": "b0ccd415c1443c21e504c1ac28e958838c0f1713",
+    "recorded_at": "2026-12-14T14:55:56+07:00",
+    "scope": "cicd-defect-1",
+    "llm_model": {
+      "judul": "gpt-6-luna",
+      "matkul": "gpt-6-luna",
+      "microcred": "gpt-6-luna"
+    },
+    "image_versions": {
+      "auth-verifier": {
+        "image": "superapp-auth-verifier",
+        "image_id": "sha256:7135ee11ad5671593065a7dadca0f68919c1a393ae6fbe86bb70747266d064aa"
+      },
+      "db": {
+        "image": "postgres:15.5",
+        "image_id": "sha256:15b7f8dd3b75bc8f86ba8e875e92e560c03fd6314fe0a4d1315e169421aace01"
+      },
+      "judul-api": {
+        "image": "superapp-judul-api",
+        "image_id": "sha256:5efbc51683accf5e2d5e32b659a565f8f734bcba5d153853cd2ca30f9437dbb1"
+      },
+      "matkul": {
+        "image": "superapp-matkul",
+        "image_id": "sha256:8cefca6ff9c8621231f666faab0f7f20637cb5f1c303fad7bb65d8c41b326de7"
+      },
+      "microcred-api": {
+        "image": "superapp-microcred-api",
+        "image_id": "sha256:1717b3e3f2d62fa8b86f2bab1b2522dbc98888e8034fd36ed8cbdb952a1e3b76"
+      },
+      "microcred-worker": {
+        "image": "superapp-microcred-worker",
+        "image_id": "sha256:ed4a18fea1456518c2d073cbac9dc3c4306994b7c3caf2750b18243224911cd2"
+      },
+      "nginx": {
+        "image": "nginx:1.27-alpine",
+        "image_id": "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10"
+      },
+      "pocketbase": {
+        "image": "superapp-pocketbase",
+        "image_id": "sha256:e62ff2c5bf89b3fac9718264ef11148dfb7576b8e83b14f68e955c1961f3de32"
+      },
+      "redis": {
+        "image": "redis:7.2",
+        "image_id": "sha256:0637954999d01b7c9ce9167db2da50656e2590d3b884f1c600c5f63bb6e6773c"
+      }
+    }
+  },
+  "branch": "test/cicd-defect-1",
+  "base_branch": "main",
+  "defect_commit": "e17ad422dadaafed0550e1a6037a30351a296c8a",
+  "defect_type": "route NGINX salah (proxy_pass http://service_tidak_ada:9999/ di gateway/nginx/nginx.conf)",
+  "execution_mode": "simulasi lokal job validate (.github/workflows/ci.yml) tanpa push/merge/deploy",
+  "started_at": "2026-12-14T14:56:02+07:00",
+  "finished_at": "2026-12-14T14:56:08+07:00",
+  "pipeline_failed": true,
+  "failed_job": "validate (Validate Compose, NGINX & Workflows)",
+  "failed_steps": [
+    "Validate NGINX configuration (nginx -t)"
+  ],
+  "validate_steps_total_sec": 5.818,
+  "wall_clock_including_git_sec": 6.202,
+  "steps": [
+    {
+      "step": "Validate Docker Compose (gateway-only mode)",
+      "command": "docker compose -f docker-compose.yml config -q",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 0.187,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step": "Validate Docker Compose (debug override mode)",
+      "command": "docker compose config -q",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 0.209,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step": "Validate NGINX configuration (nginx -t)",
+      "command": "docker run --rm -v D:\\File\\Kuliah\\Semester 6\\Penelitian Tugas Akhir\\SuperApp\\superapp-gateway\\gateway\\nginx\\nginx.conf:/etc/nginx/nginx.conf:ro --add-host microcred-api:127.0.0.1 --add-host judul-api:127.0.0.1 --add-host matkul:127.0.0.1 --add-host auth-verifier:127.0.0.1 nginx:1.27-alpine nginx -t",
+      "returncode": 1,
+      "passed": false,
+      "duration_sec": 5.211,
+      "stdout": "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration\n/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh\n10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf\n10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf\n/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh\n/docker-entrypoint.sh: Configuration complete; ready for start up\n",
+      "stderr": "2026/12/14 07:56:04 [emerg] 1#1: host not found in upstream \"service_tidak_ada\" in /etc/nginx/nginx.conf:236\nnginx: [emerg] host not found in upstream \"service_tidak_ada\" in /etc/nginx/nginx.conf:236\nnginx: configuration file /etc/nginx/nginx.conf test failed\n"
+    },
+    {
+      "step": "Validate YAML syntax",
+      "command": "C:\\Users\\Rafi\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -c import pathlib, yaml; [yaml.safe_load(pathlib.Path(f).read_text(encoding='utf-8')) or print('YAML OK:', f) for f in ['.github/workflows/ci.yml','.github/workflows/cd.yml','services/microcred/.github/workflows/ci.yml','docker-compose.yml','docker-compose.override.yml']]",
+      "returncode": 0,
+      "passed": true,
+      "duration_sec": 0.211,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+run_id,workflow,event,branch,head_sha,conclusion,created_at,updated_at,total_duration_sec,failed_job,failed_steps
+49232711950,CI,push,main,b0ccd415c1443c21e504c1ac28e958838c0f1713,failure,2026-12-14T07:08:34Z,2026-12-14T07:11:29Z,175.0,Gateway Integration Smoke Test,Start stack in gateway-only mode
+48768030224,CI,push,main,d4a75507a458e03dead881e24e321cdbb07601e8,failure,2026-12-11T10:54:00Z,2026-12-11T10:58:55Z,295.0,Gateway Integration Smoke Test,Start stack in gateway-only mode
+47973673474,CI,push,main,0a233978110639988d01c56ec285e425ac430c87,failure,2026-12-08T02:47:37Z,2026-12-08T02:51:00Z,203.0,Gateway Integration Smoke Test,Run gateway smoke test
+47754886260,CI,push,main,9a8c2580afe4538b18532fe72cf38dc3b67da109,failure,2026-12-07T05:15:10Z,2026-12-07T05:19:33Z,263.0,Gateway Integration Smoke Test,Run gateway smoke test
+47751895368,CI,push,main,7f1407e9775ae5f0b7554ce6a0a2a53872e45a69,failure,2026-12-07T04:49:06Z,2026-12-07T04:54:14Z,308.0,Gateway Integration Smoke Test,Run gateway smoke test
+45993604443,CI,push,main,cb9ab0194f18adb62e1ff427ecd21c7c83d2a4fe,failure,2026-11-27T11:49:31Z,2026-11-27T11:53:19Z,228.0,Gateway Integration Smoke Test,Run gateway smoke test
+45635182968,CI,push,main,20e7fa771cd62266f5d5ba9367d65649b332face,failure,2026-11-25T14:32:31Z,2026-11-25T14:37:29Z,298.0,Gateway Integration Smoke Test,Run gateway smoke test
+41037908496,CI,push,main,26a284af1ec4f51144cf101f194b516da4e4426a,failure,2026-10-30T10:03:26Z,2026-10-30T10:06:05Z,159.0,Gateway Integration Smoke Test,Run gateway smoke test
+40981105597,CI,push,main,38782e8ec928f919987366134984dc543b2c7bc3,failure,2026-10-30T00:39:59Z,2026-10-30T00:42:13Z,134.0,Gateway Integration Smoke Test,Run gateway smoke test
+40979999067,CI,push,main,0a295dcf102fe62ed2681bd98395015454c2f335,failure,2026-10-30T00:29:26Z,2026-10-30T00:31:58Z,152.0,Gateway Integration Smoke Test,Run gateway smoke test
+40978399389,CI,push,main,7c78b8b8281d8e06dda6f488f44a5954134cdedd,failure,2026-10-30T00:14:13Z,2026-10-30T00:16:43Z,150.0,Gateway Integration Smoke Test,Run gateway smoke test
+40817095554,CI,push,main,5b17a2b51784db7ec540793fb9e3fc9e0d8163c0,failure,2026-10-29T04:19:25Z,2026-10-29T04:21:48Z,143.0,Gateway Integration Smoke Test,Run gateway smoke test
+40816208426,CI,push,main,4f500f326b23c1d42213e1c19bccd1bbe12a7c83,failure,2026-10-29T04:10:04Z,2026-10-29T04:14:18Z,254.0,Gateway Integration Smoke Test,Run gateway smoke test

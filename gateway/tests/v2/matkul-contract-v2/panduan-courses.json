@@ -1,0 +1,349 @@
+{
+  "source_document": "docs/khs-panduan/Panduan Key-in Ganjil 26-27.docx (1).pdf",
+  "note": "Panduan tidak mencantumkan kode mata kuliah (tabel hanya berisi nomor, nama mata kuliah, dan SKS). Tabel 5 & Tabel 9 adalah ringkasan total SKS atau ketentuan, sehingga daftar mata kuliah bersumber dari Tabel 1, 2, 3, 4, 6, 7, 8, 10, 11, 12, dan Poin 10 (KKN).",
+  "total_entries": 44,
+  "courses": [
+    {
+      "tabel": "Tabel 1",
+      "kelompok": "Mata Kuliah Paket Semester 1",
+      "nama": "Pendidikan Agama Islam",
+      "sks": 2,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 1",
+      "kelompok": "Mata Kuliah Paket Semester 1",
+      "nama": "Pendidikan Pancasila",
+      "sks": 2,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 1",
+      "kelompok": "Mata Kuliah Paket Semester 1",
+      "nama": "Pemikiran Desain",
+      "sks": 4,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 1",
+      "kelompok": "Mata Kuliah Paket Semester 1",
+      "nama": "Fundamen Matematika",
+      "sks": 6,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 1",
+      "kelompok": "Mata Kuliah Paket Semester 1",
+      "nama": "Fundamen Informatika",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 1",
+      "kelompok": "Mata Kuliah Paket Semester 1",
+      "nama": "Logika Pemrograman",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 2",
+      "kelompok": "Mata Kuliah Paket Semester 3",
+      "nama": "Sistem dan Jaringan Komputer (SJK)",
+      "sks": 6,
+      "aliases": [
+        "Sistem dan Jaringan Komputer",
+        "SJK"
+      ]
+    },
+    {
+      "tabel": "Tabel 2",
+      "kelompok": "Mata Kuliah Paket Semester 3",
+      "nama": "Pengembangan Aplikasi Berbasis Web (PABW)",
+      "sks": 6,
+      "aliases": [
+        "Pengembangan Aplikasi Berbasis Web",
+        "PABW"
+      ]
+    },
+    {
+      "tabel": "Tabel 2",
+      "kelompok": "Mata Kuliah Paket Semester 3",
+      "nama": "Manajemen Pengembangan TI (MPTI)",
+      "sks": 6,
+      "aliases": [
+        "Manajemen Pengembangan TI",
+        "Manajemen Pengembangan Teknologi Informasi",
+        "MPTI"
+      ]
+    },
+    {
+      "tabel": "Tabel 3",
+      "kelompok": "Mata Kuliah MKWU Semester 3",
+      "nama": "Pendidikan Kewarganegaraan",
+      "sks": 2,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 4",
+      "kelompok": "Mata Kuliah Tambahan Semester 3",
+      "nama": "Fundamen Sains Data (FSD)",
+      "sks": 4,
+      "aliases": [
+        "Fundamen Sains Data",
+        "FSD"
+      ]
+    },
+    {
+      "tabel": "Tabel 6",
+      "kelompok": "Mata Kuliah Paket Semester 5",
+      "nama": "Pengembangan Aplikasi Bergerak",
+      "sks": 4,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 6",
+      "kelompok": "Mata Kuliah Paket Semester 5",
+      "nama": "Pengembangan Aplikasi Informatika Medis",
+      "sks": 4,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 6",
+      "kelompok": "Mata Kuliah Paket Semester 5",
+      "nama": "Pengembangan Gim",
+      "sks": 4,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 7",
+      "kelompok": "Mata Kuliah Key-in Mandiri Semester 5",
+      "nama": "Islam Ulil Albab",
+      "sks": 3,
+      "aliases": [
+        "Islam UA"
+      ]
+    },
+    {
+      "tabel": "Tabel 7",
+      "kelompok": "Mata Kuliah Key-in Mandiri Semester 5",
+      "nama": "Bahasa Arab Al-Qur’an",
+      "sks": 2,
+      "aliases": [
+        "Bahasa Arab Al-Qur'an",
+        "Bahasa Arab Al Quran",
+        "Bahasa Arab Al-Quran"
+      ]
+    },
+    {
+      "tabel": "Tabel 7",
+      "kelompok": "Mata Kuliah Key-in Mandiri Semester 5",
+      "nama": "Bahasa Indonesia untuk Komunikasi Ilmiah",
+      "sks": 3,
+      "aliases": [
+        "Bahasa Indonesia Komunikasi Ilmiah",
+        "BIKI"
+      ]
+    },
+    {
+      "tabel": "Tabel 8",
+      "kelompok": "Mata Kuliah Tambahan Semester 5",
+      "nama": "Islam Rahmatan lil 'Alamin",
+      "sks": 3,
+      "aliases": [
+        "Islam Rahmatan lil ’Alamin",
+        "Islam Rahmatan lil Alamin",
+        "Islam Rahmatan Lil'Alamin",
+        "Islam RLA"
+      ]
+    },
+    {
+      "tabel": "Tabel 8",
+      "kelompok": "Mata Kuliah Tambahan Semester 5",
+      "nama": "MK Pilihan",
+      "sks": 3,
+      "aliases": [
+        "Mata Kuliah Pilihan"
+      ],
+      "is_slot_placeholder": true
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Arsitektur Perangkat Lunak",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Big Data",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Deep Learning",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Forensika Digital",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Gim Serius",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Intelijen Bisnis",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Internet of Things",
+      "sks": 3,
+      "aliases": [
+        "IoT"
+      ]
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Keamanan Siber dan Informasi",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Manajemen Teknologi Informasi",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 10",
+      "kelompok": "Mata Kuliah Pilihan",
+      "nama": "Teknologi Blockchain",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Skripsi",
+      "nama": "Metodologi Penelitian",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Skripsi",
+      "nama": "Kajian Pustaka",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Skripsi",
+      "nama": "Penelitian",
+      "sks": 4,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Pengabdian",
+      "nama": "Metode Pengabdian Masyarakat",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Pengabdian",
+      "nama": "Kajian Situasi",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Pengabdian",
+      "nama": "Pengabdian Masyarakat",
+      "sks": 4,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Kewirausahaan",
+      "nama": "Metode Perintisan Bisnis",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Kewirausahaan",
+      "nama": "Kajian Peluang Bisnis",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Kewirausahaan",
+      "nama": "Perintisan Bisnis",
+      "sks": 4,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Magang",
+      "nama": "Manajemen Diri",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Magang",
+      "nama": "Magang",
+      "sks": 4,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 11",
+      "kelompok": "Penjaluran Awal — Jalur Magang",
+      "nama": "Diseminasi Hasil Magang",
+      "sks": 3,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 12",
+      "kelompok": "Penjaluran Akhir",
+      "nama": "Tugas Akhir",
+      "sks": 8,
+      "aliases": []
+    },
+    {
+      "tabel": "Tabel 12",
+      "kelompok": "Penjaluran Akhir",
+      "nama": "Karya Ilmiah",
+      "sks": 5,
+      "aliases": []
+    },
+    {
+      "tabel": "Poin 10 (hal. 6)",
+      "kelompok": "Ketentuan Tambahan",
+      "nama": "Kuliah Kerja Nyata",
+      "sks": 2,
+      "aliases": [
+        "KKN"
+      ]
+    }
+  ]
+}

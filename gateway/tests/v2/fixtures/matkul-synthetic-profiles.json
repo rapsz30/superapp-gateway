@@ -1,0 +1,816 @@
+{
+  "description": "Lima profil KHS sintetis sesuai skema request /rekomendasi menggunakan 20 mata kuliah realistis dari KHS Fiktif Semester 4.",
+  "source_course_catalog": "docs/khs-panduan/KHS Fiktif Semester 4 (1).pdf",
+  "profiles": [
+    {
+      "profile_id": "khs_sintetis_sem4_kuat",
+      "source_file": "sintetis-berbasis-khs-fiktif-sem4",
+      "category": "kuat",
+      "mahasiswa": {
+        "nama": "Responden Sintetis Kuat",
+        "nim": "24523901",
+        "fakultas": "Teknologi Industri",
+        "prodi": "Informatika",
+        "dpa": "Dosen Pembimbing Akademik",
+        "sksKumulatif": 80,
+        "ipk": 3.69,
+        "status": "Aktif"
+      },
+      "ringkasan": {
+        "total_sks": 80,
+        "total_mk": 20,
+        "ipk": 3.69
+      },
+      "nilai": [
+        {
+          "kode": "SIF101",
+          "nama": "Pemikiran Desain",
+          "sks": 4,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "SIF102",
+          "nama": "Fundamen Matematika",
+          "sks": 6,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF103",
+          "nama": "Fundamen Informatika",
+          "sks": 3,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "SIF104",
+          "nama": "Logika Pemrograman",
+          "sks": 3,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "UNI600",
+          "nama": "Pendidikan Agama Islam",
+          "sks": 2,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "UNI603",
+          "nama": "Pendidikan Pancasila",
+          "sks": 2,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "SIF201",
+          "nama": "Matematika Lanjut",
+          "sks": 6,
+          "nilai": "A/B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF202",
+          "nama": "Fundamen Pengembangan Aplikasi",
+          "sks": 6,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF203",
+          "nama": "Algoritme dan Struktur Data",
+          "sks": 5,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF204",
+          "nama": "Rekayasa Perangkat Lunak",
+          "sks": 3,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "SIF301",
+          "nama": "Sistem dan Jaringan Komputer",
+          "sks": 6,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF302",
+          "nama": "Pengembangan Aplikasi Berbasis Web",
+          "sks": 6,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "SIF303",
+          "nama": "Manajemen Pengembangan Teknologi Informasi",
+          "sks": 6,
+          "nilai": "A/B",
+          "semester": ""
+        },
+        {
+          "kode": "UNI604",
+          "nama": "Pendidikan Kewarganegaraan",
+          "sks": 2,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "FTI000",
+          "nama": "Student Soft Skill Development",
+          "sks": 0,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "UNI606",
+          "nama": "Bahasa Inggris Teknologi informasi",
+          "sks": 3,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF401",
+          "nama": "Pengembangan Sistem Informasi",
+          "sks": 6,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "SIF402",
+          "nama": "Sistem Cerdas dan Pendukung Keputusan",
+          "sks": 4,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF403",
+          "nama": "Fundamen Sains Data",
+          "sks": 4,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF404",
+          "nama": "Grafika dan Multimedia",
+          "sks": 3,
+          "nilai": "B",
+          "semester": ""
+        }
+      ]
+    },
+    {
+      "profile_id": "khs_sintetis_sem4_rata_rata",
+      "source_file": "sintetis-berbasis-khs-fiktif-sem4",
+      "category": "rata-rata",
+      "mahasiswa": {
+        "nama": "Responden Sintetis Rata-Rata",
+        "nim": "24523902",
+        "fakultas": "Teknologi Industri",
+        "prodi": "Informatika",
+        "dpa": "Dosen Pembimbing Akademik",
+        "sksKumulatif": 80,
+        "ipk": 3.0,
+        "status": "Aktif"
+      },
+      "ringkasan": {
+        "total_sks": 80,
+        "total_mk": 20,
+        "ipk": 3.0
+      },
+      "nilai": [
+        {
+          "kode": "SIF101",
+          "nama": "Pemikiran Desain",
+          "sks": 4,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF102",
+          "nama": "Fundamen Matematika",
+          "sks": 6,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF103",
+          "nama": "Fundamen Informatika",
+          "sks": 3,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF104",
+          "nama": "Logika Pemrograman",
+          "sks": 3,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "UNI600",
+          "nama": "Pendidikan Agama Islam",
+          "sks": 2,
+          "nilai": "A",
+          "semester": ""
+        },
+        {
+          "kode": "UNI603",
+          "nama": "Pendidikan Pancasila",
+          "sks": 2,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF201",
+          "nama": "Matematika Lanjut",
+          "sks": 6,
+          "nilai": "C+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF202",
+          "nama": "Fundamen Pengembangan Aplikasi",
+          "sks": 6,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF203",
+          "nama": "Algoritme dan Struktur Data",
+          "sks": 5,
+          "nilai": "C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF204",
+          "nama": "Rekayasa Perangkat Lunak",
+          "sks": 3,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF301",
+          "nama": "Sistem dan Jaringan Komputer",
+          "sks": 6,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF302",
+          "nama": "Pengembangan Aplikasi Berbasis Web",
+          "sks": 6,
+          "nilai": "A/B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF303",
+          "nama": "Manajemen Pengembangan Teknologi Informasi",
+          "sks": 6,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "UNI604",
+          "nama": "Pendidikan Kewarganegaraan",
+          "sks": 2,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "FTI000",
+          "nama": "Student Soft Skill Development",
+          "sks": 0,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "UNI606",
+          "nama": "Bahasa Inggris Teknologi informasi",
+          "sks": 3,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF401",
+          "nama": "Pengembangan Sistem Informasi",
+          "sks": 6,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF402",
+          "nama": "Sistem Cerdas dan Pendukung Keputusan",
+          "sks": 4,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF403",
+          "nama": "Fundamen Sains Data",
+          "sks": 4,
+          "nilai": "B/C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF404",
+          "nama": "Grafika dan Multimedia",
+          "sks": 3,
+          "nilai": "B-",
+          "semester": ""
+        }
+      ]
+    },
+    {
+      "profile_id": "khs_sintetis_sem4_ada_d",
+      "source_file": "sintetis-berbasis-khs-fiktif-sem4",
+      "category": "ada nilai D",
+      "mahasiswa": {
+        "nama": "Responden Sintetis Ada D",
+        "nim": "24523903",
+        "fakultas": "Teknologi Industri",
+        "prodi": "Informatika",
+        "dpa": "Dosen Pembimbing Akademik",
+        "sksKumulatif": 80,
+        "ipk": 2.58,
+        "status": "Aktif"
+      },
+      "ringkasan": {
+        "total_sks": 80,
+        "total_mk": 20,
+        "ipk": 2.58
+      },
+      "nilai": [
+        {
+          "kode": "SIF101",
+          "nama": "Pemikiran Desain",
+          "sks": 4,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF102",
+          "nama": "Fundamen Matematika",
+          "sks": 6,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF103",
+          "nama": "Fundamen Informatika",
+          "sks": 3,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF104",
+          "nama": "Logika Pemrograman",
+          "sks": 3,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "UNI600",
+          "nama": "Pendidikan Agama Islam",
+          "sks": 2,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "UNI603",
+          "nama": "Pendidikan Pancasila",
+          "sks": 2,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF201",
+          "nama": "Matematika Lanjut",
+          "sks": 6,
+          "nilai": "C+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF202",
+          "nama": "Fundamen Pengembangan Aplikasi",
+          "sks": 6,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF203",
+          "nama": "Algoritme dan Struktur Data",
+          "sks": 5,
+          "nilai": "D",
+          "semester": ""
+        },
+        {
+          "kode": "SIF204",
+          "nama": "Rekayasa Perangkat Lunak",
+          "sks": 3,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF301",
+          "nama": "Sistem dan Jaringan Komputer",
+          "sks": 6,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF302",
+          "nama": "Pengembangan Aplikasi Berbasis Web",
+          "sks": 6,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF303",
+          "nama": "Manajemen Pengembangan Teknologi Informasi",
+          "sks": 6,
+          "nilai": "C",
+          "semester": ""
+        },
+        {
+          "kode": "UNI604",
+          "nama": "Pendidikan Kewarganegaraan",
+          "sks": 2,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "FTI000",
+          "nama": "Student Soft Skill Development",
+          "sks": 0,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "UNI606",
+          "nama": "Bahasa Inggris Teknologi informasi",
+          "sks": 3,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF401",
+          "nama": "Pengembangan Sistem Informasi",
+          "sks": 6,
+          "nilai": "B/C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF402",
+          "nama": "Sistem Cerdas dan Pendukung Keputusan",
+          "sks": 4,
+          "nilai": "D+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF403",
+          "nama": "Fundamen Sains Data",
+          "sks": 4,
+          "nilai": "B/C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF404",
+          "nama": "Grafika dan Multimedia",
+          "sks": 3,
+          "nilai": "C+",
+          "semester": ""
+        }
+      ]
+    },
+    {
+      "profile_id": "khs_sintetis_sem4_ada_e",
+      "source_file": "sintetis-berbasis-khs-fiktif-sem4",
+      "category": "ada nilai E",
+      "mahasiswa": {
+        "nama": "Responden Sintetis Ada E",
+        "nim": "24523904",
+        "fakultas": "Teknologi Industri",
+        "prodi": "Informatika",
+        "dpa": "Dosen Pembimbing Akademik",
+        "sksKumulatif": 80,
+        "ipk": 2.45,
+        "status": "Aktif"
+      },
+      "ringkasan": {
+        "total_sks": 80,
+        "total_mk": 20,
+        "ipk": 2.45
+      },
+      "nilai": [
+        {
+          "kode": "SIF101",
+          "nama": "Pemikiran Desain",
+          "sks": 4,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF102",
+          "nama": "Fundamen Matematika",
+          "sks": 6,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF103",
+          "nama": "Fundamen Informatika",
+          "sks": 3,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF104",
+          "nama": "Logika Pemrograman",
+          "sks": 3,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "UNI600",
+          "nama": "Pendidikan Agama Islam",
+          "sks": 2,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "UNI603",
+          "nama": "Pendidikan Pancasila",
+          "sks": 2,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF201",
+          "nama": "Matematika Lanjut",
+          "sks": 6,
+          "nilai": "C+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF202",
+          "nama": "Fundamen Pengembangan Aplikasi",
+          "sks": 6,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF203",
+          "nama": "Algoritme dan Struktur Data",
+          "sks": 5,
+          "nilai": "E",
+          "semester": ""
+        },
+        {
+          "kode": "SIF204",
+          "nama": "Rekayasa Perangkat Lunak",
+          "sks": 3,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF301",
+          "nama": "Sistem dan Jaringan Komputer",
+          "sks": 6,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF302",
+          "nama": "Pengembangan Aplikasi Berbasis Web",
+          "sks": 6,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF303",
+          "nama": "Manajemen Pengembangan Teknologi Informasi",
+          "sks": 6,
+          "nilai": "C",
+          "semester": ""
+        },
+        {
+          "kode": "UNI604",
+          "nama": "Pendidikan Kewarganegaraan",
+          "sks": 2,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "FTI000",
+          "nama": "Student Soft Skill Development",
+          "sks": 0,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "UNI606",
+          "nama": "Bahasa Inggris Teknologi informasi",
+          "sks": 3,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF401",
+          "nama": "Pengembangan Sistem Informasi",
+          "sks": 6,
+          "nilai": "B/C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF402",
+          "nama": "Sistem Cerdas dan Pendukung Keputusan",
+          "sks": 4,
+          "nilai": "E",
+          "semester": ""
+        },
+        {
+          "kode": "SIF403",
+          "nama": "Fundamen Sains Data",
+          "sks": 4,
+          "nilai": "B/C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF404",
+          "nama": "Grafika dan Multimedia",
+          "sks": 3,
+          "nilai": "C+",
+          "semester": ""
+        }
+      ]
+    },
+    {
+      "profile_id": "khs_sintetis_sem4_banyak_c",
+      "source_file": "sintetis-berbasis-khs-fiktif-sem4",
+      "category": "banyak nilai C",
+      "mahasiswa": {
+        "nama": "Responden Sintetis Banyak C",
+        "nim": "24523905",
+        "fakultas": "Teknologi Industri",
+        "prodi": "Informatika",
+        "dpa": "Dosen Pembimbing Akademik",
+        "sksKumulatif": 80,
+        "ipk": 2.52,
+        "status": "Aktif"
+      },
+      "ringkasan": {
+        "total_sks": 80,
+        "total_mk": 20,
+        "ipk": 2.52
+      },
+      "nilai": [
+        {
+          "kode": "SIF101",
+          "nama": "Pemikiran Desain",
+          "sks": 4,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF102",
+          "nama": "Fundamen Matematika",
+          "sks": 6,
+          "nilai": "C+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF103",
+          "nama": "Fundamen Informatika",
+          "sks": 3,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF104",
+          "nama": "Logika Pemrograman",
+          "sks": 3,
+          "nilai": "C",
+          "semester": ""
+        },
+        {
+          "kode": "UNI600",
+          "nama": "Pendidikan Agama Islam",
+          "sks": 2,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "UNI603",
+          "nama": "Pendidikan Pancasila",
+          "sks": 2,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF201",
+          "nama": "Matematika Lanjut",
+          "sks": 6,
+          "nilai": "C-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF202",
+          "nama": "Fundamen Pengembangan Aplikasi",
+          "sks": 6,
+          "nilai": "B/C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF203",
+          "nama": "Algoritme dan Struktur Data",
+          "sks": 5,
+          "nilai": "C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF204",
+          "nama": "Rekayasa Perangkat Lunak",
+          "sks": 3,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "SIF301",
+          "nama": "Sistem dan Jaringan Komputer",
+          "sks": 6,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF302",
+          "nama": "Pengembangan Aplikasi Berbasis Web",
+          "sks": 6,
+          "nilai": "B+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF303",
+          "nama": "Manajemen Pengembangan Teknologi Informasi",
+          "sks": 6,
+          "nilai": "C+",
+          "semester": ""
+        },
+        {
+          "kode": "UNI604",
+          "nama": "Pendidikan Kewarganegaraan",
+          "sks": 2,
+          "nilai": "B",
+          "semester": ""
+        },
+        {
+          "kode": "FTI000",
+          "nama": "Student Soft Skill Development",
+          "sks": 0,
+          "nilai": "A-",
+          "semester": ""
+        },
+        {
+          "kode": "UNI606",
+          "nama": "Bahasa Inggris Teknologi informasi",
+          "sks": 3,
+          "nilai": "B-",
+          "semester": ""
+        },
+        {
+          "kode": "SIF401",
+          "nama": "Pengembangan Sistem Informasi",
+          "sks": 6,
+          "nilai": "C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF402",
+          "nama": "Sistem Cerdas dan Pendukung Keputusan",
+          "sks": 4,
+          "nilai": "B/C",
+          "semester": ""
+        },
+        {
+          "kode": "SIF403",
+          "nama": "Fundamen Sains Data",
+          "sks": 4,
+          "nilai": "C+",
+          "semester": ""
+        },
+        {
+          "kode": "SIF404",
+          "nama": "Grafika dan Multimedia",
+          "sks": 3,
+          "nilai": "B-",
+          "semester": ""
+        }
+      ]
+    }
+  ]
+}

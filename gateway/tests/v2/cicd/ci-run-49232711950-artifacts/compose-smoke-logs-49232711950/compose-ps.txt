@@ -1,0 +1,9 @@
+NAME                          IMAGE                       COMMAND                  SERVICE            CREATED          STATUS                                     PORTS
+superapp-auth-verifier-1      superapp-auth-verifier      "uvicorn app:app --h…"   auth-verifier      17 seconds ago   Up 11 seconds (healthy)                    8100/tcp
+superapp-db-1                 postgres:15.5               "docker-entrypoint.s…"   db                 17 seconds ago   Up 11 seconds (healthy)                    5432/tcp
+superapp-judul-api-1          superapp-judul-api          "uvicorn main:app --…"   judul-api          17 seconds ago   Restarting (1) 1 second ago                
+superapp-matkul-1             superapp-matkul             "docker-entrypoint.s…"   matkul             12 seconds ago   Up Less than a second (health: starting)   3000/tcp
+superapp-microcred-api-1      superapp-microcred-api      "poetry run uvicorn …"   microcred-api      12 seconds ago   Up Less than a second (health: starting)   
+superapp-microcred-worker-1   superapp-microcred-worker   "poetry run python -…"   microcred-worker   12 seconds ago   Up Less than a second                      
+superapp-pocketbase-1         superapp-pocketbase         "/pb/pocketbase serv…"   pocketbase         17 seconds ago   Up 11 seconds (healthy)                    8090/tcp
+superapp-redis-1              redis:7.2                   "docker-entrypoint.s…"   redis              17 seconds ago   Up 11 seconds (healthy)                    6379/tcp

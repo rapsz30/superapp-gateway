@@ -1,0 +1,1657 @@
+{
+  "combined_n30": {
+    "n": 30,
+    "http_200": {
+      "k": 30,
+      "n": 30,
+      "p": 1.0,
+      "lo": 0.8864866068260312,
+      "hi": 0.9999999999999999
+    },
+    "schema_valid": {
+      "k": 30,
+      "n": 30,
+      "p": 1.0,
+      "lo": 0.8864866068260312,
+      "hi": 0.9999999999999999
+    },
+    "empty_recommendations_all": {
+      "k": 9,
+      "n": 30,
+      "p": 0.3,
+      "lo": 0.16664748268243793,
+      "hi": 0.47875787458714947
+    },
+    "empty_new_recommendations": {
+      "k": 18,
+      "n": 30,
+      "p": 0.6,
+      "lo": 0.42320360253322475,
+      "hi": 0.7540937188319815
+    },
+    "has_placeholder_kode_trial": {
+      "k": 11,
+      "n": 30,
+      "p": 0.36666666666666664,
+      "lo": 0.21873920806100708,
+      "hi": 0.5448643634520511
+    },
+    "has_placeholder_kode_baru_trial": {
+      "k": 11,
+      "n": 30,
+      "p": 0.36666666666666664,
+      "lo": 0.21873920806100708,
+      "hi": 0.5448643634520511
+    },
+    "has_placeholder_kode_baru_conditional_nonempty": {
+      "k": 11,
+      "n": 12,
+      "p": 0.9166666666666666,
+      "lo": 0.646120088858883,
+      "hi": 0.9851349055950829
+    },
+    "placeholder_kode_baru_item_rate": {
+      "k": 63,
+      "n": 69,
+      "p": 0.9130434782608695,
+      "lo": 0.8229850166105782,
+      "hi": 0.959536378798466
+    },
+    "placeholder_kode_all_item_rate": {
+      "k": 63,
+      "n": 99,
+      "p": 0.6363636363636364,
+      "lo": 0.5381589889509573,
+      "hi": 0.7243810441214535
+    },
+    "filter_guaranteed_invariants": {
+      "all_filter_guaranteed": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      },
+      "inv_a_no_passed_in_baru": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      },
+      "inv_a_no_full_lulus_in_all": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      },
+      "inv_b_no_repeat_in_baru": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      },
+      "inv_c_no_empty_kode": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      },
+      "inv_d_evaluasi_matches_uii_grade": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      }
+    },
+    "llm_dependent_invariants": {
+      "all_llm_dependent": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      },
+      "inv_a_prime_no_passed_name_in_baru": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      },
+      "inv_e_prime_baru_in_panduan": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      },
+      "inv_e_prime_baru_in_panduan_conditional_nonempty": {
+        "k": 12,
+        "n": 12,
+        "p": 1.0,
+        "lo": 0.7575059933447592,
+        "hi": 1.0
+      },
+      "inv_e_prime_baru_in_panduan_concrete_no_slot": {
+        "k": 30,
+        "n": 30,
+        "p": 1.0,
+        "lo": 0.8864866068260312,
+        "hi": 0.9999999999999999
+      },
+      "inv_e_prime_all_in_panduan": {
+        "k": 15,
+        "n": 30,
+        "p": 0.5,
+        "lo": 0.33154125640533766,
+        "hi": 0.6684587435946623
+      },
+      "baru_items_in_panduan_rate": {
+        "k": 69,
+        "n": 69,
+        "p": 1.0,
+        "lo": 0.9472627418109483,
+        "hi": 1.0
+      }
+    },
+    "all_v2_invariants_pass": {
+      "k": 30,
+      "n": 30,
+      "p": 1.0,
+      "lo": 0.8864866068260312,
+      "hi": 0.9999999999999999
+    },
+    "item_counts": {
+      "total_items": 99,
+      "total_ulang": 30,
+      "total_baru": 69,
+      "total_placeholder_all": 63,
+      "total_placeholder_baru": 63,
+      "total_baru_in_panduan": 69
+    },
+    "latency_ms": {
+      "p50": {
+        "n": 30,
+        "estimate": 10788.735,
+        "lo": 9507.25,
+        "hi": 11926.92,
+        "lower_rank": 10,
+        "upper_rank": 21,
+        "coverage": 0.9572260547429323
+      },
+      "p95": {
+        "n": 30,
+        "estimate": 13968.894999999999,
+        "lo": 13355.68,
+        "hi": null,
+        "lower_rank": 26,
+        "upper_rank": null,
+        "coverage": null
+      },
+      "min": 8026.68,
+      "max": 15150.27
+    },
+    "request_body_bytes": {
+      "min": 17740,
+      "max": 17796
+    }
+  },
+  "synthetic_v2_n25": {
+    "n": 25,
+    "http_200": {
+      "k": 25,
+      "n": 25,
+      "p": 1.0,
+      "lo": 0.8668077490609515,
+      "hi": 0.9999999999999999
+    },
+    "schema_valid": {
+      "k": 25,
+      "n": 25,
+      "p": 1.0,
+      "lo": 0.8668077490609515,
+      "hi": 0.9999999999999999
+    },
+    "empty_recommendations_all": {
+      "k": 9,
+      "n": 25,
+      "p": 0.36,
+      "lo": 0.20247880774458224,
+      "hi": 0.5548150225183514
+    },
+    "empty_new_recommendations": {
+      "k": 14,
+      "n": 25,
+      "p": 0.56,
+      "lo": 0.3706733186979878,
+      "hi": 0.7333436111893266
+    },
+    "has_placeholder_kode_trial": {
+      "k": 10,
+      "n": 25,
+      "p": 0.4,
+      "lo": 0.23403302377747973,
+      "hi": 0.5926054264103301
+    },
+    "has_placeholder_kode_baru_trial": {
+      "k": 10,
+      "n": 25,
+      "p": 0.4,
+      "lo": 0.23403302377747973,
+      "hi": 0.5926054264103301
+    },
+    "has_placeholder_kode_baru_conditional_nonempty": {
+      "k": 10,
+      "n": 11,
+      "p": 0.9090909090909091,
+      "lo": 0.6226415635484043,
+      "hi": 0.9837678271141151
+    },
+    "placeholder_kode_baru_item_rate": {
+      "k": 57,
+      "n": 63,
+      "p": 0.9047619047619048,
+      "lo": 0.8073829893716311,
+      "hi": 0.955616515723108
+    },
+    "placeholder_kode_all_item_rate": {
+      "k": 57,
+      "n": 83,
+      "p": 0.6867469879518072,
+      "lo": 0.5805862952746208,
+      "hi": 0.7763860589554854
+    },
+    "filter_guaranteed_invariants": {
+      "all_filter_guaranteed": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      },
+      "inv_a_no_passed_in_baru": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      },
+      "inv_a_no_full_lulus_in_all": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      },
+      "inv_b_no_repeat_in_baru": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      },
+      "inv_c_no_empty_kode": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      },
+      "inv_d_evaluasi_matches_uii_grade": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      }
+    },
+    "llm_dependent_invariants": {
+      "all_llm_dependent": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      },
+      "inv_a_prime_no_passed_name_in_baru": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      },
+      "inv_e_prime_baru_in_panduan": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      },
+      "inv_e_prime_baru_in_panduan_conditional_nonempty": {
+        "k": 11,
+        "n": 11,
+        "p": 1.0,
+        "lo": 0.7411670330319684,
+        "hi": 1.0
+      },
+      "inv_e_prime_baru_in_panduan_concrete_no_slot": {
+        "k": 25,
+        "n": 25,
+        "p": 1.0,
+        "lo": 0.8668077490609515,
+        "hi": 0.9999999999999999
+      },
+      "inv_e_prime_all_in_panduan": {
+        "k": 15,
+        "n": 25,
+        "p": 0.6,
+        "lo": 0.40739457358967,
+        "hi": 0.7659669762225203
+      },
+      "baru_items_in_panduan_rate": {
+        "k": 63,
+        "n": 63,
+        "p": 1.0,
+        "lo": 0.9425288004111484,
+        "hi": 1.0
+      }
+    },
+    "all_v2_invariants_pass": {
+      "k": 25,
+      "n": 25,
+      "p": 1.0,
+      "lo": 0.8668077490609515,
+      "hi": 0.9999999999999999
+    },
+    "item_counts": {
+      "total_items": 83,
+      "total_ulang": 20,
+      "total_baru": 63,
+      "total_placeholder_all": 57,
+      "total_placeholder_baru": 57,
+      "total_baru_in_panduan": 63
+    },
+    "latency_ms": {
+      "p50": {
+        "n": 25,
+        "estimate": 10158.29,
+        "lo": 9239.06,
+        "hi": 11493.23,
+        "lower_rank": 8,
+        "upper_rank": 18,
+        "coverage": 0.9567147493362427
+      },
+      "p95": {
+        "n": 25,
+        "estimate": 13236.867999999999,
+        "lo": 11926.92,
+        "hi": null,
+        "lower_rank": 21,
+        "upper_rank": null,
+        "coverage": null
+      },
+      "min": 8026.68,
+      "max": 13389.31
+    },
+    "request_body_bytes": {
+      "min": 17740,
+      "max": 17747
+    }
+  },
+  "by_profile": {
+    "khs_fiktif_sem4_campuran": {
+      "n": 5,
+      "http_200": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "schema_valid": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "empty_recommendations_all": {
+        "k": 0,
+        "n": 5,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.43448246478317476
+      },
+      "empty_new_recommendations": {
+        "k": 4,
+        "n": 5,
+        "p": 0.8,
+        "lo": 0.37553462976252533,
+        "hi": 0.9637758913675698
+      },
+      "has_placeholder_kode_trial": {
+        "k": 1,
+        "n": 5,
+        "p": 0.2,
+        "lo": 0.03622410863243014,
+        "hi": 0.6244653702374747
+      },
+      "has_placeholder_kode_baru_trial": {
+        "k": 1,
+        "n": 5,
+        "p": 0.2,
+        "lo": 0.03622410863243014,
+        "hi": 0.6244653702374747
+      },
+      "has_placeholder_kode_baru_conditional_nonempty": {
+        "k": 1,
+        "n": 1,
+        "p": 1.0,
+        "lo": 0.20654931437723745,
+        "hi": 1.0
+      },
+      "placeholder_kode_baru_item_rate": {
+        "k": 6,
+        "n": 6,
+        "p": 1.0,
+        "lo": 0.6096657120978346,
+        "hi": 1.0
+      },
+      "placeholder_kode_all_item_rate": {
+        "k": 6,
+        "n": 16,
+        "p": 0.375,
+        "lo": 0.18481232558863633,
+        "hi": 0.6135895945449727
+      },
+      "filter_guaranteed_invariants": {
+        "all_filter_guaranteed": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_passed_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_full_lulus_in_all": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_b_no_repeat_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_c_no_empty_kode": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_d_evaluasi_matches_uii_grade": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        }
+      },
+      "llm_dependent_invariants": {
+        "all_llm_dependent": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_prime_no_passed_name_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_conditional_nonempty": {
+          "k": 1,
+          "n": 1,
+          "p": 1.0,
+          "lo": 0.20654931437723745,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_concrete_no_slot": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_all_in_panduan": {
+          "k": 0,
+          "n": 5,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.43448246478317476
+        },
+        "baru_items_in_panduan_rate": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        }
+      },
+      "all_v2_invariants_pass": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "item_counts": {
+        "total_items": 16,
+        "total_ulang": 10,
+        "total_baru": 6,
+        "total_placeholder_all": 6,
+        "total_placeholder_baru": 6,
+        "total_baru_in_panduan": 6
+      },
+      "latency_ms": {
+        "p50": {
+          "n": 5,
+          "estimate": 13925.72,
+          "lo": null,
+          "hi": null,
+          "lower_rank": null,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "p95": {
+          "n": 5,
+          "estimate": 14921.06,
+          "lo": 14004.22,
+          "hi": null,
+          "lower_rank": 4,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "min": 12261.95,
+        "max": 15150.27
+      },
+      "request_body_bytes": {
+        "min": 17796,
+        "max": 17796
+      },
+      "profile_id": "khs_fiktif_sem4_campuran",
+      "category": "campuran",
+      "cohort": "v1_campuran",
+      "ipk": 2.98,
+      "jaccard_all_items_mean": 0.7,
+      "jaccard_baru_names_mean": 0.6
+    },
+    "khs_sintetis_sem4_ada_d": {
+      "n": 5,
+      "http_200": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "schema_valid": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "empty_recommendations_all": {
+        "k": 0,
+        "n": 5,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.43448246478317476
+      },
+      "empty_new_recommendations": {
+        "k": 3,
+        "n": 5,
+        "p": 0.6,
+        "lo": 0.2307242812760128,
+        "hi": 0.882379225767352
+      },
+      "has_placeholder_kode_trial": {
+        "k": 1,
+        "n": 5,
+        "p": 0.2,
+        "lo": 0.03622410863243014,
+        "hi": 0.6244653702374747
+      },
+      "has_placeholder_kode_baru_trial": {
+        "k": 1,
+        "n": 5,
+        "p": 0.2,
+        "lo": 0.03622410863243014,
+        "hi": 0.6244653702374747
+      },
+      "has_placeholder_kode_baru_conditional_nonempty": {
+        "k": 1,
+        "n": 2,
+        "p": 0.5,
+        "lo": 0.09453120573423074,
+        "hi": 0.9054687942657693
+      },
+      "placeholder_kode_baru_item_rate": {
+        "k": 6,
+        "n": 12,
+        "p": 0.5,
+        "lo": 0.2537815976337061,
+        "hi": 0.7462184023662939
+      },
+      "placeholder_kode_all_item_rate": {
+        "k": 6,
+        "n": 22,
+        "p": 0.2727272727272727,
+        "lo": 0.13150760287989469,
+        "hi": 0.4815173401240238
+      },
+      "filter_guaranteed_invariants": {
+        "all_filter_guaranteed": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_passed_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_full_lulus_in_all": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_b_no_repeat_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_c_no_empty_kode": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_d_evaluasi_matches_uii_grade": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        }
+      },
+      "llm_dependent_invariants": {
+        "all_llm_dependent": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_prime_no_passed_name_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_conditional_nonempty": {
+          "k": 2,
+          "n": 2,
+          "p": 1.0,
+          "lo": 0.34238022750665303,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_concrete_no_slot": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_all_in_panduan": {
+          "k": 0,
+          "n": 5,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.43448246478317476
+        },
+        "baru_items_in_panduan_rate": {
+          "k": 12,
+          "n": 12,
+          "p": 1.0,
+          "lo": 0.7575059933447592,
+          "hi": 1.0
+        }
+      },
+      "all_v2_invariants_pass": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "item_counts": {
+        "total_items": 22,
+        "total_ulang": 10,
+        "total_baru": 12,
+        "total_placeholder_all": 6,
+        "total_placeholder_baru": 6,
+        "total_baru_in_panduan": 12
+      },
+      "latency_ms": {
+        "p50": {
+          "n": 5,
+          "estimate": 10934.28,
+          "lo": null,
+          "hi": null,
+          "lower_rank": null,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "p95": {
+          "n": 5,
+          "estimate": 11732.52,
+          "lo": 10954.92,
+          "hi": null,
+          "lower_rank": 4,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "min": 8932.87,
+        "max": 11926.92
+      },
+      "request_body_bytes": {
+        "min": 17744,
+        "max": 17744
+      },
+      "profile_id": "khs_sintetis_sem4_ada_d",
+      "category": "ada nilai D",
+      "cohort": "v2_synthetic",
+      "ipk": 2.58,
+      "jaccard_all_items_mean": 0.4643,
+      "jaccard_baru_names_mean": 0.4
+    },
+    "khs_sintetis_sem4_ada_e": {
+      "n": 5,
+      "http_200": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "schema_valid": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "empty_recommendations_all": {
+        "k": 0,
+        "n": 5,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.43448246478317476
+      },
+      "empty_new_recommendations": {
+        "k": 2,
+        "n": 5,
+        "p": 0.4,
+        "lo": 0.11762077423264783,
+        "hi": 0.769275718723987
+      },
+      "has_placeholder_kode_trial": {
+        "k": 3,
+        "n": 5,
+        "p": 0.6,
+        "lo": 0.2307242812760128,
+        "hi": 0.882379225767352
+      },
+      "has_placeholder_kode_baru_trial": {
+        "k": 3,
+        "n": 5,
+        "p": 0.6,
+        "lo": 0.2307242812760128,
+        "hi": 0.882379225767352
+      },
+      "has_placeholder_kode_baru_conditional_nonempty": {
+        "k": 3,
+        "n": 3,
+        "p": 1.0,
+        "lo": 0.4385029682449546,
+        "hi": 1.0
+      },
+      "placeholder_kode_baru_item_rate": {
+        "k": 18,
+        "n": 18,
+        "p": 1.0,
+        "lo": 0.8241207763533425,
+        "hi": 1.0
+      },
+      "placeholder_kode_all_item_rate": {
+        "k": 18,
+        "n": 28,
+        "p": 0.6428571428571429,
+        "lo": 0.4583030651442781,
+        "hi": 0.7929417049226233
+      },
+      "filter_guaranteed_invariants": {
+        "all_filter_guaranteed": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_passed_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_full_lulus_in_all": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_b_no_repeat_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_c_no_empty_kode": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_d_evaluasi_matches_uii_grade": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        }
+      },
+      "llm_dependent_invariants": {
+        "all_llm_dependent": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_prime_no_passed_name_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_conditional_nonempty": {
+          "k": 3,
+          "n": 3,
+          "p": 1.0,
+          "lo": 0.4385029682449546,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_concrete_no_slot": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_all_in_panduan": {
+          "k": 0,
+          "n": 5,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.43448246478317476
+        },
+        "baru_items_in_panduan_rate": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533425,
+          "hi": 1.0
+        }
+      },
+      "all_v2_invariants_pass": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "item_counts": {
+        "total_items": 28,
+        "total_ulang": 10,
+        "total_baru": 18,
+        "total_placeholder_all": 18,
+        "total_placeholder_baru": 18,
+        "total_baru_in_panduan": 18
+      },
+      "latency_ms": {
+        "p50": {
+          "n": 5,
+          "estimate": 11518.56,
+          "lo": null,
+          "hi": null,
+          "lower_rank": null,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "p95": {
+          "n": 5,
+          "estimate": 12997.572,
+          "lo": 11565.14,
+          "hi": null,
+          "lower_rank": 4,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "min": 8026.68,
+        "max": 13355.68
+      },
+      "request_body_bytes": {
+        "min": 17743,
+        "max": 17743
+      },
+      "profile_id": "khs_sintetis_sem4_ada_e",
+      "category": "ada nilai E",
+      "cohort": "v2_synthetic",
+      "ipk": 2.45,
+      "jaccard_all_items_mean": 0.55,
+      "jaccard_baru_names_mean": 0.4
+    },
+    "khs_sintetis_sem4_banyak_c": {
+      "n": 5,
+      "http_200": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "schema_valid": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "empty_recommendations_all": {
+        "k": 4,
+        "n": 5,
+        "p": 0.8,
+        "lo": 0.37553462976252533,
+        "hi": 0.9637758913675698
+      },
+      "empty_new_recommendations": {
+        "k": 4,
+        "n": 5,
+        "p": 0.8,
+        "lo": 0.37553462976252533,
+        "hi": 0.9637758913675698
+      },
+      "has_placeholder_kode_trial": {
+        "k": 1,
+        "n": 5,
+        "p": 0.2,
+        "lo": 0.03622410863243014,
+        "hi": 0.6244653702374747
+      },
+      "has_placeholder_kode_baru_trial": {
+        "k": 1,
+        "n": 5,
+        "p": 0.2,
+        "lo": 0.03622410863243014,
+        "hi": 0.6244653702374747
+      },
+      "has_placeholder_kode_baru_conditional_nonempty": {
+        "k": 1,
+        "n": 1,
+        "p": 1.0,
+        "lo": 0.20654931437723745,
+        "hi": 1.0
+      },
+      "placeholder_kode_baru_item_rate": {
+        "k": 6,
+        "n": 6,
+        "p": 1.0,
+        "lo": 0.6096657120978346,
+        "hi": 1.0
+      },
+      "placeholder_kode_all_item_rate": {
+        "k": 6,
+        "n": 6,
+        "p": 1.0,
+        "lo": 0.6096657120978346,
+        "hi": 1.0
+      },
+      "filter_guaranteed_invariants": {
+        "all_filter_guaranteed": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_passed_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_full_lulus_in_all": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_b_no_repeat_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_c_no_empty_kode": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_d_evaluasi_matches_uii_grade": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        }
+      },
+      "llm_dependent_invariants": {
+        "all_llm_dependent": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_prime_no_passed_name_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_conditional_nonempty": {
+          "k": 1,
+          "n": 1,
+          "p": 1.0,
+          "lo": 0.20654931437723745,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_concrete_no_slot": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_all_in_panduan": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "baru_items_in_panduan_rate": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        }
+      },
+      "all_v2_invariants_pass": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "item_counts": {
+        "total_items": 6,
+        "total_ulang": 0,
+        "total_baru": 6,
+        "total_placeholder_all": 6,
+        "total_placeholder_baru": 6,
+        "total_baru_in_panduan": 6
+      },
+      "latency_ms": {
+        "p50": {
+          "n": 5,
+          "estimate": 9337.6,
+          "lo": null,
+          "hi": null,
+          "lower_rank": null,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "p95": {
+          "n": 5,
+          "estimate": 10085.828000000001,
+          "lo": 9795.98,
+          "hi": null,
+          "lower_rank": 4,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "min": 8517.49,
+        "max": 10158.29
+      },
+      "request_body_bytes": {
+        "min": 17747,
+        "max": 17747
+      },
+      "profile_id": "khs_sintetis_sem4_banyak_c",
+      "category": "banyak nilai C",
+      "cohort": "v2_synthetic",
+      "ipk": 2.52,
+      "jaccard_all_items_mean": 0.6,
+      "jaccard_baru_names_mean": 0.6
+    },
+    "khs_sintetis_sem4_kuat": {
+      "n": 5,
+      "http_200": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "schema_valid": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "empty_recommendations_all": {
+        "k": 2,
+        "n": 5,
+        "p": 0.4,
+        "lo": 0.11762077423264783,
+        "hi": 0.769275718723987
+      },
+      "empty_new_recommendations": {
+        "k": 2,
+        "n": 5,
+        "p": 0.4,
+        "lo": 0.11762077423264783,
+        "hi": 0.769275718723987
+      },
+      "has_placeholder_kode_trial": {
+        "k": 3,
+        "n": 5,
+        "p": 0.6,
+        "lo": 0.2307242812760128,
+        "hi": 0.882379225767352
+      },
+      "has_placeholder_kode_baru_trial": {
+        "k": 3,
+        "n": 5,
+        "p": 0.6,
+        "lo": 0.2307242812760128,
+        "hi": 0.882379225767352
+      },
+      "has_placeholder_kode_baru_conditional_nonempty": {
+        "k": 3,
+        "n": 3,
+        "p": 1.0,
+        "lo": 0.4385029682449546,
+        "hi": 1.0
+      },
+      "placeholder_kode_baru_item_rate": {
+        "k": 18,
+        "n": 18,
+        "p": 1.0,
+        "lo": 0.8241207763533425,
+        "hi": 1.0
+      },
+      "placeholder_kode_all_item_rate": {
+        "k": 18,
+        "n": 18,
+        "p": 1.0,
+        "lo": 0.8241207763533425,
+        "hi": 1.0
+      },
+      "filter_guaranteed_invariants": {
+        "all_filter_guaranteed": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_passed_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_full_lulus_in_all": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_b_no_repeat_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_c_no_empty_kode": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_d_evaluasi_matches_uii_grade": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        }
+      },
+      "llm_dependent_invariants": {
+        "all_llm_dependent": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_prime_no_passed_name_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_conditional_nonempty": {
+          "k": 3,
+          "n": 3,
+          "p": 1.0,
+          "lo": 0.4385029682449546,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_concrete_no_slot": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_all_in_panduan": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "baru_items_in_panduan_rate": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533425,
+          "hi": 1.0
+        }
+      },
+      "all_v2_invariants_pass": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "item_counts": {
+        "total_items": 18,
+        "total_ulang": 0,
+        "total_baru": 18,
+        "total_placeholder_all": 18,
+        "total_placeholder_baru": 18,
+        "total_baru_in_panduan": 18
+      },
+      "latency_ms": {
+        "p50": {
+          "n": 5,
+          "estimate": 12080.88,
+          "lo": null,
+          "hi": null,
+          "lower_rank": null,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "p95": {
+          "n": 5,
+          "estimate": 13263.771999999999,
+          "lo": 12761.62,
+          "hi": null,
+          "lower_rank": 4,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "min": 10643.19,
+        "max": 13389.31
+      },
+      "request_body_bytes": {
+        "min": 17740,
+        "max": 17740
+      },
+      "profile_id": "khs_sintetis_sem4_kuat",
+      "category": "kuat",
+      "cohort": "v2_synthetic",
+      "ipk": 3.69,
+      "jaccard_all_items_mean": 0.4,
+      "jaccard_baru_names_mean": 0.4
+    },
+    "khs_sintetis_sem4_rata_rata": {
+      "n": 5,
+      "http_200": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "schema_valid": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "empty_recommendations_all": {
+        "k": 3,
+        "n": 5,
+        "p": 0.6,
+        "lo": 0.2307242812760128,
+        "hi": 0.882379225767352
+      },
+      "empty_new_recommendations": {
+        "k": 3,
+        "n": 5,
+        "p": 0.6,
+        "lo": 0.2307242812760128,
+        "hi": 0.882379225767352
+      },
+      "has_placeholder_kode_trial": {
+        "k": 2,
+        "n": 5,
+        "p": 0.4,
+        "lo": 0.11762077423264783,
+        "hi": 0.769275718723987
+      },
+      "has_placeholder_kode_baru_trial": {
+        "k": 2,
+        "n": 5,
+        "p": 0.4,
+        "lo": 0.11762077423264783,
+        "hi": 0.769275718723987
+      },
+      "has_placeholder_kode_baru_conditional_nonempty": {
+        "k": 2,
+        "n": 2,
+        "p": 1.0,
+        "lo": 0.34238022750665303,
+        "hi": 1.0
+      },
+      "placeholder_kode_baru_item_rate": {
+        "k": 9,
+        "n": 9,
+        "p": 1.0,
+        "lo": 0.7008549515804559,
+        "hi": 1.0
+      },
+      "placeholder_kode_all_item_rate": {
+        "k": 9,
+        "n": 9,
+        "p": 1.0,
+        "lo": 0.7008549515804559,
+        "hi": 1.0
+      },
+      "filter_guaranteed_invariants": {
+        "all_filter_guaranteed": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_passed_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_no_full_lulus_in_all": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_b_no_repeat_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_c_no_empty_kode": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_d_evaluasi_matches_uii_grade": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        }
+      },
+      "llm_dependent_invariants": {
+        "all_llm_dependent": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_a_prime_no_passed_name_in_baru": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_conditional_nonempty": {
+          "k": 2,
+          "n": 2,
+          "p": 1.0,
+          "lo": 0.34238022750665303,
+          "hi": 1.0
+        },
+        "inv_e_prime_baru_in_panduan_concrete_no_slot": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "inv_e_prime_all_in_panduan": {
+          "k": 5,
+          "n": 5,
+          "p": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "baru_items_in_panduan_rate": {
+          "k": 9,
+          "n": 9,
+          "p": 1.0,
+          "lo": 0.7008549515804559,
+          "hi": 1.0
+        }
+      },
+      "all_v2_invariants_pass": {
+        "k": 5,
+        "n": 5,
+        "p": 1.0,
+        "lo": 0.5655175352168251,
+        "hi": 1.0
+      },
+      "item_counts": {
+        "total_items": 9,
+        "total_ulang": 0,
+        "total_baru": 9,
+        "total_placeholder_all": 9,
+        "total_placeholder_baru": 9,
+        "total_baru_in_panduan": 9
+      },
+      "latency_ms": {
+        "p50": {
+          "n": 5,
+          "estimate": 9235.66,
+          "lo": null,
+          "hi": null,
+          "lower_rank": null,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "p95": {
+          "n": 5,
+          "estimate": 9555.098,
+          "lo": 9507.25,
+          "hi": null,
+          "lower_rank": 4,
+          "upper_rank": null,
+          "coverage": null
+        },
+        "min": 8177.09,
+        "max": 9567.06
+      },
+      "request_body_bytes": {
+        "min": 17746,
+        "max": 17746
+      },
+      "profile_id": "khs_sintetis_sem4_rata_rata",
+      "category": "rata-rata",
+      "cohort": "v2_synthetic",
+      "ipk": 3.0,
+      "jaccard_all_items_mean": 0.35,
+      "jaccard_baru_names_mean": 0.35
+    }
+  },
+  "panduan_catalog_file": "D:\\File\\Kuliah\\Semester 6\\Penelitian Tugas Akhir\\SuperApp\\superapp-gateway\\gateway\\tests\\v2\\matkul-contract-v2\\panduan-courses.json"
+}
